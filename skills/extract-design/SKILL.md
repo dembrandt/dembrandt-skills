@@ -226,6 +226,8 @@ components.buttons    — Button variants with hover/active/focus states. From
                         boxSizing, lineHeight, minHeight and `derivedHeight`
                         (line-height + vertical padding + border). height and
                         derivedHeight apart means the height is set, not derived.
+                        From 1.23 a gradient fill is in `states.default.backgroundImage`;
+                        backgroundColor is then usually transparent, so read both.
 components.inputs     — Input styles with focus states, same `box` and fontSize
                         from 1.19. Compare `box.height` across buttons and
                         text inputs: one row of controls should share one value.
