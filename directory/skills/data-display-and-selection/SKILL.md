@@ -229,7 +229,7 @@ If people select, edit and count lines, keep the line as the table row and rende
 
 In a list of records, the record's name opens it. A link stretched over the whole card leaves no room for a second destination without nested anchors, puts hover styling on the entire surface, and turns every text selection into a navigation. A second destination, such as the live site, gets its own icon beside the name.
 
-A table or list row that opens a detail view is the exception: the whole row is one target. Stretch the row's one real link over the full width (an `::after` covering the row) and layer inner controls above it with their own stacking. A click handler on the row instead loses keyboard access, middle-click and the link role; a small icon as the only way in is a target people miss. Cells stay on one line with an ellipsis and the full text in a `title`, and the table scrolls sideways before any cell wraps, so every row keeps one height and the column stays scannable.
+A table or list row whose job is to open a detail view is the exception: the whole row is one target, because a small icon or name as the only way in is a target people miss. Stretch the row's one real link over the full width (an `::after` covering the row) rather than a click handler, which loses keyboard access, middle-click and the link role. The objections to a whole-card link are met by layering, not by giving up the row: a second destination and any control sit above the overlay with their own stacking, and a value people copy gets its copy button there too. Where rows are selectable, the row click selects (see above) and the name stays the link; one row never does both. Cells stay on one line with an ellipsis and the full text in a `title`, and the table scrolls sideways before any cell wraps, so every row keeps one height and the column stays scannable.
 
 Decide per card. A card may be one link as a whole only when it has a single destination, nothing else to interact with, and no text the reader would copy. Otherwise it stays a plain container with a labelled link inside. A link never contains another link.
 
@@ -268,7 +268,7 @@ Give one-click copy to identifiers a user carries into an email or another syste
 - [ ] Does every bar or cell in a repeated mark carry a value, with the mark removed otherwise?
 - [ ] Are + and − used only for change over time, with cross-peer absence stated without a diff mark?
 - [ ] Do cards link from the title only, with a second destination as its own icon?
-- [ ] Does a row that opens a detail view open from its whole width through one stretched link, with cells kept to one line?
+- [ ] Does a non-selectable row that opens a detail view open from its whole width through one stretched link, with inner controls above it and cells kept to one line?
 - [ ] Is a whole-card link used only for a card with one destination and nothing inside to click or copy?
 - [ ] Do copy buttons sit on identifiers only, confirm at the button, stay on the value's line, and hide when the value is empty?
 - [ ] Do empty values sort last in both directions, and is a browser sort on paged data stated or moved to the server?
