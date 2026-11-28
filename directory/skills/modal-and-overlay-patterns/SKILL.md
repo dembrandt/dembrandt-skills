@@ -69,7 +69,7 @@ A dropdown lists selectable options or actions anchored to a trigger button. It 
 - Long lists: add a search input at the top when there are more than 8–10 items.
 - Keyboard: `↑`/`↓` to move between items, `Enter` to select, `Escape` to close.
 
-**A full-screen menu under a sticky header.** `backdrop-filter`, `filter` and `transform` make an element the containing block for its fixed descendants, so a `position: fixed` menu inside a blurred header is sized to the header and clipped. Anchor the menu to the header with `position: absolute; top: 100%` and a height of `100dvh` minus the header, or render it outside that ancestor. While it is open, make the header opaque, lock page scroll, show a close mark, set `aria-expanded` on the trigger, and close on Escape and when the viewport grows past the breakpoint that hides the trigger.
+**A full-screen menu under a sticky header.** `backdrop-filter`, `filter` and `transform` make an element the containing block for its fixed descendants, so a `position: fixed` menu inside a blurred header is sized to the header and clipped. Anchor the menu to the header with `position: absolute; top: 100%` and a height of `100dvh` minus the header, or render it outside that ancestor. It is a navigation menu, not the immersive full-screen overlay in the table above, so Escape closes it. While it is open, make the header opaque, lock page scroll, show a close mark and set `aria-expanded` on the trigger. Manage focus as for any overlay (see Focus Management): move it into the menu on open, keep `Tab` within the menu and its close mark, and return it to the trigger on close. Close on Escape and when the viewport grows past the breakpoint that hides the trigger.
 
 ---
 
@@ -292,7 +292,7 @@ A tooltip on one cell of a flush group opens clear of the whole group. When cell
 - [ ] Are stacked modals avoided?
 - [ ] Is no custom UI designed around `beforeunload`?
 - [ ] On mobile, are modals replaced with bottom sheets?
-- [ ] Does a full-screen menu escape any `backdrop-filter`, `filter` or `transform` ancestor, lock scroll and close on Escape and on resize past its breakpoint?
+- [ ] Does a full-screen menu escape any `backdrop-filter`, `filter` or `transform` ancestor, lock scroll, manage focus and close on Escape and on resize past its breakpoint?
 - [ ] Lightbox: does the click/pan model follow pointer type, with `+`/`−` buttons and keys beside the gestures?
 - [ ] Lightbox: does the cursor say zoom-in / zoom-out, and does a pan never toggle zoom on release?
 - [ ] Lightbox: does zoom reset on page change, and is the current scale exposed to screen readers?
