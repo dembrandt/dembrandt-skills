@@ -228,6 +228,8 @@ For a group that wraps several controls in one shared surface (a balance beside 
 
 The reverse holds for a component library that ships plain unlayered CSS: it beats every layered utility, silently. Do not expect a utility to override its position, display or font weight. Pick the library class that already has the value, wrap the element, or write an explicit override and record it as a deviation.
 
+When a library ships its theme inside a cascade layer, use that to restyle it. One unlayered stylesheet of plain element and class selectors bound to the design tokens outranks the whole layer, whatever its specificity, so base buttons, fields, dialogs and tables take the design system without `!important` or per-instance props. Bespoke components with inline styles already outrank both and keep their look untouched.
+
 *It must consume the existing tokens, not restate their values.* Copying `8px` out of the old markup as a literal forks the token: the row is correct today and stops following the design system the next time the token moves. Reference `var(--radius-md)`, `var(--control-h)` and so on, and if the value you need has no token, add one.
 
 After introducing it, re-measure. The class can be correct and still land wrong, and the measurement takes seconds.
@@ -398,6 +400,7 @@ When a line mixes element types — label, badge, status dot, value, icon — th
 - **Same type size on the line.** Text next to a badge or chip shares the surrounding typeface size; a badge must not silently shrink or enlarge its row. Use `leading-none` and `align-middle` (as in the chip `BASE` above) so every element sits on a shared centre line.
 - **Centre status indicators.** A traffic-light dot (red/amber/green) is **vertically centred against the text it annotates** — aligned to the label's cap-height centre, not the baseline.
 - **A badge beside text sits on the text.** Align it to the baseline or centre it optically on the x-height. Grow badge padding symmetrically so it stays centred against its neighbour, not only inside itself.
+- **A trailing control flows inline.** A copy, edit or info button after a value gets an inline display type (`inline-flex`) set explicitly. Library buttons are often block-level flex boxes, which silently drop the control onto its own line under the value it belongs to.
 - **One optical centre line.** If badges, text, and icons jump up and down, the row reads as broken even when each piece is fine alone.
 
 ### A count badge stays a circle
@@ -457,4 +460,6 @@ Before placing a component inside a card, check whether it already draws its own
 - [ ] Has card-in-card-in-card nesting been flattened in favour of spacing and hierarchy?
 - [ ] Is a repeated glyph drawn from one shared component rather than styled per page?
 - [ ] Does a component that draws its own border stand outside cards, at the size variant meant for its context?
+- [ ] Does a control after inline text set an inline display, so it stays on the value's line?
+- [ ] Is a layered library theme restyled from one unlayered token stylesheet, with no `!important` or per-instance overrides?
 - [ ] Does a new view reuse the state marks and icons the product already uses, with none invented locally?
