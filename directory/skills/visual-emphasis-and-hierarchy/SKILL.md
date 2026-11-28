@@ -113,6 +113,7 @@ Text legibility is often compromised when placed directly over photographs or co
 - **Scrims:** Use a "scrim" (a semi-transparent gradient overlay) specifically in the area where text sits to preserve the image's vibrant colours while ensuring text is readable.
 - **Compose Around the Subject:** Open the image first and find its subject and its open area. Pin the crop to the subject, put the text on the open area, and let any fade fall on what is left over. Start a fade inside the image, not at its edge. Let the hero's height follow its width within limits, and check that the subject stays whole from phone to wide screen. When restyling, keep the existing crop unless asked; a moved anchor reads as a swapped image.
 - **Text on a Known Ground in Product Heroes:** In a product banner, end the fade before the text starts so the text stands on a solid, known colour. A gradient measured in percent of the hero cannot promise contrast, because the text block's height changes with the viewport and the copy. The photo may run full bleed; the text stays in the same column as the content below.
+- **A Face-Safe Line for People Photos:** When text sits over a photo of people, measure where the lowest chin falls as a share of the image height. Size the photo box from the viewport width, not its height, so that share holds at every width, and start the text below the line plus a margin. Let the hero grow with its content instead of forcing a viewport height; a bottom-anchored block in a `90vh` hero climbs over faces as soon as the heading wraps. Keep the navigation off the photo too when heads reach its top edge, and set gradient stops in percent of the photo box so the fade ends where the photo ends.
 - **Text Plates, All or None:** If one caption or label over imagery sits on a background plate, every one does; mixed treatment reads as inconsistency. Set vertical padding from the rendered ink, not the text box. Font metrics are asymmetric, so equal nominal padding looks uneven, and all-caps text has no descenders and needs different padding from mixed case. Render it on a flat background and measure.
 
 ## Position as Emphasis
@@ -171,6 +172,7 @@ The line under a verdict word says what the word does not: how much, how many, s
 - [ ] Does each bolded run read as a claim on its own, 2 to 5 words, at most one per paragraph?
 - [ ] Is text overlaid on images easily legible (using shadows, tints, or smart image selection)?
 - [ ] Is a hero composed around its photo's subject, with the text in the content column on a known colour?
+- [ ] Over a photo of people, does the text start below a face-safe line that holds at every width?
 - [ ] Do text plates appear on every overlaid text or none, with top and bottom gaps equal as measured from the ink?
 - [ ] Does every caption under a verdict add a number or detail, or stay empty with its slot kept?
 
