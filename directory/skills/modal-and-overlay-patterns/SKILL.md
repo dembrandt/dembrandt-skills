@@ -203,7 +203,7 @@ pan and must not toggle zoom on release, or every pan ends by snapping the image
 reach the carousel again once the image is back at 1×.
 
 **Fixed positions for the overlay tools.** Close top-right, pager bottom-centre, zoom controls
-bottom-right. Users learn these once; moving them per screen costs that learning.
+bottom-right. Users learn these once; moving them per screen costs that learning. Keep them on the same edges on a phone, never floating mid-screen in the thumb's path over the image. A control sits either clear of the image or deliberately on it, never half over its edge, which looks like a layout accident and hides part of the subject. With room, pad the image so the tools sit in the margin at the screen edges. Edge tools on a phone sit inside the safe-area insets (`env(safe-area-inset-top)` and `env(safe-area-inset-bottom)`, see [[sticky-and-fixed-elements]]) so a notch or home indicator never covers them.
 
 **Announce the state.** Every icon button carries an `aria-label`. Beyond that, the accessible baseline
 is the same as any dialog: expose the current scale to screen readers, in the button label ("Zoom in,
@@ -296,5 +296,6 @@ A tooltip on one cell of a flush group opens clear of the whole group. When cell
 - [ ] Lightbox: does the click/pan model follow pointer type, with `+`/`−` buttons and keys beside the gestures?
 - [ ] Lightbox: does the cursor say zoom-in / zoom-out, and does a pan never toggle zoom on release?
 - [ ] Lightbox: does zoom reset on page change, and is the current scale exposed to screen readers?
+- [ ] Lightbox: do the tools sit clear of the image or deliberately on it, never half over its edge, at the screen edges and inside the safe-area insets on a phone?
 - [ ] Do tooltips on flush cells open outside the group and let the pointer pass to the neighbour?
 - [ ] Do all overlays share one shell (surface, border, radius, shadow scale) and one footer order?

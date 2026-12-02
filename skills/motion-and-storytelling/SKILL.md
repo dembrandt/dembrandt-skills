@@ -139,6 +139,7 @@ Background elements moving slower than foreground elements creates depth. In web
 ### Cut vs Dissolve
 - **Hard cut** (instant state change): fast, decisive, efficient. Use for navigation between pages, closing modals.
 - **Dissolve / crossfade**: gradual, considered, connected. Use when two states are related — a tab switching, an image gallery transitioning.
+- **A crossfade overlaps; it never runs in sequence.** Render the new state at once and fade a copy of the old one out over it, in about 200ms. A fade-out followed by a fade-in leaves an empty frame in the middle, doubles the perceived time and makes the control feel slow even when the image is cached. For an image, start the fade only when the new one has decoded (`await img.decode()`); until then keep the old one on top, or the fade reveals an empty frame. Under reduced motion the swap is a hard cut.
 
 ### Scene Setting
 The first frame of a section sets the scene before detail appears. A hero with a strong image and large type, followed by supporting details appearing after a brief delay, is a cinematic opening. The user's eye is directed to the subject before reading begins.
@@ -190,6 +191,7 @@ The media query silences stylesheet animations only. Also switch off what runs f
 - [ ] Are all transitions using `ease-out` (enter), `ease-in` (exit), or `ease-in-out` (reposition)?
 - [ ] Is linear easing avoided?
 - [ ] Are durations under 400ms for component-level transitions?
+- [ ] Does a crossfade fade the old state out over the new one, with no empty frame between?
 - [ ] Are only `transform` and `opacity` animated (not layout properties)?
 - [ ] Do entrance animations move from a meaningful direction (bottom for scroll-reveal, origin for scale)?
 - [ ] Does motion match brand tone (bouncy for playful, precise for enterprise)?
