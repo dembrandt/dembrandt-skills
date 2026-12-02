@@ -133,13 +133,7 @@ Let an image cover its frame only when it is a mood photo meant to be cropped, o
 .product-frame img { width: 75%; height: 75%; object-fit: contain; }
 ```
 
----
-
-## Which Design Source Wins
-
 When a design export and its own screenshot disagree, the screenshot wins. The export is the tool's opinion of the file. The rendering is what shipped.
-
-When a design file holds a component both as a standalone frame and inside a page flow, the flow wins. Standalone frames are drawn first and not always updated when the flow changes, so a build from the frame reproduces a superseded design. Check the flow before taking any value from the frame.
 
 ---
 
@@ -153,7 +147,6 @@ When a design file holds a component both as a standalone frame and inside a pag
 - [ ] Is the real rendering component reused where one exists, instead of a hand-built lookalike?
 - [ ] Do product photos on tinted surfaces use transparent cutouts or a multiply blend?
 - [ ] Is a product image shown whole (`contain`), with a margin when trimmed tight, and `cover` kept for mood and editorial photos and matching shapes?
-- [ ] Were values taken from the page flow in the design file rather than from a standalone frame of the component?
 - [ ] Are all numbers, labels, and capabilities truthful — nothing inflated, mislabelled, or not-yet-real?
 - [ ] Is there any "coming soon" framing on things that already ship?
 - [ ] Is there fabricated marketing chrome (fake dashboards, gradient text, sparkles, decorative terminals) that should be cut?
