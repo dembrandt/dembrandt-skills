@@ -126,7 +126,9 @@ Sometimes a literal screenshot is impossible (pre-launch, sensitive data, a comp
 
 A product shot on a tinted tile needs a transparent cutout. An opaque shot with a baked-in white background shows as a white box on the tint. Where cutouts do not exist, multiply-blend the photo onto the tile so the white vanishes.
 
-When a design export and its own screenshot disagree, the screenshot wins. The export is the tool's opinion of the file. The rendering is what shipped.
+Let an image cover its frame only when it is a mood photo meant to be cropped, or when its shape already matches the frame. Show every other product image whole (`object-fit: contain`): cover silently cuts the sides off a product whose file is not the frame's shape. Fitting is not enough for a file trimmed tight to the product, which still reads as cut off where it touches the frame; give it a margin inside the frame, for example at three quarters of the frame, centred.
+
+When a design export and its own screenshot disagree, the screenshot wins. The export is the tool's opinion of the file. The rendering is what shipped. By the same logic, when a design file holds a component both as a standalone frame and inside a page flow, the flow wins: standalone frames are drawn first and not always updated when the flow changes. Check the flow before taking any value from the frame.
 
 ---
 
@@ -139,6 +141,8 @@ When a design export and its own screenshot disagree, the screenshot wins. The e
 - [ ] Do the values correspond to the input shown (right domain, right source), not another case relabelled?
 - [ ] Is the real rendering component reused where one exists, instead of a hand-built lookalike?
 - [ ] Do product photos on tinted surfaces use transparent cutouts or a multiply blend?
+- [ ] Is a product image shown whole, with a margin when trimmed tight, and cover-fit kept for mood photos and matching shapes?
+- [ ] Were values taken from the page flow in the design file rather than from a standalone frame of the component?
 - [ ] Are all numbers, labels, and capabilities truthful — nothing inflated, mislabelled, or not-yet-real?
 - [ ] Is there any "coming soon" framing on things that already ship?
 - [ ] Is there fabricated marketing chrome (fake dashboards, gradient text, sparkles, decorative terminals) that should be cut?

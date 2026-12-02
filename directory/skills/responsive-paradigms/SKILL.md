@@ -50,6 +50,9 @@ Desktop:              Mobile:
                        [▼ Related]  ← collapsed accordion, still "around the main content"
 ```
 
+### A component switches where its page changes layout
+A component's own breakpoint follows the page layout around it, not the device ranges above. A product gallery shows a hero with a thumbnail grid only beside a second column, such as the buying column; wherever the page is one column, a tablet included, it is one swipeable image. Switched at the phone breakpoint instead, the full image grid stacks above the title, price and action, and a visitor on a one-column tablet layout sees only pictures. Find the width where the page goes from one column to two, and switch the component there.
+
 ### Sticky behaviour can change per breakpoint
 An element that is `position: sticky` on desktop may need to become a fixed bottom bar on mobile, or be removed from sticky positioning entirely to free up screen space.
 
@@ -151,6 +154,7 @@ Show gestures on touch and keys on keyboard, decided from the pointer and hover 
 - [ ] Does a full-bleed block use container query units, so it follows the column at any width?
 - [ ] Does the header brand mark scale with the breakpoint, with logo and menu control sharing the same edge inset?
 - [ ] Do wrapped rows (pills, stats, tags) match the alignment of the context they sit in, rather than defaulting to left in a centered column?
+- [ ] Does each component switch layout at the width where its page changes columns, not at a device breakpoint?
 - [ ] Is stacking the default reflow, with repositioning kept within an element's original container/region rather than moving it into a different scope?
 - [ ] Where labels are shortened or reduced to icon-only, is the full meaning recoverable (tooltip/`aria-label`, a kept-elsewhere label, or an unambiguous icon)?
 - [ ] Are input instructions chosen by pointer capability, with gestures listed where they have no affordance?
