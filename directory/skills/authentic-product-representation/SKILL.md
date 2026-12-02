@@ -74,13 +74,24 @@ Sometimes a literal screenshot is impossible (pre-launch, sensitive data, a comp
 
 ---
 
-## Photos on a Tinted Stage
+## Product Photos in a Frame
 
 A product shot on a tinted tile needs a transparent cutout. An opaque shot with a baked-in white background shows as a white box on the tint. Where cutouts do not exist, multiply-blend the photo onto the tile so the white vanishes.
 
-Let an image cover its frame only when it is a mood photo meant to be cropped, or when its shape already matches the frame. Show every other product image whole (`object-fit: contain`): cover silently cuts the sides off a product whose file is not the frame's shape. Fitting is not enough for a file trimmed tight to the product, which still reads as cut off where it touches the frame; give it a margin inside the frame, for example at three quarters of the frame, centred.
+Let an image cover its frame only when it is a mood photo meant to be cropped, or when its shape already matches the frame. Show every other product image whole (`object-fit: contain`): cover silently cuts the sides off a product whose file is not the frame's shape. A uniform card grid keeps its fixed media box and `cover` for mood and editorial photos ([[repeated-component-alignment]]); a product shot in the same box switches to `contain`. Fitting is not enough for a file trimmed tight to the product, which still reads as cut off where it touches the frame; give it a margin inside the frame:
 
-When a design export and its own screenshot disagree, the screenshot wins. The export is the tool's opinion of the file. The rendering is what shipped. By the same logic, when a design file holds a component both as a standalone frame and inside a page flow, the flow wins: standalone frames are drawn first and not always updated when the flow changes. Check the flow before taking any value from the frame.
+```css
+.product-frame { aspect-ratio: 1; display: grid; place-items: center; }
+.product-frame img { width: 75%; height: 75%; object-fit: contain; }
+```
+
+---
+
+## Which Design Source Wins
+
+When a design export and its own screenshot disagree, the screenshot wins. The export is the tool's opinion of the file. The rendering is what shipped.
+
+When a design file holds a component both as a standalone frame and inside a page flow, the flow wins. Standalone frames are drawn first and not always updated when the flow changes, so a build from the frame reproduces a superseded design. Check the flow before taking any value from the frame.
 
 ---
 
@@ -93,7 +104,7 @@ When a design export and its own screenshot disagree, the screenshot wins. The e
 - [ ] Do the values correspond to the input shown (right domain, right source), not another case relabelled?
 - [ ] Is the real rendering component reused where one exists, instead of a hand-built lookalike?
 - [ ] Do product photos on tinted surfaces use transparent cutouts or a multiply blend?
-- [ ] Is a product image shown whole, with a margin when trimmed tight, and cover-fit kept for mood photos and matching shapes?
+- [ ] Is a product image shown whole (`contain`), with a margin when trimmed tight, and `cover` kept for mood and editorial photos and matching shapes?
 - [ ] Were values taken from the page flow in the design file rather than from a standalone frame of the component?
 - [ ] Are all numbers, labels, and capabilities truthful — nothing inflated, mislabelled, or not-yet-real?
 - [ ] Is there any "coming soon" framing on things that already ship?
