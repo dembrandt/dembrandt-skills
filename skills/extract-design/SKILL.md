@@ -419,6 +419,7 @@ Dembrandt handles common extraction challenges automatically:
 - **Cookie banners** — dismisses common CMP dialogs (OneTrust, cookielaw, GDPR patterns) automatically
 - **Bot detection bypass** — use `--stealth` to opt in to navigator spoofing and human mouse simulation; off by default so the tool identifies itself honestly
 - **robots.txt** — read once per origin and matched against the User-Agent the browser actually sends. Advisory by default; set `DEMBRANDT_ENFORCE_ROBOTS=1` for scheduled jobs and server-side use, where nobody is deciding what may be fetched, and a disallow or a file we could not read skips the target with exit `4`. A missing robots.txt is not a refusal *(0.32+)*
+- **Private addresses**: logo, favicon, PDF logo and sitemap files a public page names are fetched from public addresses only, so a page cannot point them at your machine or network. A page on a local IP, `localhost` or a `.localhost` name may still use private hosts; an intranet page reached by name needs `DEMBRANDT_ALLOW_PRIVATE_FETCH=1`, or it may lose inlined logo bytes and the sitemap *(0.44+)*
 
 ## Checklist After Extraction
 
