@@ -31,6 +31,8 @@ On Claude Code, the plugin is the shorter route: it carries the skills and regis
 /plugin install dembrandt@dembrandt
 ```
 
+Claude Code leaves auto-update off for marketplaces outside its own, so an install stays on the version it got. Turn it on once: `/plugin`, the Marketplaces tab, dembrandt, enable auto-update. Or update by hand with `/plugin marketplace update dembrandt`.
+
 ## Usage
 
 Ask in your own words and the matching skill loads. Ask broadly, "review this screen", and the dembrandt skill runs the whole pipeline.
