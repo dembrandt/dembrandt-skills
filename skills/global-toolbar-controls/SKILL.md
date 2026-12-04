@@ -93,7 +93,7 @@ Global toolbar controls are secondary UI — they should not draw the eye away f
 
 ```css
 .toolbar-control {
-  font-size: var(--text-sm);       /* 13–14px */
+  font-size: var(--text-sm);       /* 14px */
   color: var(--color-text-secondary);
   font-weight: 400;
   padding: 4px 8px;

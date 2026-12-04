@@ -39,8 +39,8 @@ Starting from `base = 16px`, ratio `1.25`:
 
 | Step | Formula | Value | Rounded | Role |
 |---|---|---|---|---|
-| -2 | 16 ÷ 1.25² | 10.24px | 10px | Caption, label-xs |
-| -1 | 16 ÷ 1.25 | 12.80px | 13px | Label, small |
+| -2 | 16 ÷ 1.25² | 10.24px | — | Below the 14px floor, not used |
+| -1 | 16 ÷ 1.25 | 12.80px | 14px | Label, small (raised to the floor) |
 | 0 | 16 | 16px | 16px | Body (base) |
 | +1 | 16 × 1.25 | 20px | 20px | Body-lg, lead |
 | +2 | 16 × 1.25² | 25px | 25px | H4 |
@@ -49,14 +49,13 @@ Starting from `base = 16px`, ratio `1.25`:
 | +5 | 16 × 1.25⁵ | 48.83px | 49px | H1 |
 | +6 | 16 × 1.25⁶ | 61.04px | 61px | Display |
 
-Round to whole pixels or rem — the ratio provides the intent, exact pixel rounding is fine.
+Round to whole pixels or rem — the ratio provides the intent, exact pixel rounding is fine. Steps below base never go under 14px: raise them to the floor or drop them.
 
 ## Design Tokens (CSS custom properties)
 
 ```css
 :root {
-  --text-xs:   0.625rem;  /* 10px  — caption */
-  --text-sm:   0.813rem;  /* 13px  — label   */
+  --text-sm:   0.875rem;  /* 14px  — label   */
   --text-base: 1rem;      /* 16px  — body    */
   --text-lg:   1.25rem;   /* 20px  — lead    */
   --text-xl:   1.563rem;  /* 25px  — h4      */
@@ -96,11 +95,12 @@ With a modular scale, every size step carries the same visual weight of change. 
 
 - **16px** — standard body text, the default base
 - **14px** — acceptable for secondary UI text (labels, captions, metadata) used sparingly
-- **Below 14px** — do not use. Even at high DPI, sub-14px text fails WCAG contrast requirements for normal text and creates accessibility issues.
+- **12px** — two exceptions only: an eyebrow, and words inside a chart, treemap or badge. Both stay short, weight 500 or heavier, at 4.5:1 contrast, and never carry text the user reads to act.
+- **Below 14px otherwise** — do not use. WCAG sets no minimum size; this floor is a readability stance, because small text is the first to break under low contrast, glare and zoomed-out screens.
 
-In the modular scale, this means the base (`step 0`) should be 16px, and negative steps (step -1, step -2) should be used only for genuinely secondary content — never for body copy or primary labels.
+In the modular scale, this means the base (`step 0`) should be 16px, and the negative step (step -1, raised to 14px) should be used only for genuinely secondary content — never for body copy or primary labels.
 
-**The 1% heuristic.** Sub-16px text is the rare exception (target: under ~1% of a page, never below 14px). Nobody counts characters, so apply it as a role test:
+**The 1% heuristic.** Sub-16px text is the rare exception (target: under ~1% of a page, never below 14px outside the two 12px exceptions). Nobody counts characters, so apply it as a role test:
 
 - **May go below 16px** — a fixed whitelist of glanced-at roles: timestamps, captions, table metadata, helper text, fine print, badge labels.
 - **Never** — body copy, primary labels, list item titles, anything actually read to do the task.
@@ -329,7 +329,7 @@ Use specific typographic roles to provide context and guide the user through the
 
 | Role | Visual Treatment | Purpose |
 |---|---|---|
-| **Pre-title (Eyebrow)** | Small (12–13px), often all-caps, subtle letter-spacing (`≤ 0.04em`), muted colour | Provides context or category without distracting from the main heading |
+| **Pre-title (Eyebrow)** | Small (14px, or 12px under the eyebrow exception), often all-caps, subtle letter-spacing (`≤ 0.04em`), muted colour | Provides context or category without distracting from the main heading |
 | **Heading** | Large, bold, modular scale step +3 to +5 | The primary hook or subject |
 | **Ingress (Lead text)** | Larger than body (step +1), slightly bolder or higher line-height | Summarises the core value; bridging the heading and the body copy |
 | **Body** | Base size (16px), regular weight, comfortable line-height (1.5) | The primary reading experience |
@@ -386,7 +386,7 @@ Hints, metadata, captions and HUD labels are read too, so they default to the sa
 - [ ] Are all font sizes derived from a single base + ratio?
 - [ ] Is the base size 16px or larger?
 - [ ] Is 14px used only for secondary/metadata text, never for body copy?
-- [ ] Is nothing below 14px used anywhere in the UI?
+- [ ] Is nothing below 14px used, apart from 12px eyebrows and words inside marks?
 - [ ] Counting distinct sub-16px text roles on a screen, are there only a few (≤3) and all from the secondary whitelist — never reading content?
 - [ ] Is body letter-spacing 0, with uppercase-label tracking capped at `0.04em` and used only when air is needed?
 - [ ] Does light-on-dark text use a slightly heavier cut to compensate for halation?
