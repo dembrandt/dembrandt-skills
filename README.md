@@ -1,6 +1,6 @@
 # dembrandt-skills
 
-[![skills.sh installs](https://skills.sh/b/dembrandt/dembrandt-skills)](https://skills.sh/dembrandt/dembrandt-skills)
+[![skills.sh installs](https://skills.sh/b/dembrandt/dembrandt-skills?label=installs)](https://skills.sh/dembrandt/dembrandt-skills)
 [![CI](https://github.com/dembrandt/dembrandt-skills/actions/workflows/test.yml/badge.svg)](https://github.com/dembrandt/dembrandt-skills/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
