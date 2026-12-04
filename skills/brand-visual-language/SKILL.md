@@ -145,6 +145,8 @@ Icons let the eye skip the word — but only unambiguous ones, and only where sc
 ### Unicode for structure, icons for meaning
 Unicode glyphs (arrows, dots, chevrons) serve scaffolding that degrades gracefully. Anything that carries meaning is a shipped icon with a fixed rendering. A font-dependent glyph in a status column looks different on every platform.
 
+When a mark has to read strong, a plus or an arrow rating a level, and the icon set's glyph cannot carry the weight, draw it as a shape whose stroke length and thickness you set, and ship it as an icon of its own so it still renders the same everywhere; arms of about five times the stroke width are a starting point that reads as a deliberate mark. Do not reach for the font's bold glyph: it thickens the stroke without lengthening the arms, so it looks stubby, and enlarging it breaks the line's alignment before it fixes the proportion.
+
 ### A verb icon belongs to a button
 A pencil, a trash can, a plus: these promise an action. Never spend one on a passive type marker. A row whose type icon is a pencil reads as editable whether or not it is.
 
@@ -199,7 +201,7 @@ Where an old application does have variables — a Bootstrap or Sass build usual
 - [ ] Are rounded icon corners used for friendly brands and sharp corners for technical brands?
 - [ ] Are standard concepts (settings, profile, search, delete, notifications) using the conventional icon rather than an invented one?
 - [ ] Are icons used only where recognition pays off — not sprinkled on every label as decoration?
-- [ ] Do meaning-bearing marks use shipped icons, with unicode kept to scaffolding?
+- [ ] Do meaning-bearing marks use shipped icons, with unicode kept to scaffolding, and a drawn shape where a strong mark needs proportions the icon set lacks?
 - [ ] Are verb icons reserved for actions, never used as type markers?
 - [ ] Is the icon set version pinned, and does each concept use one glyph across the family?
 - [ ] Is the border-radius adjusted for surface size (e.g., larger for modals, tighter 2-8px for wells/backgrounds)?
