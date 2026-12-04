@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const OUT = 'directory';
+const OUT = 'dist';
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, '.claude-plugin'), { recursive: true });
 
