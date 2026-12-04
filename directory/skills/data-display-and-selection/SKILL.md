@@ -165,6 +165,8 @@ For wide tables that scroll horizontally, the first column (row identifier — n
 
 **A comparison table opens at the viewer's own column.** When one column is the viewer's own (their plan or region) and the table is wider than the screen, open it scrolled so that column sits right after the pinned labels. Leave the next column partly visible where there is one; cut-off content signals that the table scrolls. Set the position once on open, instantly rather than animated and mirrored in right-to-left layouts, never after the viewer has scrolled, and check that the pinned labels cover no part of the column.
 
+**Marking the viewer's column must not move it.** A ribbon, ring or label on the viewer's own column takes space; reserve the same space in every column, or draw the mark outside the flow, so the headings and values stay on the same baselines as their neighbours. A column a few pixels lower reads as a layout bug exactly where the mark draws the eye.
+
 ### Row actions
 Per-row actions (Edit, Delete, View) appear on hover in the rightmost column. Do not show them at rest — they add visual noise.
 
@@ -255,6 +257,7 @@ Give one-click copy to identifiers a user carries into an email or another syste
 - [ ] Are per-row actions shown on hover only, not at rest?
 - [ ] Does each indicator carry its own values and identifiers, with at most one legend per page and none inside rows or components?
 - [ ] Does a wide comparison table open with the viewer's own column beside the pinned labels and the next one partly visible?
+- [ ] Does the mark on the viewer's own column leave its headings and values on the same baselines as the other columns?
 - [ ] Is the table header sticky when the table scrolls vertically?
 - [ ] Do missing values show a muted en dash with a text alternative, never "N/A", and is zero written as `0`?
 - [ ] Are key numbers given a reference (%, average, delta, comparison) rather than shown bare?

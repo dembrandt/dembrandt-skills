@@ -66,6 +66,7 @@ This skill governs whether a visual is *credible*; what it has to accomplish in 
 Idealised placeholder content hides the problems your design will actually face.
 
 - **No lorem ipsum.** Use real copy, or the closest draft of it. Real words have real lengths, real line-wraps, real awkward edge cases. Latin filler is uniformly tidy in a way your content never will be.
+- **Every line traces to a source.** Take product copy from the owner's document where one exists, and flag or remove any line written while building; an invented helper line reads as a statement the business never made. A label lifted from a comparison keeps its meaning only inside that comparison, so a column header shown alone on one card reads as jargon. Put it back where its neighbours explain it.
 - **Real names, real numbers, real lengths.** "John Smith / $1,234" is a fantasy dataset. Use the longest realistic name, the account with 0 items, the title that wraps to three lines. If the design only looks good with perfect data, it is not finished.
 - **Design the empty, loading, error, and overflow states too** — they are the product as much as the happy path. A screenshot that only ever shows the full, perfect state is selling a product that does not exist.
 
@@ -140,6 +141,7 @@ When a design export and its own screenshot disagree, the screenshot wins. The e
 ## Review Checklist
 
 - [ ] Is there any lorem ipsum or obviously idealised placeholder content left? (There should be none.)
+- [ ] Does every line of copy trace to the owner's source, with labels kept in the context they were written for?
 - [ ] Does the content use realistic lengths — the long name, the empty list, the three-line title?
 - [ ] Are the empty, loading, error, and overflow states represented, not just the perfect state?
 - [ ] When the visual stands in for product output, does it match the real format, ordering, and truncation?

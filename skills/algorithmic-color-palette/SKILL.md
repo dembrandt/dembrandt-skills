@@ -91,6 +91,8 @@ Pure black `#000000` on pure white `#FFFFFF` causes halation and eye strain. Use
 ### Publish Roles, Not Only Swatches
 Named chips with hex values are not a system until each colour has a role: surface, surface tint, text, link, accent, decoration. Name the humble roles too, the off-white behind cards, stripes and hairlines. A role left unnamed is filled by a framework default, which is how an off-brand neutral ends up painting most of the pixels. Two teams inventing the same missing tint with different values means a role is missing, not a colour.
 
+The accent and the text role are separate even when they share a hue. A saturated brand accent usually falls below 4.5:1 as text, so keep the bright step for marks and fills and give text a darker step of the same hue. Measure it on every surface it can land on, tinted rows and stripes included: a step that passes on white can fail on a light grey row. If the system has the value only under another role, such as a hover colour, add a text token rather than borrowing it.
+
 ### Method: desaturate + adjust lightness
 
 ```
@@ -234,6 +236,7 @@ Premium UIs avoid pure black shadows. Use a very dark, desaturated brand hue.
 - [ ] Does each brand colour have at minimum: subtle, base, hover, active variants?
 - [ ] Does every colour carry a role (surface, text, link, accent), including the off-white for cards and hairlines?
 - [ ] Are semantic colours aligned in Saturation and Lightness to create a cohesive visual weight?
+- [ ] Does brand-coloured text use a darker text step of the accent, measured at 4.5:1 on every surface it sits on?
 - [ ] Is there a dedicated `--color-focus` token that meets accessibility contrast requirements?
 - [ ] Are selection, overlay, and shadow colours derived from the brand hue rather than generic black/grey?
 - [ ] Are disabled states neutral (greys) to avoid confusion with interactive brand colours?

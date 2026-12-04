@@ -53,6 +53,9 @@ Desktop:              Mobile:
 ### A layout-dependent component switches with its container
 The device paradigms above still set input, navigation and density. A component whose layout depends on what sits beside it switches with the space it actually has, not with a device range. Size it by its own container with a container query (`@container`), which follows the page's column change automatically; where a media query has to do it, use the width where the page goes from one column to two. A product gallery shows a hero with a thumbnail grid only beside a second column, such as the buying column, and one swipeable image wherever the page is one column, a tablet included. Switched at the phone breakpoint instead, the full image grid stacks above the title, price and action, and a visitor on a one-column tablet layout sees only pictures.
 
+### A split layout's photo becomes the background
+When a two-column page with a portrait photo beside a form or card collapses to one column, do not stack the photo above as a short wide band: it cuts off the subject and pushes the form below the fold. Let the photo fill the area behind the form and set the form on it as a card, with the footer on a plain surface below. Anchor the image position on its subject, and if the subject still does not survive the narrow crop, serve a different photo or crop there ([[visual-emphasis-and-hierarchy]] covers composing around the subject).
+
 ### Sticky behaviour can change per breakpoint
 An element that is `position: sticky` on desktop may need to become a fixed bottom bar on mobile, or be removed from sticky positioning entirely to free up screen space.
 
@@ -155,6 +158,7 @@ Show gestures on touch and keys on keyboard, decided from the pointer and hover 
 - [ ] Does the header brand mark scale with the breakpoint, with logo and menu control sharing the same edge inset?
 - [ ] Do wrapped rows (pills, stats, tags) match the alignment of the context they sit in, rather than defaulting to left in a centered column?
 - [ ] Does a component whose layout depends on its neighbours switch by a container query, or at the page's column change, rather than at a device breakpoint?
+- [ ] When a split layout with a photo collapses, does the photo become the background behind the card, with a crop that keeps its subject?
 - [ ] Is stacking the default reflow, with repositioning kept within an element's original container/region rather than moving it into a different scope?
 - [ ] Where labels are shortened or reduced to icon-only, is the full meaning recoverable (tooltip/`aria-label`, a kept-elsewhere label, or an unambiguous icon)?
 - [ ] Are input instructions chosen by pointer capability, with gestures listed where they have no affordance?
