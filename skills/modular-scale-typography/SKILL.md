@@ -135,9 +135,9 @@ With a modular scale, every size step carries the same visual weight of change. 
 
 - **16px** — standard body text, the default base
 - **14px** — acceptable for secondary UI text (labels, captions, metadata) used sparingly
-- **Below 14px** — do not use. Even at high DPI, sub-14px text fails WCAG contrast requirements for normal text and creates accessibility issues.
+- **Below 14px** — do not use. WCAG sets no minimum size; this floor is a readability stance, because small text is the first to break under low contrast, glare and zoomed-out screens.
 
-In the modular scale, this means the base (`step 0`) should be 16px, and negative steps (step -1, step -2) should be used only for genuinely secondary content — never for body copy or primary labels.
+In the modular scale, this means the base (`step 0`) should be 16px, and the negative step (step -1, raised to 14px) should be used only for genuinely secondary content — never for body copy or primary labels.
 
 **The 1% heuristic.** Sub-16px text is the rare exception (target: under ~1% of a page, never below 14px). Nobody counts characters, so apply it as a role test:
 

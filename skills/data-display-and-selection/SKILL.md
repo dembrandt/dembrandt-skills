@@ -287,7 +287,7 @@ If people select, edit and count lines, keep the line as the table row and rende
 
 **Plus and minus mean a before and an after.** Use added and removed marks only when the same thing is compared at two times. When peers sit side by side, a value one side lacks is reported as absent in plain words and gets no diff mark: "− shop: no gradients" says the shop removed them, which nobody did.
 
-**Words inside a mark stay label size.** Text in a treemap, chart or badge grid is read like any other label: about 12px at the smallest. When the mark has to shrink, merge or drop cells, widen the mark, or remove the words; never scale the words down with it. A mark whose labels fall to 7–8px reads as decoration with noise in it.
+**Words inside a mark stay label size.** Text in a treemap, chart or badge grid is read like any other label: 14px at the smallest, the same floor as [`modular-scale-typography`](../modular-scale-typography/SKILL.md). When the mark has to shrink, merge or drop cells, widen the mark, or remove the words; never scale the words down with it. A mark whose labels fall to 7–8px reads as decoration with noise in it.
 
 ### The Title Is the Link, the Card Is Inert
 
