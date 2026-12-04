@@ -1,6 +1,6 @@
 ---
 name: ui-context-and-scope
-description: Show where the user is and what their actions affect — breadcrumbs, regions, scope labels. Use when designing deep navigation or multi-section layouts.
+description: Show where the user is and what their actions affect — breadcrumbs, regions, scope labels, sign-in screens. Use when designing deep navigation, multi-section layouts or a sign-in page.
 ---
 
 # UI Context and Scope
