@@ -79,8 +79,8 @@ Starting from `base = 16px`, ratio `1.25`:
 
 | Step | Formula | Value | Rounded | Role |
 |---|---|---|---|---|
-| -2 | 16 ÷ 1.25² | 10.24px | 10px | Caption, label-xs |
-| -1 | 16 ÷ 1.25 | 12.80px | 13px | Label, small |
+| -2 | 16 ÷ 1.25² | 10.24px | — | Below the 14px floor, not used |
+| -1 | 16 ÷ 1.25 | 12.80px | 14px | Label, small (raised to the floor) |
 | 0 | 16 | 16px | 16px | Body (base) |
 | +1 | 16 × 1.25 | 20px | 20px | Body-lg, lead |
 | +2 | 16 × 1.25² | 25px | 25px | H4 |
@@ -89,14 +89,13 @@ Starting from `base = 16px`, ratio `1.25`:
 | +5 | 16 × 1.25⁵ | 48.83px | 49px | H1 |
 | +6 | 16 × 1.25⁶ | 61.04px | 61px | Display |
 
-Round to whole pixels or rem — the ratio provides the intent, exact pixel rounding is fine.
+Round to whole pixels or rem — the ratio provides the intent, exact pixel rounding is fine. Steps below base never go under 14px: raise them to the floor or drop them.
 
 ## Design Tokens (CSS custom properties)
 
 ```css
 :root {
-  --text-xs:   0.625rem;  /* 10px  — caption */
-  --text-sm:   0.813rem;  /* 13px  — label   */
+  --text-sm:   0.875rem;  /* 14px  — label   */
   --text-base: 1rem;      /* 16px  — body    */
   --text-lg:   1.25rem;   /* 20px  — lead    */
   --text-xl:   1.563rem;  /* 25px  — h4      */
@@ -369,7 +368,7 @@ Use specific typographic roles to provide context and guide the user through the
 
 | Role | Visual Treatment | Purpose |
 |---|---|---|
-| **Pre-title (Eyebrow)** | Small (12–13px), often all-caps, subtle letter-spacing (`≤ 0.04em`), muted colour | Provides context or category without distracting from the main heading |
+| **Pre-title (Eyebrow)** | Small (14px), often all-caps, subtle letter-spacing (`≤ 0.04em`), muted colour | Provides context or category without distracting from the main heading |
 | **Heading** | Large, bold, modular scale step +3 to +5 | The primary hook or subject |
 | **Ingress (Lead text)** | Larger than body (step +1), slightly bolder or higher line-height | Summarises the core value; bridging the heading and the body copy |
 | **Body** | Base size (16px), regular weight, comfortable line-height (1.5) | The primary reading experience |
