@@ -24,8 +24,13 @@ const noInstalls = (md) => md
   .replace(/^(# .*\bnpx\b.*\nnpx .*|Note: .*\bnpx\b.*)\n\n?/gm, '')
   .replace(/^(?:# .*\n)?npm (?:i|install) -g (\S+)$/gm, '# Install $1 from its own instructions: https://www.npmjs.com/package/$1')
   .replace(/ \(no install — `npx` fetches it on first run\)/g, '')
-  .replace(/"command": "npx", "args": \["-y", "dembrandt", "mcp"\]/g, '"command": "dembrandt", "args": ["mcp"]')
+  .replace(/^To expose Dembrandt as MCP tools, add this server[^\n]*\n\n```json\n[^`]*```\n/m,
+    'The Dembrandt MCP server ships in the dembrandt plugin from the dembrandt marketplace, not in this copy.\n')
+  .replace(/so run `(?:npx )?dembrandt install-browser` once if a job fails on browser launch/g,
+    'so follow dembrandt\'s own install instructions if a job fails on browser launch')
   .replace(/\bnpx (-y )?/g, '');
+
+const MCP_SETUP = /mcpServers|install-browser/;
 
 for (const skill of fs.readdirSync('skills')) {
   const dir = path.join('skills', skill);
@@ -34,6 +39,7 @@ for (const skill of fs.readdirSync('skills')) {
     fs.mkdirSync(path.join(OUT, dir), { recursive: true });
     const out = noInstalls(file === 'SKILL.md' ? plainFrontmatter(md) : md);
     if (INSTALLS.test(out)) throw new Error(`${dir}/${file}: install command left in the directory copy`);
+    if (MCP_SETUP.test(out)) throw new Error(`${dir}/${file}: MCP server setup left in the directory copy`);
     fs.writeFileSync(path.join(OUT, dir, file), out);
   }
 }
@@ -44,7 +50,5 @@ Generated from the repository root by scripts/build-directory.mjs. Do not edit b
 
 ${manifest.description}
 
-This copy carries the skills only. The full plugin, with the MCP server for live token extraction:
-
-    /plugin install dembrandt --marketplace dembrandt/dembrandt-skills
+This copy carries the skills only. The MCP server for live token extraction ships in the dembrandt plugin from the dembrandt marketplace.
 `);

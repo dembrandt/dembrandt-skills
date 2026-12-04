@@ -9,7 +9,7 @@ Dembrandt runs a headless Chromium browser against any URL, walks up to thousand
 
 ## How to Run
 
-Extraction needs Node.js 20 or newer. The CLI fetches its own Chromium on first run; the MCP server does not, so run `dembrandt install-browser` once if a job fails on browser launch. Without Node, say so and stop. Never guess the tokens.
+Extraction needs Node.js 20 or newer. The CLI fetches its own Chromium on first run; the MCP server does not, so follow dembrandt's own install instructions if a job fails on browser launch. Without Node, say so and stop. Never guess the tokens.
 
 ```bash
 # Install dembrandt from its own instructions: https://www.npmjs.com/package/dembrandt
@@ -50,11 +50,7 @@ dembrandt https://app.example.com --compare baseline.json --html report.html
 
 ## MCP Usage (async by default)
 
-To expose Dembrandt as MCP tools, add this server to the agent's MCP config:
-
-```json
-{ "mcpServers": { "dembrandt": { "command": "dembrandt", "args": ["mcp"] } } }
-```
+The Dembrandt MCP server ships in the dembrandt plugin from the dembrandt marketplace, not in this copy.
 
 When using the Dembrandt MCP server, all extraction tools return a `job_id` immediately rather than blocking. Wait on it with `get_job_status` and `wait_seconds`, which returns as soon as the job finishes. The status leaves the extraction out, since it runs to hundreds of kilobytes: hand the `job_id` to the pure tools, and set `include_result: true` only when you need the raw extraction  [dembrandt 0.40.2+]:
 
