@@ -200,7 +200,7 @@ Measure it instead of nudging until it looks right. Rasterise the glyph, take th
 
 ```py
 from PIL import Image
-a = Image.open("icon.png").convert("RGBA").split()[3]     # alpha = ink coverage
+a = Image.open("glyph.png").convert("RGBA").split()[3]     # alpha = ink coverage
 px, w, h = a.load(), *a.size
 tot = sum(px[x, y] for y in range(h) for x in range(w))
 cy  = sum(px[x, y] * y for y in range(h) for x in range(w)) / tot

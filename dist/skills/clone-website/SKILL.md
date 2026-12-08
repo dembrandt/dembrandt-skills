@@ -42,9 +42,7 @@ Rendered state is the specification, not the file the server sent.
 Markup carries text verbatim and names every asset URL without a screenshot in
 the loop.
 
-```bash
-wget -r -l 3 -k -p -E -nc https://example.com/page
-```
+Mirror it with wget in recursive mode: three levels deep, page requisites included, links converted for local viewing.
 
 Host-spanning is left out on purpose: CDN assets stay unfetched, their URLs are
 in the markup, and they get downloaded directly at step 4. `wget` does not run

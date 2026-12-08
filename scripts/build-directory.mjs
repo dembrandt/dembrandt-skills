@@ -28,9 +28,12 @@ const noInstalls = (md) => md
     'The Dembrandt MCP server ships in the dembrandt plugin from the dembrandt marketplace, not in this copy.\n')
   .replace(/so run `(?:npx )?dembrandt install-browser` once if a job fails on browser launch/g,
     'so follow dembrandt\'s own install instructions if a job fails on browser launch')
+  .replace(/^```bash\nwget -r -l 3 .*\n```\n/m,
+    'Mirror it with wget in recursive mode: three levels deep, page requisites included, links converted for local viewing.\n')
   .replace(/\bnpx (-y )?/g, '');
 
 const MCP_SETUP = /mcpServers|install-browser/;
+const FETCH_COMMAND = /^(wget|curl) /m;
 
 for (const skill of fs.readdirSync('skills')) {
   const dir = path.join('skills', skill);
@@ -40,6 +43,8 @@ for (const skill of fs.readdirSync('skills')) {
     const out = noInstalls(file === 'SKILL.md' ? plainFrontmatter(md) : md);
     if (INSTALLS.test(out)) throw new Error(`${dir}/${file}: install command left in the directory copy`);
     if (MCP_SETUP.test(out)) throw new Error(`${dir}/${file}: MCP server setup left in the directory copy`);
+    if (FETCH_COMMAND.test(out)) throw new Error(`${dir}/${file}: download command left in the directory copy`);
+    if (out.includes('icon.png')) throw new Error(`${dir}/${file}: names the plugin icon file`);
     fs.writeFileSync(path.join(OUT, dir, file), out);
   }
 }
