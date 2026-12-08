@@ -175,7 +175,7 @@ Per-row actions (Edit, Delete, View) appear on hover in the rightmost column. Do
 [Name]  [Status]  [Date]  [Amount]  [Edit] [⋯]  ← on hover
 ```
 
-**A withheld action leaves one constant phrase in its slot.** When a row's action is unavailable and several independent checks can cause it, the slot states the consequence in the same words on every blocked row, and the failed checks are listed on demand as label and value pairs. Per-cause text in the row works for one cause and breaks at two: it truncates, grows a "+2" or shows the first and hides the rest, and a column of varying texts cannot be scanned. The list opens on focus and tap as well as hover.
+**A withheld action leaves one constant phrase in its slot.** When an action that shows in the row at rest is unavailable and several independent checks can cause it, the slot states the consequence in the same words on every blocked row, and the failed checks are listed on demand as label and value pairs. Per-cause text in the row works for one cause and breaks at two: it truncates, grows a "+2" or shows the first and hides the rest, and a column of varying texts cannot be scanned. The list opens on focus and tap as well as hover.
 
 **A one-way action shows its result in its own slot.** When a row action cannot be repeated (send, release, approve), the result replaces the button: the created reference, a timestamp, or a short state. A separate status column repeats what the button's presence already said and splits one fact across two places. Size the slot to the button so rows stay aligned before and after.
 
@@ -270,7 +270,7 @@ Give one-click copy to identifiers a user carries into an email or another syste
 - [ ] Is a graph used where the story is a trend/distribution/comparison, and is time-evolving data shown as a time-series, not just a snapshot?
 - [ ] Are chart types familiar and widely understood (bar/line/area/pie/sparkline) rather than exotic ones that must be learned before they can be read?
 - [ ] Are controls that need a new fetch in the form, and filters on loaded rows in a toolbar above the results?
-- [ ] Does a row whose action is withheld show one constant phrase in the action's slot, with the causes listed on demand and reachable by keyboard and touch?
+- [ ] Does a row whose at-rest action is withheld show one constant phrase in the action's slot, with the causes listed on demand and reachable by keyboard and touch?
 - [ ] Does a one-way row action show its result in the slot the button occupied, instead of a separate status column?
 - [ ] Does a chart/infographic use a small, semantic palette (≤2–3 colours, traffic-light or a known convention), with each colour meaning one thing — and a legend/tooltips where the encoding isn't self-evident?
 - [ ] Where the line is the unit, is grouping shown as header rows in one flat table rather than accordions?
