@@ -237,10 +237,15 @@ Per-row actions (Edit, Delete, View) appear on hover in the rightmost column. Do
 [Name]  [Status]  [Date]  [Amount]  [Edit] [⋯]  ← on hover
 ```
 
+**A withheld action leaves one constant phrase in its slot.** When an action that shows in the row at rest is unavailable and several independent checks can cause it, the slot states the consequence in the same words on every blocked row, and the failed checks are listed on demand as label and value pairs. Per-cause text in the row works for one cause and breaks at two: it truncates, grows a "+2" or shows the first and hides the rest, and a column of varying texts cannot be scanned. The list opens on focus and tap as well as hover.
+
 **A one-way action shows its result in its own slot.** When a row action cannot be repeated (send, release, approve), the result replaces the button: the created reference, a timestamp, or a short state. A separate status column repeats what the button's presence already said and splits one fact across two places. Size the slot to the button so rows stay aligned before and after.
 
 ### Column resize and reorder
 For enterprise data tables: allow columns to be resized by dragging the header border, and reordered by dragging the header. Persist the layout.
+
+### Export
+An export uses the labels the screen uses: a field carries the same name in the detail view, the list column and the export header, or the reader doubts it is the same data. Name the action after the format it produces: a button that promises one format and downloads another reads as a fault.
 
 ### Empty cells
 **Never write "N/A".** It is English jargon that does not translate, it means two things at once (not applicable, not available), and repeated down a column it outweighs the real values. Mark a missing value with an en dash (–) in muted text, aligned like the column's values, with a text alternative such as "No value" for screen readers. A hyphen reads as a minus sign next to numbers.
@@ -293,7 +298,7 @@ If people select, edit and count lines, keep the line as the table row and rende
 
 In a list of records, the record's name opens it. A link stretched over the whole card leaves no room for a second destination without nested anchors, puts hover styling on the entire surface, and turns every text selection into a navigation. A second destination, such as the live site, gets its own icon beside the name.
 
-A table or list row whose job is to open a detail view is the exception: the whole row is one target, because a small icon or name as the only way in is a target people miss. Stretch the row's one real link over the full width (an `::after` covering the row) rather than a click handler, which loses keyboard access, middle-click and the link role. The objections to a whole-card link are met by layering, not by giving up the row: a second destination and any control sit above the overlay with their own stacking, and a value people copy gets its copy button there too. Where rows are selectable, the row click selects (see above) and the name stays the link; one row never does both. Cells stay on one line with an ellipsis, and the table scrolls sideways before any cell wraps, so every row keeps one height and the column stays scannable. The ellipsis clips only the picture: the full text stays in the DOM for screen readers and on the detail page the row opens, which is also how touch users read it. A `title` is a pointer convenience on top, never the only way to the text.
+A table or list row whose job is to open a detail view is the exception: the whole row is one target, because a small icon or name as the only way in is a target people miss. Stretch the row's one real link over the full width (an `::after` covering the row) rather than a click handler, which loses keyboard access, middle-click and the link role. The objections to a whole-card link are met by layering, not by giving up the row: a second destination and any control sit above the overlay with their own stacking, and a value people copy gets its copy button there too. Where rows are selectable, the row click selects (see above) and the name stays the link; one row never does both. Cells stay on one line with an ellipsis, and the table scrolls sideways before any cell wraps, so every row keeps one height and the column stays scannable. The ellipsis clips only the picture: the full text stays in the DOM for screen readers and on the detail page the row opens, which is also how touch users read it. A `title` is a pointer convenience on top, never the only way to the text. An arrow or chevron that marks rows as links sits at a fixed edge of the row or is dropped; trailing the label, it lands somewhere else on every row and reads as scatter.
 
 Decide per card. A card may be one link as a whole only when it has a single destination, nothing else to interact with, and no text the reader would copy. Otherwise it stays a plain container with a labelled link inside. A link never contains another link.
 
@@ -321,11 +326,13 @@ Give one-click copy to identifiers a user carries into an email or another syste
 - [ ] Does a wide comparison table open with the viewer's own column beside the pinned labels and the next one partly visible?
 - [ ] Does the mark on the viewer's own column leave its headings and values on the same baselines as the other columns?
 - [ ] Is the table header sticky when the table scrolls vertically?
+- [ ] Does an export use the same field names as the screen, with the export action named after its real format?
 - [ ] Do missing values show a muted en dash with a text alternative, never "N/A", and is zero written as `0`?
 - [ ] Are key numbers given a reference (%, average, delta, comparison) rather than shown bare?
 - [ ] Is a graph used where the story is a trend/distribution/comparison, and is time-evolving data shown as a time-series, not just a snapshot?
 - [ ] Are chart types familiar and widely understood (bar/line/area/pie/sparkline) rather than exotic ones that must be learned before they can be read?
 - [ ] Are controls that need a new fetch in the form, and filters on loaded rows in a toolbar above the results?
+- [ ] Does a row whose at-rest action is withheld show one constant phrase in the action's slot, with the causes listed on demand and reachable by keyboard and touch?
 - [ ] Does a one-way row action show its result in the slot the button occupied, instead of a separate status column?
 - [ ] Does a chart/infographic use a small, semantic palette (≤2–3 colours, traffic-light or a known convention), with each colour meaning one thing — and a legend/tooltips where the encoding isn't self-evident?
 - [ ] Where the line is the unit, is grouping shown as header rows in one flat table rather than accordions?
@@ -333,7 +340,7 @@ Give one-click copy to identifiers a user carries into an email or another syste
 - [ ] Does every bar or cell in a repeated mark carry a value, with the mark removed otherwise?
 - [ ] Are + and − used only for change over time, with cross-peer absence stated without a diff mark?
 - [ ] Do cards link from the title only, with a second destination as its own icon?
-- [ ] Does a non-selectable row that opens a detail view open from its whole width through one stretched link, with inner controls above it and cells kept to one line?
+- [ ] Does a non-selectable row that opens a detail view open from its whole width through one stretched link, with inner controls above it, cells kept to one line and any link icon at a fixed edge?
 - [ ] Is a whole-card link used only for a card with one destination and nothing inside to click or copy?
 - [ ] Do copy buttons sit on identifiers only, confirm at the button, stay on the value's line, and hide when the value is empty?
 - [ ] Do empty values sort last in both directions, and is a browser sort on paged data stated or moved to the server?

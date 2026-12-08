@@ -25,6 +25,8 @@ Every status colour added to a system is a cognitive burden on the user. They mu
 
 **A terminal state never looks open.** Lost, rejected and cancelled records do not share the neutral pill of open ones, or a list cannot be scanned for what is still alive. A failed end (lost, rejected) takes the error tone, a cancelled one a muted tone visibly fainter than the open neutral, its text still at readable contrast; orange stays reserved for warnings. The same state takes the same colour wherever it appears, in a pill and in a progress path alike. In a stepper, the failed end has its own colour apart from the current step, and each step's name stays visible as text; a tooltip does not exist on touch.
 
+**A record's state is shown once.** On a detail page one status element and at most one progress element carry the state. Keep it out of the field list, and do not add a banner and a related-record card that both point to the same follow-up. The same word three times in one viewport sends the reader looking for a difference between the instances and pushes the fields with new information down.
+
 When in doubt, cut the colour — neutral grey communicates status without semantic weight, and neutral is better than a misused semantic colour.
 
 ## Orange Is Always a Warning
@@ -100,6 +102,7 @@ This is about amount, not state. Status still takes the semantic palette above, 
 - [ ] Are record types and in-progress states that need no action free of status colour, with green kept for a good outcome or healthy state?
 - [ ] Do terminal states (lost, rejected, cancelled) look different from open ones, in the same colour in every place?
 - [ ] Does a stepper show every step name as text and give a failed end its own colour?
+- [ ] Does a detail page show the record's state once, in one status element and at most one progress element?
 - [ ] Is orange/amber reserved exclusively for warnings?
 - [ ] Does every error message state what went wrong and what to do next?
 - [ ] Do all transient errors (network, timeout) have a retry action?

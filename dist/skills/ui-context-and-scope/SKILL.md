@@ -86,6 +86,7 @@ The login / sign-up screen is where the user hands over a password — an inhere
 
 - **It must feel unmistakably like the brand.** A generic or off-brand login page reads as suspicious ("is this really them, or a phishing page?"). Carry the full brand identity — logo, colours, type, tone — into the auth screens.
 - **It says what is inside.** A bare form tells an invited user nothing about why to sign in. Beside the form, one panel carries the tagline and a short list of what the user gets after signing in, described in general words, never shown with real data (see the shell rule below). Keep the page one framed surface; an outer card around the form and the panel makes it look like a mock-up.
+- **Credentials are typed once.** When sign-in is hosted by an identity provider, the product's own entry page may welcome and explain, but it carries one button named for where it leads and no credential fields. Fields there are sent nowhere, so the user types everything twice and a forgotten-password link has nothing behind it.
 - **The URL must live in the customer's own ecosystem.** Host auth on the customer's domain or a clear subdomain — `app.customer.com`, `customer.com/login` — not a random third-party URL. Keep the path shallow and legible (at most `domain/path/path`, only meaningful query params). Users read the address bar to judge safety; an opaque redirect chain reads as phishing.
 
 **Logged out mounts no shell.** Render the login view at the root and nothing behind it. A shell behind a blur or a non-dismissable modal is masking, and masking is CSS: one class removed in devtools shows navigation, customer names and feature toggles to an anonymous visitor. Assert in a test that no shell element exists while logged out.
@@ -118,6 +119,7 @@ Where one login opens several tools, "where am I?" gains two answers the user ne
 - [ ] Does the logged-out state mount only the login view, with no shell behind a blur or modal?
 - [ ] Is identifying data pseudonymised before it reaches an external model or service?
 - [ ] Does the sign-in page say what is inside, in general words on one framed surface beside the form?
+- [ ] When an identity provider hosts sign-in, does the product's own entry page carry one button and no credential fields?
 - [ ] Do auth screens feel fully on-brand, and does the login URL sit in the customer's own domain/subdomain with a shallow, legible path?
 - [ ] Are section titles written in user vocabulary, naming the active entity where relevant?
 - [ ] Is global search available when the content structure is too large to browse?

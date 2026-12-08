@@ -142,6 +142,8 @@ Heights and text padding are in rem so a control still contains its label when t
 
 A button and an input placed next to each other must be the same height. This is not cosmetic — mismatched heights break form layouts and signal disorder.
 
+**Every control type comes in every size.** Button, input, select and segmented control share the one height scale, and each is offered at every step it can sit beside; a small segmented control with no small input to match forces a hand-written height, and each of those makes the next row harder to align. Height comes from the size variant, never from a value at the call site.
+
 **Set the height, do not derive it.** A control sized only by padding has a height of line-height + padding + border, so two controls in one row drift apart whenever any of those three differ:
 
 - an outlined variant beside a borderless one is 2px taller,
@@ -434,6 +436,7 @@ Before placing a component inside a card, check whether it already draws its own
 
 - [ ] Do buttons and inputs on the same form share the same height?
 - [ ] Is that height set explicitly rather than left to add up from padding, line-height and border?
+- [ ] Does every boxed control type exist at every step of the height scale, with no height written at a call site?
 - [ ] Do all controls in a row come from one shared class, rather than repeating the same values?
 - [ ] Does that class sit in the component layer and use longhand properties, so instance utilities still win?
 - [ ] Does it reference the existing radius, height and spacing tokens rather than copying their values?

@@ -183,6 +183,12 @@ When the URL contains a tab param, jump to that tab on load even if it's not the
 
 ---
 
+## Tabs That Filter a List
+
+A tab row filters by one dimension. Status tabs and type tabs do not share a row: a trailing "All" no longer says all of what, and a type cannot be combined with a status. The second dimension gets its own control (see [[data-display-and-selection]]). The tab for everything sits in the same position on every list in the product, whichever tab is the default.
+
+---
+
 ## Nested Tabs
 
 Avoid tabs within tabs. Nested tabbing creates confusion about scope — a user editing content in "Tab A › Sub-tab 2" has no clear mental model of what the outer tab means.
@@ -207,5 +213,6 @@ One level of tabs maximum in the primary content area.
 - [ ] Are inactive panels hidden from the accessibility tree (`hidden` attribute)?
 - [ ] Is the active tab persisted in the URL (for deep-linkable views) or localStorage?
 - [ ] Are nested tabs avoided?
+- [ ] Does a filtering tab row cover one dimension, with the "All" tab in the same position on every list?
 - [ ] Does tab overflow use a select, a scrollable strip or a "More" menu, never wrapping?
 - [ ] Is the selected tab marked by an underline on that tab only, with no rule under the whole strip?
