@@ -82,8 +82,11 @@ Sticky and fixed elements create stacking context. Define z-index as named token
 --z-sticky:     200;
 --z-header:     300;
 --z-modal:      400;
---z-toast:      500;
+--z-popover:    500;
+--z-toast:      600;
 ```
+
+A menu, select list, popover or tooltip that renders outside its trigger takes `--z-popover`, above the modal. A native control draws its list over everything; a custom one placed in the page's own order opens behind the dialog it was opened from, and the control looks dead. `--z-dropdown` is for a list that stays inside its trigger's own layer. Check every such popup inside a dialog, not only on a plain page.
 
 Every fixed or sticky element must declare its z-index explicitly using a token. Avoid ad-hoc values like `z-index: 9999` — they signal an unmanaged stacking context and will eventually conflict.
 
@@ -103,5 +106,6 @@ A fixed header + fixed bottom toolbar + floating button + sticky sidebar + stick
 - [ ] Does the fixed header compensate for its height with body padding?
 - [ ] Does the bottom toolbar respect `env(safe-area-inset-bottom)` on mobile?
 - [ ] Are all z-index values defined as named tokens, not arbitrary numbers?
+- [ ] Does every popup rendered outside its trigger open above a modal, checked inside a dialog?
 - [ ] Is the total number of simultaneous fixed layers minimal — header + one bottom element maximum in most cases?
 - [ ] Does content scrolling behind a fixed element not visually bleed through (background + shadow on the fixed element)?
