@@ -175,7 +175,7 @@ Per-row actions (Edit, Delete, View) appear on hover in the rightmost column. Do
 [Name]  [Status]  [Date]  [Amount]  [Edit] [⋯]  ← on hover
 ```
 
-**A withheld action leaves one constant phrase in its slot.** When a row's action is unavailable and several independent checks can cause it, the slot states the consequence in the same words on every blocked row ("Can't be planned"), and the failed checks are listed on demand as label and value pairs. Per-cause text in the row works for one cause and breaks at two: it truncates, grows a "+2" or shows the first and hides the rest, and a column of varying texts cannot be scanned. The list opens on focus and tap as well as hover.
+**A withheld action leaves one constant phrase in its slot.** When a row's action is unavailable and several independent checks can cause it, the slot states the consequence in the same words on every blocked row, and the failed checks are listed on demand as label and value pairs. Per-cause text in the row works for one cause and breaks at two: it truncates, grows a "+2" or shows the first and hides the rest, and a column of varying texts cannot be scanned. The list opens on focus and tap as well as hover.
 
 **A one-way action shows its result in its own slot.** When a row action cannot be repeated (send, release, approve), the result replaces the button: the created reference, a timestamp, or a short state. A separate status column repeats what the button's presence already said and splits one fact across two places. Size the slot to the button so rows stay aligned before and after.
 
@@ -183,7 +183,7 @@ Per-row actions (Edit, Delete, View) appear on hover in the rightmost column. Do
 For enterprise data tables: allow columns to be resized by dragging the header border, and reordered by dragging the header. Persist the layout.
 
 ### Export
-An export uses the labels the screen uses. Define each field's label once and draw the detail view, the list column and the export header from it; the same field under two names makes the reader doubt it is the same data. Name the action after the format it produces: a button that says Excel and downloads CSV reads as a fault. Write a cell that begins with `=`, `+`, `-` or `@` so a spreadsheet shows it as text, not as a formula.
+An export uses the labels the screen uses. Define each field's label once and draw the detail view, the list column and the export header from it; the same field under two names makes the reader doubt it is the same data. Name the action after the format it produces: a button that promises one format and downloads another reads as a fault. Write a cell that begins with `=`, `+`, `-` or `@` so a spreadsheet shows it as text, not as a formula.
 
 ### Empty cells
 **Never write "N/A".** It is English jargon that does not translate, it means two things at once (not applicable, not available), and repeated down a column it outweighs the real values. Mark a missing value with an en dash (–) in muted text, aligned like the column's values, with a text alternative such as "No value" for screen readers. A hyphen reads as a minus sign next to numbers.
