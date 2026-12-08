@@ -183,7 +183,7 @@ Per-row actions (Edit, Delete, View) appear on hover in the rightmost column. Do
 For enterprise data tables: allow columns to be resized by dragging the header border, and reordered by dragging the header. Persist the layout.
 
 ### Export
-An export uses the labels the screen uses. Define each field's label once and draw the detail view, the list column and the export header from it; the same field under two names makes the reader doubt it is the same data. Name the action after the format it produces: a button that promises one format and downloads another reads as a fault. Prefix a text cell that begins with `=`, `+`, `-` or `@` with `'` in CSV, or set the cell type to text in xlsx, so a spreadsheet does not run it as a formula. Leave real numbers and phone numbers as they are.
+An export uses the labels the screen uses: a field carries the same name in the detail view, the list column and the export header, or the reader doubts it is the same data. Name the action after the format it produces: a button that promises one format and downloads another reads as a fault.
 
 ### Empty cells
 **Never write "N/A".** It is English jargon that does not translate, it means two things at once (not applicable, not available), and repeated down a column it outweighs the real values. Mark a missing value with an en dash (–) in muted text, aligned like the column's values, with a text alternative such as "No value" for screen readers. A hyphen reads as a minus sign next to numbers.
@@ -264,7 +264,7 @@ Give one-click copy to identifiers a user carries into an email or another syste
 - [ ] Does a wide comparison table open with the viewer's own column beside the pinned labels and the next one partly visible?
 - [ ] Does the mark on the viewer's own column leave its headings and values on the same baselines as the other columns?
 - [ ] Is the table header sticky when the table scrolls vertically?
-- [ ] Do export headers and on-screen labels come from one definition, with the export action named after its real format and text cells that begin with `=`, `+`, `-` or `@` kept from running as formulas, numbers and phone numbers untouched?
+- [ ] Does an export use the same field names as the screen, with the export action named after its real format?
 - [ ] Do missing values show a muted en dash with a text alternative, never "N/A", and is zero written as `0`?
 - [ ] Are key numbers given a reference (%, average, delta, comparison) rather than shown bare?
 - [ ] Is a graph used where the story is a trend/distribution/comparison, and is time-evolving data shown as a time-series, not just a snapshot?
