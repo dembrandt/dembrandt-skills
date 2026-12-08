@@ -142,7 +142,7 @@ Heights and text padding are in rem so a control still contains its label when t
 
 A button and an input placed next to each other must be the same height. This is not cosmetic — mismatched heights break form layouts and signal disorder.
 
-**Every control type comes in every size.** Button, input, select and segmented control share the one height scale, and each is offered at every step it can sit beside; a small segmented control with no small input to match forces a hand-written height, and each of those makes the next row harder to align. Height comes from the size variant, never from a value at the call site. Only controls that draw no box may sit lower than their neighbours: an icon button, a link button, a switch with its label.
+**Every control type comes in every size.** Button, input, select and segmented control share the one height scale, and each is offered at every step it can sit beside; a small segmented control with no small input to match forces a hand-written height, and each of those makes the next row harder to align. Height comes from the size variant, never from a value at the call site.
 
 **Set the height, do not derive it.** A control sized only by padding has a height of line-height + padding + border, so two controls in one row drift apart whenever any of those three differ:
 
