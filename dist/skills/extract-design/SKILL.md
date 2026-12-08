@@ -289,6 +289,7 @@ Use hex (`normalized`) as the identity of a colour: it is what dedup, drift comp
 | `--save-output` | Save JSON to `output/<domain>/<timestamp>.json` |
 | `--dtcg` | W3C Design Tokens Community Group format. A shadow token's `$value` is an array when the shadow has more than one layer, so a consumer reading `$value.offsetX` must branch on `Array.isArray`. *(0.32+)* |
 | `--design-md` | Generate `DESIGN.md` — prose-first brand doc |
+| `--dom` | Page structure as YAML in `output/<domain>/dom.yaml`: sections in order, links, images, labels and roles, alike siblings as one line with a count. Read it to rebuild layout; styles stay in the JSON. *(0.45+)* |
 | `--html [path]` | Self-contained HTML report (inline CSS, embedded JSON). Open offline or attach as a CI artifact. *(0.19+)* |
 | `--compare <baseline.json>` | Diff against a saved extraction; prints a drift verdict and exits `1` on drift. CI gate. *(0.19+)* |
 | `--brand-guide` | Generate a PDF brand guide |
