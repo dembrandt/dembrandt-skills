@@ -158,6 +158,10 @@ Never leave interactive elements on the default `cursor: auto`. The one exceptio
 
 The line under a verdict word says what the word does not: how much, how many, since when. "No change" over "stable" is the same fact twice, and the reader trusts the card less. When there is nothing to add, leave the line empty and keep the slot so heights do not move.
 
+## A Page Header Uses Two Text Styles
+
+A page header uses one style for the heading and one for everything under it. Each extra style, a larger subtitle, a coloured tagline, a second grey, asks the reader to rank facts the content does not rank, so facts of equal weight share one size, weight and colour. Keep the heading short enough to wrap cleanly; terms that must appear in it, such as names a reader searches for, go on their own line inside it in the body style. A box of small print uses one colour: two greys in one box read as a mistake, not as hierarchy. This is a tighter limit inside the four steps per view in [[modular-scale-typography]].
+
 ## Review Checklist
 
 - [ ] Is there at most one primary (filled, brand-coloured) button per section?
@@ -175,6 +179,7 @@ The line under a verdict word says what the word does not: how much, how many, s
 - [ ] Over a photo of people, does the text start below a face-safe line that holds at every width?
 - [ ] Do text plates appear on every overlaid text or none, with top and bottom gaps equal as measured from the ink?
 - [ ] Does every caption under a verdict add a number or detail, or stay empty with its slot kept?
+- [ ] Does each page header use one heading style and one body style, with one colour per box of small print?
 
 ## Common Anti-Patterns
 
