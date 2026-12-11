@@ -90,6 +90,15 @@ When a design export and its own screenshot disagree, the screenshot wins. The e
 
 ---
 
+## Showcases and Captures
+
+- **Show the whole app viewport.** An app whose shell fills the window is captured at its viewport and scaled down, never cropped. The shell's bottom and side edges hold deliberate decisions (scope selector, identity, preferences, status bar), and a crop from the top drops exactly those.
+- **Capture without scaffolding.** Every demo overlay drawn over a product surface (phase switcher, persona toggle, debug badge) has a URL switch such as `?clean` that removes it, and captures go through that switch. A scrolling page, such as a landing page, is the other case: capture it at its content height, because a tall fixed viewport opens a dead gap under a stretched main that reads as a layout bug.
+- **The publisher frames, the demo product has its own identity.** When a tool vendor shows what its tool produced, the vendor's brand sits on the frame (headline, logo, footer) and the product inside gets a brand name and look of its own, which may be invented. Only the brand is invented: the output is what the tool really produced, staged as in When You Must Stage, and the showcase says the demo brand is illustrative. Dressed in the vendor's look, the demo reads as the vendor's own product and hides that the tool adapts to any brand.
+- **A callout states what is visible at its marker.** A true rule whose key word does not appear at the marker reads as a false claim, and the reader distrusts the whole image.
+
+---
+
 ## Review Checklist
 
 - [ ] Is there any lorem ipsum or obviously idealised placeholder content left? (There should be none.)
@@ -102,6 +111,9 @@ When a design export and its own screenshot disagree, the screenshot wins. The e
 - [ ] Do product photos on tinted surfaces use transparent cutouts or a multiply blend?
 - [ ] Is a product image shown whole (`contain`), with a margin when trimmed tight, and `cover` kept for mood and editorial photos and matching shapes?
 - [ ] Are all numbers, labels, and capabilities truthful — nothing inflated, mislabelled, or not-yet-real?
+- [ ] Is an app screenshot shown as its whole viewport, captured without demo overlays?
+- [ ] In a showcase, does the publisher's brand frame the image, with the demo brand marked illustrative and the output real?
+- [ ] Does every callout describe what is visible at its marker?
 - [ ] Is there any "coming soon" framing on things that already ship?
 - [ ] Is there fabricated marketing chrome (fake dashboards, gradient text, sparkles, decorative terminals) that should be cut?
 - [ ] Could a visitor screenshot the real product and get the same impression this visual gives? If not, why not?
