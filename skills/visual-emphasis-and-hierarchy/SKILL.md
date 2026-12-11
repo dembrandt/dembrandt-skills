@@ -199,7 +199,7 @@ Never leave interactive elements on the default `cursor: auto`. The one exceptio
 
 The line under a verdict word says what the word does not: how much, how many, since when. "No change" over "stable" is the same fact twice, and the reader trusts the card less. When there is nothing to add, leave the line empty and keep the slot so heights do not move.
 
-## A Page Header Uses Two Text Styles
+## An App Page Header Uses Two Text Styles
 
 In an app or product page header (the title area above a list, a record or a settings page) use one style for the heading and one for everything under it. Each extra style, a larger subtitle, a coloured tagline, a second grey, asks the reader to rank facts the content does not rank, so facts of equal weight share one size, weight and colour. Keep the heading short enough to wrap cleanly; terms that must appear with it, such as names a reader searches for, go on a line directly below the heading, inside the header, in the body style. A disclaimer or notes box in the header uses one text colour: two greys in one box read as a mistake, not as hierarchy. Editorial and marketing heroes are different: they use the eyebrow, heading, ingress and body roles of the Editorial Hierarchy in [[modular-scale-typography]]. Either way the header stays inside that skill's four steps per view.
 
