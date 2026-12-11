@@ -1,0 +1,77 @@
+---
+name: node-graph-editors
+description: Node-graph, flowchart and canvas editors where the drawing is the data. Use when designing outlets and connections, nested sub-flows, start and end markers or create gestures on a canvas.
+metadata:
+  priority: 6
+  pathPatterns:
+    - "components/**"
+    - "src/components/**"
+    - "**/*.tsx"
+    - "**/*.jsx"
+  promptSignals:
+    phrases:
+      - "node editor"
+      - "flowchart"
+      - "canvas"
+      - "decision tree"
+      - "workflow builder"
+      - "sub-flow"
+      - "react flow"
+retrieval:
+  aliases:
+    - node graph editor
+    - flowchart editor
+    - workflow builder
+    - visual programming
+    - diagram editor
+  intents:
+    - design a node editor
+    - nest one flow inside another
+    - label connections on a canvas
+  examples:
+    - how should a loop node show its inner steps
+    - do we need start and end nodes
+    - users cannot tell which handle means yes
+---
+
+# Node-Graph Editors
+
+In a node-graph editor the drawing is the data. Every dot, frame and position either says something the model stores or says something false. Draw only what the model holds, and draw everything it holds that decides behaviour.
+
+## Outlets Carry Meaning
+
+When a node has more than one outlet, which outlet the user drags from is the value being recorded, not a route. Label each outlet in text at the point it is grabbed ("Yes", "No", "Next") and reserve layout space so the node's own content cannot run under the label. Colour may repeat the meaning but never carries it alone. A node with no outlet says so ("End") at the edge where other nodes have one; a missing dot reads as a rendering fault.
+
+## Mark Stored State, Never Infer It From Layout
+
+When positions are computed by a layout algorithm, reading order is not evidence of stored state. A field that decides behaviour (which node runs first, which branch is default) gets an explicit mark even when the layout usually agrees. Layered layouts put nodes with no incoming edge leftmost, which is a different property from "where the run starts", and every freshly added node has no incoming edge. The mark looks redundant in every clean example and is the only signal on the day the two disagree.
+
+## A Pointer Is a Badge, Not a Node
+
+If the model stores a concept as a reference to an existing node (the entry point is an id on the graph), show it as a badge on that node with an action to move it ("Make this the start node"). Do not add a placeable start or end object the model cannot store: it would have to be faked on save, and it can be duplicated, orphaned or deleted on its own, states the data cannot represent.
+
+## Nested Flows
+
+A frame drawn around a sub-flow is honest only with exactly one marked entry and one marked exit. An open frame showing inner terminal nodes reads as though their results feed the parent flow. If one entry and one exit cannot be marked, collapse the sub-flow into one node. Entry and exit markers are drawing elements; keep them out of the stored model.
+
+Do not make a nested canvas editable in place. An editable frame resizes under the hand that is editing it, creates two drop targets one boundary pixel apart, cannot serve two zoom levels in one viewport, and invites connections across the boundary that the model refuses. Show a read-only preview in the parent and edit the inner flow in its own view.
+
+Preview a collapsed flow as readable rows of text, one per step, not as a scaled-down picture. A miniature keeps the topology and drops the labels, which carry the answer. Let the node grow to fit its rows; where growth is impossible, say how many rows were dropped.
+
+## Create Complete Elements
+
+If an element is invalid without a companion record (a loop without its inner flow), one create gesture makes both, selects the new element and offers the next step ("Open and add steps"). An empty companion gets its own visible state, not an absent preview. Deleting the element removes the companion by the same logic.
+
+---
+
+## Review Checklist
+
+- [ ] Is every outlet labelled in text where it is grabbed, with space reserved for the label?
+- [ ] Does every terminal node say "End" where other nodes have an outlet?
+- [ ] Is every behaviour-deciding field marked explicitly, not inferred from layout position?
+- [ ] Is every pointer drawn as a badge on its target, with an action to change it?
+- [ ] Does every frame around a sub-flow have exactly one marked entry and one marked exit?
+- [ ] Is a nested flow edited in its own view, with a read-only text preview in the parent?
+- [ ] Does one create gesture produce a valid element, companion records included?
+
+See also [[coordinated-data-views]] for a canvas shown beside a table, and [[information-architecture]] for keeping the UI a mirror of the data model.

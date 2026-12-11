@@ -84,6 +84,7 @@ Sub-skills (load as needed):
 - `repeated-component-alignment` — repeated components as slot models: equal size, pinned anchors, clamp + recover overflowing text
 - `operational-expert-tool-ui` — dense, workflow-driven UIs for trained daily B2B users
 - `coordinated-data-views` — keep a table and a visual view (map, diagram, chart) synchronized
+- `node-graph-editors` — node-graph and flowchart editors: labelled outlets, nested flows, stored state marked
 - `domain-expert-configuration` — expose solver/algorithm settings in domain language
 - `authentic-product-representation` — real content and real output over staged mockups and marketing chrome
 - `app-shell` — top bar, app launcher, tenant and environment cue, status bar: one shell across an estate
