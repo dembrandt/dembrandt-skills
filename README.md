@@ -95,6 +95,7 @@ Ask in your own words and the matching skill loads. Ask broadly, "review this sc
 | `repeated-component-alignment` | Repeated components as slot models: equal size, pinned anchors, clamp + recover text |
 | `operational-expert-tool-ui` | Dense, workflow-driven UIs for trained daily B2B users |
 | `coordinated-data-views` | Keep a table and a visual view (map, diagram, chart) in sync |
+| `node-graph-editors` | Node-graph and flowchart editors: labelled outlets, nested flows, stored state marked |
 | `domain-expert-configuration` | Expose solver/algorithm settings in domain language |
 | `app-shell` | Top bar, sidebar rail, app launcher, tenant and environment cue, status bar: one shell across an estate |
 | `global-toolbar-controls` | Currency, language, region and unit selectors: frequent but not primary |
