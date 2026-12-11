@@ -29,7 +29,7 @@ Every status colour added to a system is a cognitive burden on the user. They mu
 
 When in doubt, cut the colour — neutral grey communicates status without semantic weight, and neutral is better than a misused semantic colour.
 
-**An inline alert is flat.** It uses the system's subtle status recipe: status surface fill, one-pixel status border, base radius, no shadow and no gradient. One non-hue marker (a solid left bar, an icon or a label) keeps the levels apart without colour vision. Elevation stays on what floats: overlays, popovers, dialogs. A shadowed, glossy alert reads as a floating card and contradicts its tie to the content.
+**An inline alert is flat.** It takes the status's subtle tint as its fill (`--color-error-subtle`, `--color-warning-subtle`, `--color-success-subtle`, see [[algorithmic-color-palette]]), a one-pixel border in the status colour, `--radius-md` ([[elevation-and-depth]]), no shadow and no gradient. One non-hue marker (a solid left bar, an icon or a label) keeps the levels apart without colour vision. Elevation stays on what floats: overlays, popovers, dialogs. A shadowed, glossy alert reads as a floating card and contradicts its tie to the content.
 
 ## Orange Is Always a Warning
 

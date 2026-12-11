@@ -102,7 +102,7 @@ When one or more items are selected, mass actions appear. They disappear when no
 - Show only actions applicable to the selection — if some actions require a single item, disable them for multi-select
 - "Clear" deselects everything and dismisses the toolbar
 - Destructive mass actions (Delete) always trigger a confirm dialog naming the count: "Delete 3 projects? This cannot be undone."
-- **A bulk action that will skip blocked members says so with a dot.** Place a small dot in the blocked rows' warning colour after the label, like a superscript, and keep the label unchanged. The rows say which and why. An asterisk promises a footnote the interface does not have and reads as "required".
+- **A bulk action that will skip blocked members says so with a dot.** Place a small dot in the blocked rows' warning colour after the label, like a superscript, and keep the label unchanged. The dot is not the only signal: the button's accessible name and a tooltip say how many will be skipped ("Add all, 3 will be skipped"). The rows say which and why. An asterisk promises a footnote the interface does not have and reads as "required".
 
 **Select all:** A checkbox in the table header selects all items on the current page. A secondary action "Select all 247" extends to the full dataset.
 
@@ -162,7 +162,7 @@ This is a *soft* rule — not every search needs images — but the goal is cons
 ### Sticky header
 Table column headers stick to the top when scrolling vertically — users must always be able to see what each column means.
 
-The header stays on the table's own surface, in uppercase secondary text over one strong bottom rule. A tinted band is reserved for group rows inside the table, or the reader cannot tell a column label from a grouping, and several small tables in one view stack into stripes. The header gains a shadow only while rows scroll under it; a permanent shadow reads as a toolbar. Filters sit in a toolbar above the table, never inside the header.
+The header stays on the table's own surface, in secondary text over one strong bottom rule; uppercase is a good default for short labels, not a requirement. A tinted band is reserved for group rows inside the table, or the reader cannot tell a column label from a grouping, and several small tables in one view stack into stripes. The header gains a shadow only while rows scroll under it; a permanent shadow reads as a toolbar. Filters sit in a toolbar above the table, never inside the header.
 
 ### Sticky first column
 For wide tables that scroll horizontally, the first column (row identifier — name, ID) sticks to the left, on an opaque background.
@@ -269,7 +269,7 @@ Give one-click copy to identifiers a user carries into an email or another syste
 - [ ] Does each filterable axis have one control, with no second toggle on the same axis?
 - [ ] Does a table header share the table's surface, with tint kept for group rows and a shadow only while rows scroll under it?
 - [ ] Is every colour key the one Legend component, with its swatch shape matching the mark?
-- [ ] Does a bulk action that will skip blocked members carry a warning-colour dot, not an asterisk?
+- [ ] Does a bulk action that will skip blocked members carry a warning-colour dot, not an asterisk, with the count in its accessible name?
 - [ ] Does each indicator carry its own values and identifiers, with at most one legend per page and none inside rows or components?
 - [ ] Does a wide comparison table open with the viewer's own column beside the pinned labels and the next one partly visible?
 - [ ] Does the mark on the viewer's own column leave its headings and values on the same baselines as the other columns?
