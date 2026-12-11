@@ -102,6 +102,7 @@ When one or more items are selected, mass actions appear. They disappear when no
 - Show only actions applicable to the selection — if some actions require a single item, disable them for multi-select
 - "Clear" deselects everything and dismisses the toolbar
 - Destructive mass actions (Delete) always trigger a confirm dialog naming the count: "Delete 3 projects? This cannot be undone."
+- **A bulk action that will skip blocked members says so with a dot.** Place a small dot in the blocked rows' warning colour after the label, like a superscript, and keep the label unchanged. The dot is not the only signal: the button's accessible name and a tooltip say how many will be skipped ("Add all, 3 will be skipped"). The rows say which and why. An asterisk promises a footnote the interface does not have and reads as "required".
 
 **Select all:** A checkbox in the table header selects all items on the current page. A secondary action "Select all 247" extends to the full dataset.
 
@@ -125,6 +126,7 @@ When one or more items are selected, mass actions appear. They disappear when no
 ### Filters
 - **Fetch parameters and result filters live in different places.** A form holds what needs a new fetch (date range, owner, location) and its submit button. A toolbar directly above the results holds what narrows rows already loaded: toggles, segmented filters, the visible-of-total count, and actions that use the results. Mixed together, the user cannot tell which controls need the submit button, and result actions read as part of the search.
 - Persistent filters belong in a sidebar or filter bar above the collection
+- **One axis, one control.** Mutually exclusive states (not started, in progress, done) get one segmented control or select covering the whole axis, with counts. No second control, such as a "hide done" toggle, cuts the same axis: the two can contradict each other, the counts stop adding up and an empty result cannot be explained.
 - Active filters should be visible as chips/tags that can be individually removed
 - "Clear all filters" removes all active filters in one action
 - Filter count badge on the filter button when filters are active: `Filter (3)`
@@ -159,6 +161,8 @@ This is a *soft* rule — not every search needs images — but the goal is cons
 
 ### Sticky header
 Table column headers stick to the top when scrolling vertically — users must always be able to see what each column means.
+
+The header stays on the table's own surface, in secondary text over one strong bottom rule; uppercase is a good default for short labels, not a requirement. A tinted band is reserved for group rows inside the table, or the reader cannot tell a column label from a grouping, and several small tables in one view stack into stripes. The header gains a shadow only while rows scroll under it; a permanent shadow reads as a toolbar. Filters sit in a toolbar above the table, never inside the header.
 
 ### Sticky first column
 For wide tables that scroll horizontally, the first column (row identifier — name, ID) sticks to the left, on an opaque background.
@@ -207,6 +211,8 @@ A raw number is hard to judge on its own — "1,240 users" or "€48,900" means 
 **Limited, semantic palette.** At most 2–3 colours; each means exactly one thing (see [[status-colors-and-errors]]). Traffic-light or a known convention (brand-primary vs grey). Need more distinctions? Add a legend or tooltips — don't add hues. Chart craft (axes, legends, light/dark): `dataviz`. Pairing a chart with its table: [[coordinated-data-views]].
 
 **One indicator carries everything about its subject; one legend per page at most.** Whatever describes a single thing (a row, a card, a record) goes into the same indicator: values and identifiers sit on the marks themselves, not in a bar plus a list or key beside it. When space runs out, degrade in steps: full label, then the number only, then nothing visible, with the full text in a tooltip or `title` and in the accessible name. A page has at most one legend, for what the marks cannot say themselves (usually what the colours mean); no mini-legends inside rows, cards or components. A key beside each indicator makes the eye travel and hold the mapping in memory, and a side list repeats the indicator in words.
+
+**Every colour key is one Legend component.** Its swatch shape follows the mark it explains: a square for areas and bars, a dot for points and status dots, an outline for a state drawn as an empty cell. One swatch size and one label colour hold across the product. A text-only note under a chart is not a legend and gets no swatch.
 
 **Two graphics side by side split the work.** One encodes position (where a value sits on a scale), the other distance (how far it is from a reference). Two charts that both encode position say the same thing twice.
 
@@ -260,6 +266,10 @@ Give one-click copy to identifiers a user carries into an email or another syste
 - [ ] Once a selection exists, does the summary line count the selection rather than the search result?
 - [ ] Does the empty state differ between "no results" and "genuinely empty"?
 - [ ] Are per-row actions shown on hover only, not at rest?
+- [ ] Does each filterable axis have one control, with no second toggle on the same axis?
+- [ ] Does a table header share the table's surface, with tint kept for group rows and a shadow only while rows scroll under it?
+- [ ] Is every colour key the one Legend component, with its swatch shape matching the mark?
+- [ ] Does a bulk action that will skip blocked members carry a warning-colour dot, not an asterisk, with the count in its accessible name?
 - [ ] Does each indicator carry its own values and identifiers, with at most one legend per page and none inside rows or components?
 - [ ] Does a wide comparison table open with the viewer's own column beside the pinned labels and the next one partly visible?
 - [ ] Does the mark on the viewer's own column leave its headings and values on the same baselines as the other columns?
