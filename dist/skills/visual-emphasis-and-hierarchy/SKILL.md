@@ -160,7 +160,7 @@ The line under a verdict word says what the word does not: how much, how many, s
 
 ## A Page Header Uses Two Text Styles
 
-A page header uses one style for the heading and one for everything under it. Each extra style, a larger subtitle, a coloured tagline, a second grey, asks the reader to rank facts the content does not rank, so facts of equal weight share one size, weight and colour. Keep the heading short enough to wrap cleanly; terms that must appear in it, such as names a reader searches for, go on their own line inside it in the body style. A box of small print uses one colour: two greys in one box read as a mistake, not as hierarchy. This is a tighter limit inside the four steps per view in [[modular-scale-typography]].
+In an app or product page header (the title area above a list, a record or a settings page) use one style for the heading and one for everything under it. Each extra style, a larger subtitle, a coloured tagline, a second grey, asks the reader to rank facts the content does not rank, so facts of equal weight share one size, weight and colour. Keep the heading short enough to wrap cleanly; terms that must appear with it, such as names a reader searches for, go on a line directly below the heading, inside the header, in the body style. A disclaimer or notes box in the header uses one text colour: two greys in one box read as a mistake, not as hierarchy. Editorial and marketing heroes are different: they use the eyebrow, heading, ingress and body roles of the Editorial Hierarchy in [[modular-scale-typography]]. Either way the header stays inside that skill's four steps per view.
 
 ## Review Checklist
 
@@ -179,7 +179,7 @@ A page header uses one style for the heading and one for everything under it. Ea
 - [ ] Over a photo of people, does the text start below a face-safe line that holds at every width?
 - [ ] Do text plates appear on every overlaid text or none, with top and bottom gaps equal as measured from the ink?
 - [ ] Does every caption under a verdict add a number or detail, or stay empty with its slot kept?
-- [ ] Does each page header use one heading style and one body style, with one colour per box of small print?
+- [ ] Does each app or product page header use one heading style and one body style, with one text colour per notes box?
 
 ## Common Anti-Patterns
 
