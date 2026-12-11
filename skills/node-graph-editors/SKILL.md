@@ -40,7 +40,7 @@ In a node-graph editor the drawing is the data. Every dot, frame and position ei
 
 ## Outlets Carry Meaning
 
-When a node has more than one outlet, which outlet the user drags from is the value being recorded, not a route. Label each outlet in text at the point it is grabbed ("Yes", "No", "Next") and reserve layout space so the node's own content cannot run under the label. Colour may repeat the meaning but never carries it alone. A node with no outlet says so ("End") at the edge where other nodes have one; a missing dot reads as a rendering fault.
+When a node has more than one outlet, which outlet the user drags from is the value being recorded, not a route. Label each outlet in text at the point it is grabbed ("Yes", "No", "Next") and reserve layout space so the node's own content cannot run under the label. Colour may repeat the meaning but never carries it alone. A node with no outlet says so with an "End" text label at the edge where other nodes have one; the label is text on that node, not a node of its own. A missing dot reads as a rendering fault.
 
 ## Mark Stored State, Never Infer It From Layout
 
