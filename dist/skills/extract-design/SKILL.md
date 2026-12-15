@@ -126,8 +126,10 @@ colors.semanticEvidence — How `primary` was decided (dembrandt 0.39+).
 colors.occurrences    — The measurement the palette is read from (0.39+):
                         one row per colour per `paints` (`fill`, `text`,
                         `border`) with `count`, summed fill `area` and the
-                        first declaring `cssVar`. `slot` and `state` are null
-                        until classification lands.
+                        first declaring `cssVar`. From 0.48 also one row per
+                        `slot`, the landmark the colour sits in (dialog, nav,
+                        header, footer, aside, main, body): sum a colour's
+                        rows for its total. `state` is null.
 colors.cssVariables   — Named CSS custom properties. `value` is the author's
                         string verbatim (the only record of the authored
                         notation), plus computed hex + LCH + OKLCH.
@@ -358,7 +360,7 @@ Dembrandt handles common extraction challenges automatically:
 - **Cookie banners** — dismisses common CMP dialogs (OneTrust, cookielaw, GDPR patterns) automatically
 - **Bot detection bypass** — use `--stealth` to opt in to navigator spoofing and human mouse simulation; off by default so the tool identifies itself honestly
 - **robots.txt** — read once per origin and matched against the User-Agent the browser actually sends. Advisory by default; set `DEMBRANDT_ENFORCE_ROBOTS=1` for scheduled jobs and server-side use, where nobody is deciding what may be fetched, and a disallow or a file we could not read skips the target with exit `4`. A missing robots.txt is not a refusal *(0.32+)*
-- **Private addresses**: logo, favicon, PDF logo and sitemap files a public page names are fetched from public addresses only, so a page cannot point them at your machine or network. A page on a local IP, `localhost` or a `.localhost` name may still use private hosts; an intranet page reached by name needs `DEMBRANDT_ALLOW_PRIVATE_FETCH=1`, or it may lose inlined logo bytes and the sitemap *(0.44+)*
+- **Private addresses**: logo, favicon, PDF logo and sitemap files a public page names are fetched from public addresses only, so a page cannot point them at your machine or network. A page on a local IP, `localhost` or a `.localhost` name may still use private hosts; an intranet page reached by name needs `DEMBRANDT_ALLOW_PRIVATE_FETCH=1`, or it may lose inlined logo bytes and the sitemap *(0.44+)*. The MCP server also refuses to open a target that is not http or https, or that resolves to a private or cloud metadata address; `localhost` stays open *(0.48+)*
 
 ## Checklist After Extraction
 
