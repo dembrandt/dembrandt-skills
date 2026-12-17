@@ -126,6 +126,12 @@ OG image: 1200×630px. Appears when the URL is shared on Slack, LinkedIn, Twitte
 
 **The OG image is the page's own hero.** By default, capture the hero at its native box, so the preview matches the page it opens; a separately drawn card has to be kept in step by hand. Draw one only when the hero cannot carry the page's point on its own. Previews are often shown at half size, so set the captured type large enough to read at 0.5×. Never stretch a capture to fit the frame. When the platform's feed calls for the other mode (see above), capture the hero in that mode.
 
+**Other starting points, by page.** These are ideas, not rules; pick what says most at a glance:
+
+- **Home page:** the logo on a brand ground, or one line of promise beside a product shot.
+- **Section, docs or changelog:** one template, the logo plus the page's name.
+- **Product page:** the product itself. A product shot stays whole on a plain ground with air around it; only a mood photograph fills the frame ([[authentic-product-representation]]).
+
 ### Structured Data (JSON-LD)
 Machine-readable content enables rich search results.
 
