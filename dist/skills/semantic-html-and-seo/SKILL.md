@@ -37,7 +37,7 @@ One `<h1>` per page — the primary topic. Headings form an outline: do not skip
 **Level comes from the outline, look from a class.** When size hangs on the tag, fixing a skipped level resizes the text, so outlines stay broken to protect the layout. Render editor-written content so its top heading becomes `h2`; the rule then does not rest on every editor remembering it.
 
 ### Landmark names
-A `<section>` is a landmark only when it has a name. Point `aria-labelledby` at its own visible heading instead of writing hidden text that drifts and needs its own translation. When a page has several `<nav>` elements, give each a short `aria-label`.
+A `<section>` is a landmark only when it has a name. For a section worth jumping to, point `aria-labelledby` at its own visible heading instead of writing hidden text that drifts and needs its own translation. When a page has several `<nav>` elements, give each a short `aria-label`.
 
 ### Interactive elements
 ```html
@@ -100,7 +100,7 @@ Prevents duplicate content penalties when the same page is accessible via multip
 **A published slug stays.** Links, rankings and citations point at it. Improve a page through its title, description, `h1` and body; if a move is unavoidable, redirect the old address with a 301.
 
 ### Sitemap and noindex
-List every public page in `sitemap.xml` and nothing else, each address answering 200. Take `lastmod` from the page's own content, not from shared records such as a footer or related items: one shared edit would stamp every page with the same date, and the date would stop saying what changed.
+List the canonical address of every public page in `sitemap.xml` and nothing else, each address answering 200. Take `lastmod` from the page's own content, not from shared records such as a footer or related items: one shared edit would stamp every page with the same date, and the date would stop saying what changed.
 
 Keep cart, sign-in, admin and preview pages out of the index with an `X-Robots-Tag: noindex` header, which also covers client-rendered shells. Do not block the same pages in `robots.txt`: a crawler that may not fetch the page never sees the header.
 
@@ -266,7 +266,7 @@ Pointer precision can select a default behaviour, not only target size. Read the
 
 - [ ] One `<h1>` per page, headings form a logical outline
 - [ ] Heading level set by the outline, size by a class
-- [ ] Every `<section>` named by its visible heading, every `<nav>` labelled when there are several
+- [ ] Each `<section>` meant as a landmark named by its visible heading, every `<nav>` labelled when there are several
 - [ ] Server response, before scripts, holds the text, prices and links with their `href`
 - [ ] Semantic elements used: `<main>`, `<nav>`, `<header>`, `<footer>`, `<article>`, `<section>`
 - [ ] Every `<img>` has a meaningful `alt` or `alt=""` for decorative images
@@ -277,7 +277,7 @@ Pointer precision can select a default behaviour, not only target size. Read the
 - [ ] OG image captured from the page hero, legible at half size, never stretched
 - [ ] `<link rel="canonical">` on pages accessible via multiple URLs
 - [ ] Structured data (JSON-LD) on product, article, and FAQ pages, stating only what the record holds
-- [ ] Sitemap lists only public pages that answer 200, with `lastmod` from each page's own content
+- [ ] Sitemap lists only canonical addresses of public pages that answer 200, with `lastmod` from each page's own content
 - [ ] Cart, sign-in, admin and preview pages send `X-Robots-Tag: noindex`
 - [ ] Published slugs unchanged, or redirected with a 301
 - [ ] Forms work without JavaScript
