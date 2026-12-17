@@ -2,7 +2,7 @@
   "mcpServers": {
     "dembrandt": {
       "command": "npx",
-      "args": ["-y", "dembrandt@0.48.0", "mcp"]
+      "args": ["-y", "dembrandt@0.49.0", "mcp"]
     }
   }
 }
