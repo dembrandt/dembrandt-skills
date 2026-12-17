@@ -140,6 +140,9 @@ When a feature fails but the rest of the product still works:
 - Offer a fallback: "Could not load recommendations. [Browse all products →]"
 - Log the error silently; surface only what the user needs to know
 
+### Error Pages
+When the whole page fails, order it as title, plain explanation, action, and last the status code in small muted text. A large 404 at the top tells most visitors nothing and pushes down the way back. Localise the page like any other, and send the real HTTP status with it.
+
 ---
 
 ## Loading and Skeleton States
@@ -196,4 +199,5 @@ Don't build a wall of per-event toggles. Two real needs dominate: **silence ever
 - [ ] Do alert banners appear at the top of the affected section, not always full-page?
 - [ ] Is autosave or draft recovery available for long-form inputs?
 - [ ] Do loading states use skeletons for content and spinners for targeted actions?
+- [ ] Does an error page lead with the message and a way out, with the status code last?
 - [ ] Are errors announced via `role="alert"` and status updates via `role="status"`?
