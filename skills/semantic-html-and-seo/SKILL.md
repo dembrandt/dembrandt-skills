@@ -173,7 +173,7 @@ OG image: 1200×630px. Appears when the URL is shared on Slack, LinkedIn, Twitte
 
 - **Home page:** the logo on a brand ground, or one line of promise beside a product shot.
 - **Section, docs or changelog:** one template, the logo plus the page's name.
-- **Product page:** the product itself. A cutout sits whole on a plain ground with air around it; a photograph fills the frame.
+- **Product page:** the product itself. A product shot stays whole on a plain ground with air around it; only a mood photograph fills the frame ([[authentic-product-representation]]).
 
 ### Structured Data (JSON-LD)
 Machine-readable content enables rich search results.
