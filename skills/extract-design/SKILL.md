@@ -123,11 +123,11 @@ When using the Dembrandt MCP server, all extraction tools return a `job_id` imme
    → { findings: [ ... ], contrast: { ... } }
 ```
 
-**Hand the `job_id` to the analysis tools instead of passing the extraction back.** Every pure tool accepts it, and the queue keeps the whole extraction for an hour, so a job started by a narrow tool such as `get_color_palette` still feeds `export_dtcg`. Passing the extraction inline works and wins when you give both, but a real extraction is far too large to travel back through the model as a tool argument.  [dembrandt 0.29+]
+**Hand the `job_id` to the analysis tools instead of passing the extraction back.** Every pure tool accepts it, and the queue keeps the whole extraction for an hour, so a job started by a narrow tool such as `get_color_palette` still feeds `export_dtcg`. The extraction tools take a `job_id` too, so `get_typography({ job_id })` reads a finished run instead of loading the page again  [dembrandt 0.49+]. Passing the extraction inline works and wins when you give both, but a real extraction is far too large to travel back through the model as a tool argument.  [dembrandt 0.29+]
 
 Pass `sync: true` to any extraction tool to block and return the result directly (useful on fast networks, risks timeout on slow sites, and proportionally slower when `pages` is above 1).
 
-Extraction tools: `get_design_tokens` (everything), `get_color_palette`, `get_typography`, `get_component_styles`, `get_surfaces`, `get_spacing`, `get_brand_identity`, `get_motion` (durations, easings, named keyframes, hover patterns, and the gradients that travel with them)  [dembrandt 0.36+]. `get_page_structure` returns what `--dom` writes, the page as YAML in the result's `dom` field, to rebuild a layout from; past 80,000 characters it is cut and says `truncated: true`  [dembrandt 0.47+]. All accept `slow`, `mobile` (mobile viewport), `darkMode` and `cookie` (cookie string for authenticated pages); `get_design_tokens` and `get_color_palette` also accept `wcag` (contrast analysis).  [dembrandt 0.23.1+ for mobile/cookie/wcag]
+Extraction tools: `get_design_tokens` (everything), `get_color_palette` (roles and ranked palette; `full: true` adds the CSS variables and the rest  [dembrandt 0.49+]), `get_typography`, `get_component_styles`, `get_surfaces`, `get_spacing`, `get_brand_identity`, `get_motion` (durations, easings, named keyframes, hover patterns, and the gradients that travel with them)  [dembrandt 0.36+]. `get_page_structure` returns what `--dom` writes, the page as YAML in the result's `dom` field, to rebuild a layout from; past 80,000 characters it is cut and says `truncated: true`  [dembrandt 0.47+]. All accept `slow`, `mobile` (mobile viewport), `darkMode` and `cookie` (cookie string for authenticated pages); `get_design_tokens` and `get_color_palette` also accept `wcag` (contrast analysis).  [dembrandt 0.23.1+ for mobile/cookie/wcag]
 
 Every extraction tool also crawls, which is the single biggest lever on token quality: one page gives you one page's tokens.  [dembrandt 0.29+]
 
@@ -144,7 +144,7 @@ Every extraction tool also crawls, which is the single biggest lever on token qu
 
 A page that fails to load is dropped and the merge carries the rest, so a crawl does not fail on one bad URL.
 
-Pure tools (no browser, synchronous; the extraction goes in `result`, or name a completed job with `job_id`  [dembrandt 0.29+]): `compute_drift` (0-100 drift score between two extractions; takes `baselineJobId` and `candidateJobId` as the job-based form), `get_findings` (design-system lint: contrast, consistency, duplication), `export_dtcg` (W3C Design Tokens format), `generate_design_md` (DESIGN.md brand guide), `render_report` (self-contained HTML report), `export_tailwind` (Tailwind v4 `@theme` block), `export_shadcn` (shadcn/ui theme, slots left at shadcn's defaults where the page supplied nothing). Job control: `get_job_status`, `list_jobs`, `cancel_job`.  [dembrandt 0.23.1+ for get_findings/export_dtcg/generate_design_md/list_jobs, 0.36+ for the two emitters]
+Pure tools (no browser, synchronous; the extraction goes in `result`, or name a completed job with `job_id`  [dembrandt 0.29+]): `compute_drift` (0-100 drift score between two extractions; takes `baselineJobId` and `candidateJobId` as the job-based form), `get_findings` (design-system lint: contrast, consistency, duplication), `export_dtcg` (W3C Design Tokens format), `generate_design_md` (DESIGN.md brand guide), `render_report` (self-contained HTML report), `export_tailwind` (Tailwind v4 `@theme` block), `export_shadcn` (shadcn/ui theme, slots left at shadcn's defaults where the page supplied nothing), `check_tokens` (your own DTCG token file in `tokens`: lists the rendered colours, radii and font sizes that match no token, with the nearest token for each; run it after building or changing UI, on a local dev server too  [dembrandt 0.49+]). Job control: `get_job_status`, `list_jobs`, `cancel_job`.  [dembrandt 0.23.1+ for get_findings/export_dtcg/generate_design_md/list_jobs, 0.36+ for the two emitters]
 
 Three tools take their own input rather than an extraction  [dembrandt 0.36+]: `validate_dtcg` (check a DTCG document against the 2025.10 spec, including one this server produced, so a hand edit cannot quietly break it), `check_contrast` (grade colour pairs you name against WCAG 2.1 at the threshold the text size earns, for colours you are about to ship rather than ones already on a page), and `check_robots` (ask whether robots.txt allows a URL before spending a browser run on it).
 
@@ -188,8 +188,10 @@ colors.semanticEvidence — How `primary` was decided (dembrandt 0.39+).
 colors.occurrences    — The measurement the palette is read from (0.39+):
                         one row per colour per `paints` (`fill`, `text`,
                         `border`) with `count`, summed fill `area` and the
-                        first declaring `cssVar`. `slot` and `state` are null
-                        until classification lands.
+                        first declaring `cssVar`. From 0.48 also one row per
+                        `slot`, the landmark the colour sits in (dialog, nav,
+                        header, footer, aside, main, body): sum a colour's
+                        rows for its total. `state` is null.
 colors.cssVariables   — Named CSS custom properties. `value` is the author's
                         string verbatim (the only record of the authored
                         notation), plus computed hex + LCH + OKLCH.
@@ -420,7 +422,7 @@ Dembrandt handles common extraction challenges automatically:
 - **Cookie banners** — dismisses common CMP dialogs (OneTrust, cookielaw, GDPR patterns) automatically
 - **Bot detection bypass** — use `--stealth` to opt in to navigator spoofing and human mouse simulation; off by default so the tool identifies itself honestly
 - **robots.txt** — read once per origin and matched against the User-Agent the browser actually sends. Advisory by default; set `DEMBRANDT_ENFORCE_ROBOTS=1` for scheduled jobs and server-side use, where nobody is deciding what may be fetched, and a disallow or a file we could not read skips the target with exit `4`. A missing robots.txt is not a refusal *(0.32+)*
-- **Private addresses**: logo, favicon, PDF logo and sitemap files a public page names are fetched from public addresses only, so a page cannot point them at your machine or network. A page on a local IP, `localhost` or a `.localhost` name may still use private hosts; an intranet page reached by name needs `DEMBRANDT_ALLOW_PRIVATE_FETCH=1`, or it may lose inlined logo bytes and the sitemap *(0.44+)*
+- **Private addresses**: logo, favicon, PDF logo and sitemap files a public page names are fetched from public addresses only, so a page cannot point them at your machine or network. A page on a local IP, `localhost` or a `.localhost` name may still use private hosts; an intranet page reached by name needs `DEMBRANDT_ALLOW_PRIVATE_FETCH=1`, or it may lose inlined logo bytes and the sitemap *(0.44+)*. The MCP server also refuses to open a target that is not http or https, or that resolves to a private or cloud metadata address; `localhost` stays open *(0.48+)*
 
 ## Checklist After Extraction
 
