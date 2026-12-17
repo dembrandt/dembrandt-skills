@@ -34,6 +34,11 @@ One `<h1>` per page — the primary topic. Headings form an outline: do not skip
   <h2>Pricing</h2>
 ```
 
+**Level comes from the outline, look from a class.** When size hangs on the tag, fixing a skipped level resizes the text, so outlines stay broken to protect the layout. Render editor-written content so its top heading becomes `h2`; the rule then does not rest on every editor remembering it.
+
+### Landmark names
+A `<section>` is a landmark only when it has a name. Point `aria-labelledby` at its own visible heading instead of writing hidden text that drifts and needs its own translation. When a page has several `<nav>` elements, give each a short `aria-label`.
+
 ### Interactive elements
 ```html
 <button>   <!-- clickable action, submits or triggers JS -->
@@ -92,6 +97,13 @@ Every `<img>` needs an `alt` attribute. What goes in it depends on context.
 
 Prevents duplicate content penalties when the same page is accessible via multiple URLs.
 
+**A published slug stays.** Links, rankings and citations point at it. Improve a page through its title, description, `h1` and body; if a move is unavoidable, redirect the old address with a 301.
+
+### Sitemap and noindex
+List every public page in `sitemap.xml` and nothing else, each address answering 200. Take `lastmod` from the page's own content, not from shared records such as a footer or related items: one shared edit would stamp every page with the same date, and the date would stop saying what changed.
+
+Keep cart, sign-in, admin and preview pages out of the index with an `X-Robots-Tag: noindex` header, which also covers client-rendered shells. Do not block the same pages in `robots.txt`: a crawler that may not fetch the page never sees the header.
+
 ### Open Graph (social sharing)
 ```html
 <meta property="og:title" content="Page title">
@@ -134,6 +146,8 @@ Machine-readable content enables rich search results.
 </script>
 ```
 
+**State only what the record holds.** Leave a property out when the source is silent; a brand or price that fits most of the catalogue is a false statement on the exceptions. A missing price has a cost too: Google shows a product rich result only with an offer, a review or a rating, so get the price into the server response rather than guess it.
+
 Common types: `Product`, `Article`, `BreadcrumbList`, `FAQPage`, `Organization`, `SiteLinksSearchBox`.
 
 ---
@@ -162,6 +176,8 @@ Single-page applications break browser defaults that SEO and accessibility depen
 
 ### Server-side rendering or static generation
 Client-rendered HTML is not reliably indexed by search engines. Use SSR (Next.js, Nuxt, SvelteKit) or static generation for any content that needs to be found.
+
+**Check the server response, not the rendered page.** Read the HTML as sent, before any script runs, and look for the text, the price and availability, and every link as an `<a>` with its `href` filled in. A card whose address arrives after hydration is not a link to a reader that runs no scripts, and the page behind it is reachable through the sitemap alone.
 
 ### Title and meta updates
 Update `document.title` and meta tags on every route change. Use the framework's `<Head>` component or equivalent.
@@ -249,6 +265,9 @@ Pointer precision can select a default behaviour, not only target size. Read the
 ## Review Checklist
 
 - [ ] One `<h1>` per page, headings form a logical outline
+- [ ] Heading level set by the outline, size by a class
+- [ ] Every `<section>` named by its visible heading, every `<nav>` labelled when there are several
+- [ ] Server response, before scripts, holds the text, prices and links with their `href`
 - [ ] Semantic elements used: `<main>`, `<nav>`, `<header>`, `<footer>`, `<article>`, `<section>`
 - [ ] Every `<img>` has a meaningful `alt` or `alt=""` for decorative images
 - [ ] On public pages, `<title>` is unique, 50–60 characters, keyword-first
@@ -257,7 +276,10 @@ Pointer precision can select a default behaviour, not only target size. Read the
 - [ ] Open Graph tags present on all shareable pages
 - [ ] OG image captured from the page hero, legible at half size, never stretched
 - [ ] `<link rel="canonical">` on pages accessible via multiple URLs
-- [ ] Structured data (JSON-LD) on product, article, and FAQ pages
+- [ ] Structured data (JSON-LD) on product, article, and FAQ pages, stating only what the record holds
+- [ ] Sitemap lists only public pages that answer 200, with `lastmod` from each page's own content
+- [ ] Cart, sign-in, admin and preview pages send `X-Robots-Tag: noindex`
+- [ ] Published slugs unchanged, or redirected with a 301
 - [ ] Forms work without JavaScript
 - [ ] SPA updates `document.title` and meta tags on route change
 - [ ] SPA moves focus on route change
