@@ -29,7 +29,9 @@ Preview a collapsed flow as readable rows of text, one per step, not as a scaled
 
 ## Create Complete Elements
 
-If an element is invalid without a companion record (a loop without its inner flow), one create gesture makes both, selects the new element and offers the next step ("Open and add steps"). An empty companion gets its own visible state, not an absent preview. Deleting the element removes the companion by the same logic.
+If an element is invalid without a companion record (a loop without its inner flow), one create gesture makes both, selects the new element and offers the next step ("Open and add steps"). An empty companion gets its own visible state, not an absent preview. Deleting the element removes the companion too, so when the companion has content, offer undo or a confirm dialog that names what goes with it ([[information-architecture]]).
+
+Every drag has an equivalent without dragging, by click and by keyboard: choose an outlet, then choose the target node or "Add step". WCAG 2.2 AA requires the single-pointer alternative ([[wcag-accessibility]]).
 
 ---
 
@@ -42,5 +44,7 @@ If an element is invalid without a companion record (a loop without its inner fl
 - [ ] Does every frame around a sub-flow have exactly one marked entry and one marked exit?
 - [ ] Is a nested flow edited in its own view, with a read-only text preview in the parent?
 - [ ] Does one create gesture produce a valid element, companion records included?
+- [ ] Does deleting an element with a filled companion offer undo or a confirm that names it?
+- [ ] Can every connection and node be created and moved without dragging, by click and by keyboard?
 
 See also [[coordinated-data-views]] for a canvas shown beside a table, and [[information-architecture]] for keeping the UI a mirror of the data model.
