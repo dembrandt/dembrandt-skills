@@ -44,7 +44,7 @@ When a node has more than one outlet, which outlet the user drags from is the va
 
 ## Mark Stored State, Never Infer It From Layout
 
-When positions are computed by a layout algorithm, reading order is not evidence of stored state. A field that decides behaviour (which node runs first, which branch is default) gets an explicit mark even when the layout usually agrees. Layered layouts put nodes with no incoming edge leftmost, which is a different property from "where the run starts", and every freshly added node has no incoming edge. The mark looks redundant in every clean example and is the only signal on the day the two disagree.
+When positions are computed by a layout algorithm, reading order is not evidence of stored state. A field that decides behaviour (which node runs first, which branch is default) gets an explicit mark even when the layout usually agrees. Layered layouts put nodes with no incoming edge first (leftmost in a left-to-right layout), which is a different property from "where the run starts", and every freshly added node has no incoming edge. The mark looks redundant in every clean example and is the only signal on the day the two disagree.
 
 ## A Pointer Is a Badge, Not a Node
 
