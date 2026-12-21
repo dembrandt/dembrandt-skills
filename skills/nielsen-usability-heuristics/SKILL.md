@@ -125,7 +125,7 @@ Prevention addresses both slips (unintentional actions) and mistakes (misunderst
 - Use input masks, validation, and sensible defaults to guide correct input
 - Design forms so the happy path is the obvious path
 
-**Review question:** For every destructive or irreversible action, is there exactly one protection: a confirmation if it cannot be recovered, an undo path if it can?
+**Review question:** For every destructive or irreversible action, is there at most one protection: a confirmation if it cannot be recovered, an undo path if it can, none if it is trivial?
 
 ---
 

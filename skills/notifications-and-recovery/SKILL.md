@@ -79,7 +79,7 @@ Toasts confirm that a background action completed. They appear without interrupt
 
 **Placement:** bottom-center or bottom-right. Never top-center — it competes with page content and navigation.
 
-**Duration:** 4–6 seconds for information. Errors should persist until dismissed — the user needs time to read and act.
+**Duration:** 4–6 seconds for information. A toast with an action pauses on hover or focus. Errors should persist until dismissed — the user needs time to read and act.
 
 **Anatomy:**
 ```
@@ -88,7 +88,7 @@ Toasts confirm that a background action completed. They appear without interrupt
 
 - Icon: colour-coded (green ✓ success, red ✗ error, orange ⚠ warning, blue ℹ info)
 - Message: one sentence, plain language
-- Action (optional): "Undo", "Retry", "View" — one action maximum
+- Action (optional): "Undo delete", "Retry", "View" — one action maximum
 - Close button: always present on errors; optional on success
 
 ```
@@ -181,7 +181,7 @@ Bulk deletes keep their confirm naming the count ([[data-display-and-selection]]
 ```
 
 - The toast is a shortcut, not the only route. Deleted items stay recoverable in a trash, archive or history view.
-- Where a time limit is unavoidable, such as unsending a message, pause it while the toast has hover or focus and let the user extend it (WCAG 2.2.1).
+- Where a time limit is unavoidable, such as unsending a message, pause it while the toast has hover or focus, warn before it expires and let the user extend it (WCAG 2.2.1).
 - Name the action: "Undo delete", not "Undo". In editors, Cmd/Ctrl+Z does the same.
 - After undo, bring the restored item into view.
 
