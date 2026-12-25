@@ -12,7 +12,7 @@ metadata:
     phrases:
       - "node editor"
       - "flowchart"
-      - "canvas"
+      - "node canvas"
       - "decision tree"
       - "workflow builder"
       - "sub-flow"
@@ -40,7 +40,7 @@ In a node-graph editor the drawing is the data. Every dot, frame and position ei
 
 ## Outlets Carry Meaning
 
-When a node has more than one outlet, which outlet the user drags from is the value being recorded, not a route. Label each outlet in text at the point it is grabbed ("Yes", "No", "Next") and reserve layout space so the node's own content cannot run under the label. Colour may repeat the meaning but never carries it alone. A node with no outlet says so with an "End" text label at the edge where other nodes have one; the label is text on that node, not a node of its own. A missing dot reads as a rendering fault.
+When a node has more than one outlet, which outlet the user drags from is the value being recorded, not a route. Label each outlet in text at the point it is grabbed ("Yes", "No", "Next") and reserve layout space so the node's own content cannot run under the label. Colour may repeat the meaning but never carries it alone. In a control flow, a node with no outlet says so with an "End" text label at the edge where other nodes have one; the label is text on that node, not a node of its own. A missing dot reads as a rendering fault.
 
 ## Mark Stored State, Never Infer It From Layout
 
@@ -60,16 +60,16 @@ Preview a collapsed flow as readable rows of text, one per step, not as a scaled
 
 ## Create Complete Elements
 
-If an element is invalid without a companion record (a loop without its inner flow), one create gesture makes both, selects the new element and offers the next step ("Open and add steps"). An empty companion gets its own visible state, not an absent preview. Deleting the element removes the companion too, so when the companion has content, offer undo or a confirm dialog that names what goes with it ([[information-architecture]]).
+If an element is invalid without a companion record (a loop without its inner flow), one create gesture makes both, selects the new element and offers the next step ("Open and add steps"). An empty companion gets its own visible state, not an absent preview. Deleting the element removes the companion too, so when the companion has content, offer undo or a confirm dialog that names what goes with it, chosen by what is lost ([[notifications-and-recovery]]).
 
-Every drag has an equivalent without dragging, by click and by keyboard: choose an outlet, then choose the target node or "Add step". WCAG 2.2 AA requires the single-pointer alternative ([[wcag-accessibility]]).
+Every drag has an equivalent without dragging, by click and by keyboard: choose an outlet, then choose the target node or "Add step". Where nodes can be placed by hand, a selected node also moves with the arrow keys, or by choosing Move and clicking where it goes. WCAG 2.2 AA requires the single-pointer alternative ([[wcag-accessibility]]).
 
 ---
 
 ## Review Checklist
 
 - [ ] Is every outlet labelled in text where it is grabbed, with space reserved for the label?
-- [ ] Does every terminal node say "End" where other nodes have an outlet?
+- [ ] In a control flow, does every terminal node say "End" where other nodes have an outlet?
 - [ ] Is every behaviour-deciding field marked explicitly, not inferred from layout position?
 - [ ] Is every pointer drawn as a badge on its target, with an action to change it?
 - [ ] Does every frame around a sub-flow have exactly one marked entry and one marked exit?
