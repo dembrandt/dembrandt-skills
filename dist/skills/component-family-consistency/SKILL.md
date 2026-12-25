@@ -123,7 +123,7 @@ Repeating the same values across siblings is how the row drifts, because every l
 ```css
 .control {
   box-sizing: border-box;
-  height: var(--control-h);            /* set, never derived */
+  min-height: var(--control-h);        /* set, never derived */
   display: inline-flex;
   align-items: center;
   gap: var(--control-gap);
@@ -254,9 +254,9 @@ The same colour roles apply uniformly across all components:
 | Rest border | `--color-border` |
 | Focus border / ring | `--color-primary` |
 | Error border | `--color-error` |
-| Disabled | `--color-text-secondary` at reduced opacity |
+| Disabled | Neutral grey, or the own colour faded on the next step of the journey ([[button-states]]) |
 | Selected / active fill | `--color-primary` |
-| Hover background | `--color-primary` at 8–12% opacity |
+| Hover background | `--color-primary-subtle` |
 
 ### One Interaction Language
 The colour table above defines *what* each state looks like; this rule governs *how many* interaction patterns a product is allowed to have. **Pick one and reuse it — don't run 3–4 different hover/active/interaction patterns within the same product.**
@@ -324,8 +324,8 @@ Each component encodes exactly one meaning. Appearance follows from it — calle
 
 ```tsx
 const BASE = "inline-flex items-center align-middle whitespace-nowrap border leading-none";
-const PILL = "text-[0.85em] px-[0.6em] py-[0.25em] rounded-full font-medium";
-const CHIP = "text-[0.85em] px-[0.5em] py-[0.2em] rounded-[0.4em] font-mono";
+const PILL = "text-[1em] px-[0.6em] py-[0.25em] rounded-full font-medium";
+const CHIP = "text-[1em] px-[0.5em] py-[0.2em] rounded-[0.4em] font-mono";
 
 export function Tag({ children }: { children: ReactNode }) {
   return <span className={`chip-tag ${BASE} ${PILL}`}>{children}</span>;
@@ -342,8 +342,8 @@ export function Kbd({ children }: { children: ReactNode }) {
 
 ```css
 .chip-tag, .chip-code, .chip-kbd, .chip-metric {
-  background-color: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.09);
+  background-color: var(--chip-bg);   /* resolved per theme, not an alpha tint */
+  border-color: var(--chip-border);
   color: var(--text-secondary);
 }
 .chip-tag { color: var(--text-primary); }

@@ -62,7 +62,7 @@ Identify the role of each extracted colour:
 **Decision rule:** if the extracted palette has more than 2 brand colours competing for `color-primary`, pick the one with highest usage on interactive elements.
 
 ### Typography
-Map extracted sizes to a scale. Verify ratio coherence — if sizes do not follow a consistent ratio, round them to the nearest modular scale step (base 16px, ratio 1.25 recommended).
+Map extracted sizes to roles and keep the brand's own values, even when they follow no single ratio; report the ones that fit no step. Use a modular scale (base 16px, ratio 1.25) only to fill sizes the brand does not have. Legibility minimums still apply ([[dembrandt]]).
 
 | Token | Min size | Role |
 |---|---|---|
@@ -107,13 +107,13 @@ With normalized tokens, make the following decisions explicitly. Do not leave th
 ### Accessibility (WCAG 2.2 AA)
 Run contrast check on normalized tokens:
 - `color-text` on `color-surface`: must be ≥ 4.5:1
-- `color-text-secondary` on `color-surface`: must be ≥ 4.5:1
+- `color-text-secondary` on `color-surface`: must be ≥ 4.5:1, unless the design system names it as a deliberate exception ([[wcag-accessibility]])
 - `color-primary` on white/surface (button label): must be ≥ 4.5:1
 
 If any fail, darken or lighten the token to meet the threshold. Document the adjustment.
 
 ### Error / Status Colours
-- Confirm `color-error` is red and used only for errors
+- Confirm `color-error` is red and used only for errors and destructive actions, unless the design system gives delete its own colour ([[status-colors-and-errors]])
 - Confirm `color-warning` is orange/amber and used only for warnings
 - If the brand uses orange as a primary colour, it cannot double as a warning — a distinct amber must be defined for warning states
 
@@ -149,11 +149,11 @@ Produce a concrete, copy-pasteable output. Choose the format that fits the reque
   --text-h1:      3.063rem;
 
   /* Spacing */
-  --space-1:  <base>px;
-  --space-2:  <base×2>px;
-  --space-4:  <base×4>px;
-  --space-6:  <base×6>px;
-  --space-8:  <base×8>px;
+  --space-1:  <base/16>rem;
+  --space-2:  <base×2/16>rem;
+  --space-4:  <base×4/16>rem;
+  --space-6:  <base×6/16>rem;
+  --space-8:  <base×8/16>rem;
 
   /* Borders */
   --radius-button:  <extracted>px;
@@ -171,7 +171,7 @@ CONTRAST ISSUES
   - color-text-secondary on color-surface: X.X:1 (required 4.5:1) → fix: darken to #...
 
 HIERARCHY ISSUES
-  - 3 primary buttons on same screen → reduce to 1 primary, 2 secondary
+  - 3 primary buttons for the same step → reduce to 1 primary, 2 secondary
 
 CONSISTENCY ISSUES
   - Button radius varies (4px, 8px, 12px) → standardize to --radius-button: 8px
@@ -233,9 +233,9 @@ Building **several brands from one pipeline**, don't treat each as a fresh start
 - [ ] All tokens named semantically, not by value (`color-primary` not `color-blue-600`)
 - [ ] Body text ≥ 16px everywhere
 - [ ] Contrast ratios verified for all text/background combinations
-- [ ] One primary button per view
+- [ ] One primary button per view, or per step on a multi-step screen
 - [ ] All buttons share `--radius-button`
 - [ ] `cursor: pointer` on all interactive elements
-- [ ] Error colour reserved exclusively for errors
+- [ ] Error colour reserved for errors and destructive actions
 - [ ] Warning colour (orange) reserved exclusively for warnings
 - [ ] Spacing derived from a single base unit

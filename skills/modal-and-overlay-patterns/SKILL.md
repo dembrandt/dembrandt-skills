@@ -70,8 +70,8 @@ Choose the lightest type that satisfies the task. Heavier overlays carry higher 
 | **Dropdown / Menu** | No | Yes | List of actions or options | Click outside, Escape, selection |
 | **Bottom sheet** (mobile) | Partial (dimmed) | No | Actions or content on small screens | Swipe down, tap scrim, Escape |
 | **Drawer / Side panel** | Partial (dimmed) | No | Secondary editing, detail views, long forms | Escape, explicit close; optionally click scrim |
-| **Dialog / Modal** | Yes (full scrim) | No | Blocking task: confirm action, fill required form | Escape (non-destructive only), explicit button |
-| **Full-screen overlay** | Yes (complete) | No | Immersive task: media viewer, complex configuration | Explicit close only |
+| **Dialog / Modal** | Yes (full scrim) | No | Blocking task: confirm action, fill required form | Escape, explicit button |
+| **Full-screen overlay** | Yes (complete) | No | Immersive task: media viewer, complex configuration | Escape, explicit close |
 
 **Decision rule:** If the user can continue using the rest of the app while the overlay is open, use a non-blocking type (drawer, popover). If the app must wait for the user's response, use a modal.
 
@@ -116,10 +116,11 @@ A dropdown lists selectable options or actions anchored to a trigger button. It 
 
 - Separate **select dropdowns** (the user picks one value that persists) from **action menus** (the user triggers an action that doesn't persist as a value).
 - Width: at least as wide as the trigger; cap at 280px.
-- Long lists: add a search input at the top when there are more than 8–10 items.
-- Keyboard: `↑`/`↓` to move between items, `Enter` to select, `Escape` to close.
+- Long lists: add a search input at the top when there are more than 8–10 items, and keep it in place while the list scrolls.
+- A list never runs off the screen. It may extend past the edge of its dialog, and opens upward when there is no room below. Cap its height to the space available and scroll the list itself, with a shadow or fade at the edge that hides more ([[scroll-areas]]).
+- Keyboard: `↑`/`↓` to move between items, keeping the active one in view, `Enter` to select, `Escape` to close.
 
-**A full-screen menu under a sticky header.** `backdrop-filter`, `filter` and `transform` make an element the containing block for its fixed descendants, so a `position: fixed` menu inside a blurred header is sized to the header and clipped. Anchor the menu to the header with `position: absolute; top: 100%` and a height of `100dvh` minus the header, or render it outside that ancestor. It is a navigation menu, not the immersive full-screen overlay in the table above, so Escape closes it. While it is open, make the header opaque, lock page scroll, show a close mark and set `aria-expanded` on the trigger. Manage focus as for any overlay (see Focus Management): move it into the menu on open, keep `Tab` within the menu and its close mark, and return it to the trigger on close. Close on Escape and when the viewport grows past the breakpoint that hides the trigger.
+**A full-screen menu under a sticky header.** `backdrop-filter`, `filter` and `transform` make an element the containing block for its fixed descendants, so a `position: fixed` menu inside a blurred header is sized to the header and clipped. Anchor the menu to the header with `position: absolute; top: 100%` and a height of `100dvh` minus the header, or render it outside that ancestor. Escape closes it. While it is open, make the header opaque, lock page scroll, show a close mark and set `aria-expanded` on the trigger. Manage focus as for any overlay (see Focus Management): move it into the menu on open, keep `Tab` within the menu and its close mark, and return it to the trigger on close. Close on Escape and when the viewport grows past the breakpoint that hides the trigger.
 
 ---
 
@@ -129,7 +130,7 @@ On small screens, a bottom sheet replaces modals and popovers. It slides up from
 
 - **Peek height:** Show a small portion of the sheet first (a handle + title), let the user drag to expand.
 - **Full-height:** For longer content or forms that need the full viewport.
-- Dismiss: swipe down, tap the scrim, or press Escape.
+- Dismiss: swipe down, tap the scrim, or press Escape. A sheet that confirms something destructive follows the dismiss table below: no swipe, no scrim tap.
 - Do not centre dialogs on mobile — use a bottom sheet instead (centred modals are too small and hard to reach).
 - ARIA: treat as `role="dialog"` with the same focus management as a modal.
 
@@ -146,6 +147,7 @@ A drawer slides in from the left or right and partially covers the main content.
 - Dismiss: Escape key, explicit close button. Clicking the scrim is optional — avoid it when the drawer contains an unsaved form.
 - Do not use a drawer when the task is blocking (e.g. a required decision). Use a modal instead.
 - ARIA: `role="dialog"`, `aria-modal="true"`, `aria-labelledby` pointing to the drawer title.
+- A side panel used together with the page has no scrim, no focus trap and no `aria-modal`. It is a labelled region the user can move in and out of.
 
 ---
 
@@ -155,7 +157,7 @@ A modal blocks the entire UI with a full scrim. Use it only when the app genuine
 
 ### When to use a modal
 
-- Confirming a destructive or irreversible action
+- Confirming an unrecoverable, wide-scope or bulk action ([[notifications-and-recovery]])
 - A required form that must be submitted before continuing
 - An error or warning that requires the user's acknowledgement
 
@@ -202,12 +204,12 @@ Content that overflows the modal height should scroll within the **body area onl
 
 | Trigger | Allowed for non-destructive? | Allowed for destructive? |
 |---|---|---|
-| `Escape` key | Yes | No — require explicit Cancel |
+| `Escape` key | Yes | Yes — it does exactly what Cancel does |
 | Click outside scrim | Yes (optional) | No — too easy to dismiss accidentally |
 | Close button (✕) | Yes | Yes |
 | Cancel button | Yes | Yes |
 
-For destructive or irreversible actions: disable Escape and click-outside dismissal. The user must explicitly press Cancel or Confirm.
+For destructive or irreversible actions, disable click-outside dismissal only. Escape closes the dialog and changes nothing. Enter activates the focused control, so focus never starts on the destructive button.
 
 ### Stacking modals
 
@@ -267,8 +269,8 @@ transition. See [[wcag-accessibility]].
 Every overlay must manage focus correctly. Broken focus management is one of the most common accessibility failures.
 
 ### On open
-1. Move focus to the first interactive element inside the overlay (usually the first field, or the confirm button for confirmations).
-2. Trap focus: `Tab` and `Shift+Tab` cycle within the overlay only; focus cannot escape to the content behind the scrim.
+1. Move focus to the first interactive element inside the overlay (usually the first field; in a destructive confirmation, Cancel or the field where the name is typed).
+2. In an overlay that blocks the page (modal, bottom sheet, dimmed drawer), trap focus: `Tab` and `Shift+Tab` cycle within it, and focus cannot escape to the content behind the scrim. A popover, menu or side panel does not trap focus.
 
 ### On close
 Return focus to the element that triggered the overlay. If the trigger no longer exists (the element was deleted), move focus to a logical nearby element.
@@ -317,7 +319,7 @@ Confirmation dialogs for destructive actions must name the item and consequence.
 > Are you sure you want to do this?
 > [No] [Yes]
 
-- The primary destructive action button uses `--color-error` / `--color-danger`, not `--color-primary`.
+- The primary destructive action button uses the design system's delete colour (`--color-danger`, by default the same as `--color-error`), not `--color-primary` ([[status-colors-and-errors]]).
 - Label the destructive button explicitly: "Delete project", "Remove member", "Cancel order" — not just "OK" or "Confirm".
 - Cancel is always on the left (or secondary position); destructive action on the right.
 
@@ -332,11 +334,13 @@ A tooltip on one cell of a flush group opens clear of the whole group. When cell
 - [ ] Is the correct overlay type chosen for the task (tooltip / popover / menu / bottom sheet / drawer / modal)?
 - [ ] Is a modal avoided when a drawer or inline pattern would suffice?
 - [ ] Does the modal/drawer have a visible title, body, and clear action buttons?
+- [ ] Does a long menu or select stay on screen, scroll inside itself, show that there is more, and offer search past 8–10 items?
 - [ ] Does overflow content scroll within the body — with the header and footer fixed?
-- [ ] Is Escape disabled for destructive actions (click-outside too)?
+- [ ] Does Escape cancel every dialog, destructive ones included, and is click-outside disabled for those?
+- [ ] Does focus start on Cancel or the text field in a destructive dialog, so a reflexive Enter deletes nothing?
 - [ ] Does focus move into the overlay on open, and return to the trigger on close?
-- [ ] Is focus trapped within the overlay while it's open?
-- [ ] Is `role="dialog"`, `aria-modal="true"`, `aria-labelledby` set correctly?
+- [ ] Is focus trapped in overlays that block the page, and free to leave the ones that do not?
+- [ ] Is `role="dialog"` with `aria-labelledby` set correctly, and `aria-modal="true"` only where the page is blocked?
 - [ ] Does the destructive confirm dialog name the item and describe the consequence?
 - [ ] Is the destructive button labelled explicitly (not "OK" or "Confirm")?
 - [ ] Are stacked modals avoided?

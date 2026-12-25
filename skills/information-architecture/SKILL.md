@@ -138,7 +138,7 @@ Team members will lose access immediately.
 
 ## Confirm Dialogs for Dangerous Actions
 
-Any action that is irreversible, affects a wide scope, or causes data loss requires explicit confirmation before execution. The confirm dialog is not a courtesy — it is a contract with the user.
+Any action that is irreversible, affects a wide scope, or loses data for good requires explicit confirmation before execution. A recoverable delete of one item gets Undo instead ([[notifications-and-recovery]]). The confirm dialog is not a courtesy — it is a contract with the user.
 
 **When a confirm dialog is required:**
 
@@ -173,7 +173,7 @@ This cannot be undone."
 - Title names the specific entity — "Delete project: Website Redesign?" not "Are you sure?"
 - Body states exactly what will be affected and whether it can be undone
 - The destructive action is labelled with the action, not "OK" or "Yes"
-- The destructive action is visually distinct: red fill, or positioned on the right
+- The destructive action is visually distinct: filled in the design system's delete colour, red by default, or positioned on the right
 - Cancel is always available and is the default focus (keyboard enter should not trigger deletion)
 - For the highest-risk actions (account deletion, irreversible bulk operations), require the user to type the entity name to confirm
 

@@ -32,7 +32,7 @@ So the question is not "lines or no lines" but how far the elements sit from eac
 Proximity also governs time: what a click produces should appear next to the click. When a left-hand menu opens content that starts at the far right, the eye crosses the whole screen for every selection, and the user re-orients each time.
 
 - Anchor content to the left edge of the pane, not the centre. Content begins where the menu ends.
-- Put the page title and primary action in the top-left of the pane, level with the selected menu row. The first landing point is then a short hop from the click.
+- Put the page title in the top-left of the pane, level with the selected menu row. The first landing point is then a short hop from the click. The primary action sits high as well, in the spot the product uses on every page ([[visual-emphasis-and-hierarchy]]).
 - On wide screens prefer three narrow columns (menu, list, detail) over one narrow menu and one wide field. Each step moves the eye one column, never the full width.
 - Highlight the selected row and let the content enter with a small motion from the left, so the movement leads the eye.
 - Do this the same way in every view. If one screen answers a click next to it and another answers far away, the user learns nothing they can reuse.

@@ -84,11 +84,23 @@ Filters, column widths, view modes, and open/closed panels are part of the opera
 
 Do not reset the UI on every visit — the expert has spent time configuring it to their workflow.
 
+### 4. Never make the expert guess
+
+From the current view the user can tell where they are, what an action will do and what the next step is.
+
+- **Context travels along.** A detail view keeps a summary of its parent, and a parent summarises what is inside it.
+- **Caution grows with risk.** A small reversible action runs at once with Undo. A large or unrecoverable one confirms instead, names its consequences and, when heavy, proceeds in steps ([[notifications-and-recovery]]).
+- **A cramped view holds too much.** Move a feature to where it belongs before shrinking type or spacing ([[layout-paradigms-and-consistency]]).
+
+### 5. Serious is not plain
+
+Enterprise tools are calmer than consumer sites, not worse looking. Good charts, infographics and considered visuals belong here when they carry information. A bold look is fine when it is well made and does not slow the work.
+
 ---
 
 ## Hierarchical Accordion Tables
 
-Many operational domains have naturally hierarchical data: an order contains lines; a route contains stops; a project contains tasks. The right pattern is an in-place accordion, not a drill-down to a separate page.
+Many operational domains have naturally hierarchical data: an order contains lines; a route contains stops; a project contains tasks. When the parent is what users act on, the right pattern is an in-place accordion, not a drill-down to a separate page. When they select, edit or count the lines, use one flat table with group-header rows instead ([[data-display-and-selection]]).
 
 ```
 ▶ Order #1042   ACME Corp    3 lines    Pending
@@ -153,7 +165,7 @@ Do not merge these into a single filter UI — the operator switches mental mode
 Expert users learn keyboard shortcuts. They should not be required, but they dramatically increase throughput for trained users.
 
 - Arrow keys navigate rows in a table
-- Space or Enter expands an accordion row
+- Enter or the right arrow expands an accordion row; Space selects or includes it
 - Escape closes an open panel or dialog
 - Common actions have discoverable shortcuts (shown in tooltips: `Delete [Del]`, `Include [Space]`)
 
@@ -177,8 +189,9 @@ Never silently complete a bulk operation with no feedback — the expert needs t
 
 - [ ] Is the information density appropriate for trained daily users (compact rows, inline status)?
 - [ ] Does the layout reflect the workflow sequence (left-to-right or top-to-bottom task flow)?
+- [ ] Can the user tell where they are, what an action will do and what comes next without leaving the view?
 - [ ] Are filters, view modes, and open panels persisted across sessions?
-- [ ] Is hierarchical data shown as in-place accordions, not separate pages?
+- [ ] Is hierarchical data shown in place, not on separate pages: accordions when the parent is the unit, group-header rows when the line is?
 - [ ] Are per-row inclusion controls always visible, not hidden on hover?
 - [ ] Are status indicators always visible without interaction?
 - [ ] On a shared axis, does each per-resource reading sit inside its own band, not in the shared header?

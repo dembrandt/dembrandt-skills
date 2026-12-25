@@ -141,7 +141,9 @@ Mark moments of genuine completion — a form submitted, an onboarding step fini
 - **Checkmark animation** that draws on
 - **Subtle confetti** for high-value milestones (first purchase, account created, goal achieved) — use sparingly, never for routine actions
 - **Green fill transition** on a progress bar completing
-- **Number count-up** when a stat reaches its final value
+- **Number count-up** when a milestone or a promotional figure reaches its final value
+
+**A figure people rely on is right from the first frame.** Prices, balances, totals and measurements do not count up on load, because every frame on the way shows a wrong value to read, print or screenshot. When such a figure changes in view, swap the value at once and highlight it briefly. In an advert a price may animate for effect: move, scale or fade the correct price, or strike the old one and bring in the new.
 
 ### Reveal and Disclosure
 
@@ -162,7 +164,7 @@ Content that slides down as if gravity is pulling it into place feels natural. C
 
 ### Button Interaction Feedback (Stability Rule)
 
-Buttons must never change their outer dimensions or shift their position in the layout when hovered, focused, or clicked.
+Buttons never shift their position in the layout or push their neighbours when hovered, focused, or clicked. In serious products they never change size either; see the Sacred Rule below for where a playful brand may.
 
 ```css
 .btn {
@@ -213,9 +215,11 @@ Users often miss updates that occur far away from their current focus or click a
 
 Interactive elements — especially buttons — must be layout-stable.
 
-- **No Scaling:** Never use `transform: scale()` on hover or click for buttons. It causes visual vibrating and can feel "squishy" rather than premium.
+- **No Scaling:** Do not use `transform: scale()` on hover or click for buttons. It causes visual vibrating and can feel "squishy" rather than premium.
 - **No Shifting:** Never use `translate` or margins that change the element's position relative to its neighbors.
 - **Why:** Layout stability creates a sense of professional engineering and "sturdiness." If the UI moves under the user's cursor, it feels unpredictable.
+
+**How strict this is depends on how serious the product is.** In enterprise tools, dashboards and anything used all day, a button never changes size: press shows in colour alone. Consumer sites on the public web sit in the middle, and the brand decides: a playful brand may let a primary button dip a few percent on press, a restrained one, such as a bank, keeps it still. In a game a button may shake or shatter, because there the effect is part of the play. Whatever the style, the clickable area and the neighbours stay put.
 
 ---
 
@@ -247,7 +251,7 @@ Micro-interactions are seasoning, not the meal.
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 ```
 
@@ -257,13 +261,14 @@ Micro-interactions are seasoning, not the meal.
 
 ## Review Checklist
 
-- [ ] **Sacred Rule:** Do buttons and interactive elements remain perfectly stable (no size change, no shifting) during hover and click?
+- [ ] **Sacred Rule:** Do buttons keep their size and place during hover and click, with movement only where the product is playful enough for it?
 - [ ] Does each micro-interaction confirm an action, reward a milestone, or aid understanding?
 - [ ] Is the duration 200–600ms — not instant, not slow enough to feel like waiting?
 - [ ] Does motion reference natural physics (spring, ease-out, overshoot) rather than linear timing?
 - [ ] Is the animation non-blocking — the user can continue immediately?
 - [ ] Is `prefers-reduced-motion` respected by script-driven and library animations too, not only CSS?
 - [ ] Does every drag or swipe end and reset on `pointercancel`, not only on `pointerup`?
+- [ ] Do prices, balances and totals show the right value from the first frame, with count-up kept to milestones and promotional figures?
 - [ ] Are high-effort celebrations (confetti, bloom effects) reserved for genuine milestones?
 - [ ] Do animated icons clearly communicate the state change they represent?
 - [ ] Does the toggle/switch use a spring easing curve, not linear?

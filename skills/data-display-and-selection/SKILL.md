@@ -161,7 +161,7 @@ When one or more items are selected, mass actions appear. They disappear when no
 ```
 
 - Lead with the selection count: "3 selected" — confirms the scope before any action
-- Show only actions applicable to the selection — if some actions require a single item, disable them for multi-select
+- Show only actions applicable to the selection — if some actions require a single item, disable them for multi-select and say why ([[button-states]])
 - "Clear" deselects everything and dismisses the toolbar
 - Destructive mass actions (Delete) always trigger a confirm dialog naming the count: "Delete 3 projects? This cannot be undone."
 - **A bulk action that will skip blocked members says so with a dot.** Place a small dot in the blocked rows' warning colour after the label, like a superscript, and keep the label unchanged. The dot is not the only signal: the button's accessible name and a tooltip say how many will be skipped ("Add all, 3 will be skipped"). The rows say which and why. An asterisk promises a footnote the interface does not have and reads as "required".
@@ -234,19 +234,25 @@ For wide tables that scroll horizontally, the first column (row identifier — n
 **Marking the viewer's column must not move it.** A ribbon, ring or label on the viewer's own column takes space; reserve the same space in every column, or draw the mark outside the flow, so the headings and values stay on the same baselines as their neighbours. A column a few pixels lower reads as a layout bug exactly where the mark draws the eye.
 
 ### Row actions
-Per-row actions (Edit, Delete, View) appear on hover in the rightmost column. Do not show them at rest — they add visual noise.
+In a list people browse, per-row actions (Edit, Delete, View) appear on hover and on keyboard focus in the rightmost column. At rest they add visual noise. Touch has no hover, so there the row menu (⋯) is always visible.
 
 ```
 [Name]  [Status]  [Date]  [Amount]          ← at rest
-[Name]  [Status]  [Date]  [Amount]  [Edit] [⋯]  ← on hover
+[Name]  [Status]  [Date]  [Amount]  [Edit] [⋯]  ← on hover or focus
 ```
+
+**In a work queue the action is always visible.** When the action is the reason the list exists, such as Approve and Reject in an approval queue, it shows at rest, the same on every row. The rest (Comment, Reassign) go in the row menu.
+
+- **Keep the column of buttons quiet.** Outline the main action and make the other a ghost button or a link. Use the small size and muted colour, never a filled button on every row. Text still meets contrast, and targets stay at least 24px.
+- **Many at once goes through the bar.** When one or more rows are selected, the selection bar above the list shows the count and the same actions. "Select all open" there picks every row still waiting.
+- **On a phone** the actions collapse into one dropdown button per row, at least 44px high.
 
 **A withheld action leaves one constant phrase in its slot.** When an action that shows in the row at rest is unavailable and several independent checks can cause it, the slot states the consequence in the same words on every blocked row, and the failed checks are listed on demand as label and value pairs. Per-cause text in the row works for one cause and breaks at two: it truncates, grows a "+2" or shows the first and hides the rest, and a column of varying texts cannot be scanned. The list opens on focus and tap as well as hover.
 
 **A one-way action shows its result in its own slot.** When a row action cannot be repeated (send, release, approve), the result replaces the button: the created reference, a timestamp, or a short state. A separate status column repeats what the button's presence already said and splits one fact across two places. Size the slot to the button so rows stay aligned before and after.
 
 ### Column resize and reorder
-For enterprise data tables: allow columns to be resized by dragging the header border, and reordered by dragging the header. Persist the layout.
+For enterprise data tables: allow columns to be resized by dragging the header border, and reordered by dragging the header. Persist the layout. Offer the same from the column menu: "Move left", "Move right" and a width field ([[wcag-accessibility]]).
 
 ### Export
 An export uses the labels the screen uses: a field carries the same name in the detail view, the list column and the export header, or the reader doubts it is the same data. Name the action after the format it produces: a button that promises one format and downloads another reads as a fault.
@@ -285,6 +291,8 @@ Give each dashboard card two or three figures and at most two example rows as ev
 A front page rendering every row it owns forces the reader to scan all of it to find the line that concerns them, which is the exact work the dashboard existed to remove. Stacked lists also have no hierarchy between them: nothing claims to matter more than anything else, so the page reads as a dump and people learn to scroll past it. Figures give the page a scannable top layer, and the sample rows prove a figure is real without becoming the content.
 
 **Two rows, not five.** One row reads as an accident of ordering. Five has started the list the card was supposed to avoid. The drill-down itself belongs in [[coordinated-data-views]].
+
+**A work queue is not a sample.** When the user must clear the rows, such as blocking exceptions or pending approvals, show all of them with their actions up to about ten. Above that, show the most urgent and link to the full queue with its count.
 
 ### The Line Is the Row When the Line Is What Users Act On
 
@@ -327,7 +335,9 @@ Give one-click copy to identifiers a user carries into an email or another syste
 - [ ] Is a "N more…" control styled as an action, and does unfolding append without re-sorting?
 - [ ] Once a selection exists, does the summary line count the selection rather than the search result?
 - [ ] Does the empty state differ between "no results" and "genuinely empty"?
-- [ ] Are per-row actions shown on hover only, not at rest?
+- [ ] Are per-row actions revealed on hover and focus in browse lists, always visible in work queues, and reachable on touch?
+- [ ] Are repeated row buttons small and quiet, with at most one outlined and none filled?
+- [ ] Does a dashboard show a short work queue in full, with its actions?
 - [ ] Does each filterable axis have one control, with no second toggle on the same axis?
 - [ ] Does a table header share the table's surface, with tint kept for group rows and a shadow only while rows scroll under it?
 - [ ] Is every colour key the one Legend component, with its swatch shape matching the mark?

@@ -19,7 +19,9 @@ Every status colour added to a system is a cognitive burden on the user. They mu
 | **Blue** | Info message | Informational, no action required |
 | **Grey** | Neutral, no semantic weight | Waiting, under way or inactive; nothing to act on |
 
-**Rule: each colour maps to exactly one meaning across the entire product.** If orange means "warning" in one component and "pending" in another, the system breaks down.
+**Rule: each colour maps to exactly one meaning across the entire product.** If orange means "warning" in one component and "pending" in another, the system breaks down. A brand colour close to a status colour stays out of the places where status is shown ([[algorithmic-color-palette]]).
+
+**The design system picks the hues, once.** Warning may be yellow or orange. Delete may be red, purple or a neutral outline with a coloured icon. What matters is that delete, warning and the brand can be told apart, and that each choice holds through the whole codebase. The table above is the default when nothing has been chosen.
 
 **Every status tone must be visibly distinct from the others.** If two tokens render alike, keep one. A second name for the same visible colour is not a second status: authors pick either, users read one state, and the name becomes a lie. Draft, pending and in-progress states take neutral by default; one that waits on the reader to act is a warning. Those states share one neutral tone and are told apart by their labels. A record on its first step is in progress, so its status never shares green with the final good outcome; a tick on a completed step is not that status. A record type is not a status and takes no status colour.
 
@@ -69,7 +71,7 @@ Every error should answer three questions:
 The most damaging errors — data loss, irreversible actions, broken state — should be prevented at the design level, not handled after the fact.
 
 - **Confirm before irreversible actions:** "Delete this project and all 47 tasks? This cannot be undone."
-- **Disable unavailable actions** rather than letting users trigger them and hit an error
+- **Hide or disable unavailable actions**, with a reason when disabled, rather than letting users trigger them and hit an error ([[button-states]])
 - **Autosave** where possible so a browser crash or accidental close does not destroy work
 - **Optimistic UI** with rollback: show the success state immediately, silently retry on failure, surface an error only if the retry also fails
 

@@ -30,6 +30,8 @@ Sub-skills (load as needed):
 - `algorithmic-color-palette` — derive states and brand-tinted greys from brand colours
 - `color-mode-and-theme` — light vs dark vs combined, when to offer a theme selector
 
+**When sources disagree:** the design system wins over the brand guide, since it is the brand worked out for interfaces. The brand wins over a skill's taste rules, such as tracking or scale ratio. Legibility and accessibility minimums win over both, apart from a contrast exception the design system names ([[wcag-accessibility]]). Name each deviation once in the output.
+
 **Gate:** Brand tone and colour system agreed before proceeding.
 
 ---

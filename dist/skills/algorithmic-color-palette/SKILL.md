@@ -61,8 +61,8 @@ The accent and the text role are separate even when they share a hue. A saturate
 brand hue H
 grey-900: hsl(H, 12%, 10%)   ← near-black, text
 grey-700: hsl(H, 10%, 30%)   ← dark text, icons
-grey-500: hsl(H,  8%, 50%)   ← secondary text, placeholders
-grey-300: hsl(H,  6%, 70%)   ← disabled text, subtle labels
+grey-500: hsl(H,  8%, 42%)   ← secondary text, placeholders
+grey-300: hsl(H,  6%, 70%)   ← disabled text only
 grey-200: hsl(H,  5%, 82%)   ← borders, dividers
 grey-100: hsl(H,  4%, 92%)   ← input backgrounds, table stripes
 grey-50:  hsl(H,  3%, 96%)   ← page background, subtle fills
@@ -72,7 +72,7 @@ grey-50:  hsl(H,  3%, 96%)   ← page background, subtle fills
 
 ```css
 --color-grey-900: hsl(224, 12%, 10%);  /* #16171f — slightly blue-black */
---color-grey-500: hsl(224,  8%, 50%);  /* #7b7e8a — cool grey */
+--color-grey-500: hsl(224,  8%, 42%);  /* #636774 — cool grey */
 --color-grey-200: hsl(224,  5%, 82%);  /* #cfd0d5 — cool light border */
 --color-grey-50:  hsl(224,  3%, 96%);  /* #f4f4f6 — near-white with a hint of blue */
 ```
@@ -97,6 +97,13 @@ Status colours (error, warning, success, info) should feel harmonious with the b
 | **Info** | 210–230 | Match Primary | Match Primary |
 
 **The "Vibrancy" Rule:** If the brand is muted (low saturation), the semantic colours should also be slightly muted. If the brand is neon/vibrant, the semantics should follow suit. Cohesion comes from shared intensity.
+
+### When a Brand Colour Is Close to a Status Colour
+Compare every brand colour, accents included, with success, warning and error. A brass accent collides with warning as easily as an orange primary. Choose an interface colour clear of all three when you can. When you cannot, separate them by place: people read colour as status where status usually sits.
+
+- **Brand colour stays on fixed surfaces:** the logo, the navbar, a search section's background, the top edge of a card. Or give it one job, such as links.
+- **It never appears where status does:** badges, pills, icons beside a value, or figures. A total in brand green reads as a good result.
+- **The rest of the interface goes mostly monochrome.** With a red, orange or green brand a Buy or Save button may take the brand colour when what surrounds it is greyscale; a strong hue all over is tiring. Otherwise the primary button is black, dark grey or the brand's secondary colour, the usual choice in enterprise tools. It holds its rank through contrast and the empty space around it, not through hue ([[visual-emphasis-and-hierarchy]]).
 
 ## Functional and Interactive Colours
 
@@ -126,7 +133,7 @@ Loading states should be neutral and recessive.
 ### Disabled States
 Disabled elements must communicate unreachability.
 - **Method:** Use `grey-500` for text and `grey-200` for backgrounds/borders.
-- **Rule:** Avoid using brand tints for disabled backgrounds to prevent "pseudo-active" confusion.
+- **Exception:** a button that is the next required step of the journey keeps its own colour, faded ([[button-states]]). Elsewhere a brand tint looks active, so avoid it.
 
 ### Brand-Tinted Shadows
 Premium UIs avoid pure black shadows. Use a very dark, desaturated brand hue.
@@ -139,7 +146,7 @@ Premium UIs avoid pure black shadows. Use a very dark, desaturated brand hue.
 - **Token:** `--color-link`, `--color-link-visited`.
 
 ### Input and Validation
-- **Method:** Use semantic base colours for borders and text in error/success states.
+- **Method:** Use semantic base colours for borders and icons, and the darker `-text` step for words.
 - **Inactive Border:** `grey-200`.
 - **Active/Focus Border:** Brand Primary.
 
@@ -157,7 +164,7 @@ Premium UIs avoid pure black shadows. Use a very dark, desaturated brand hue.
   /* Brand-tinted neutrals */
   --color-grey-900: hsl(224, 12%, 10%);
   --color-grey-700: hsl(224, 10%, 30%);
-  --color-grey-500: hsl(224,  8%, 50%);
+  --color-grey-500: hsl(224,  8%, 42%);
   --color-grey-300: hsl(224,  6%, 70%);
   --color-grey-200: hsl(224,  5%, 82%);
   --color-grey-100: hsl(224,  4%, 92%);
@@ -168,6 +175,11 @@ Premium UIs avoid pure black shadows. Use a very dark, desaturated brand hue.
   --color-warning: hsl(38, 80%, 44%);
   --color-success: hsl(142, 58%, 35%);
   --color-info:    hsl(224, 70%, 27%); /* = primary */
+
+  /* Semantic text: 4.5:1 on white and on the subtle backgrounds */
+  --color-error-text:   hsl(4,  72%, 40%);
+  --color-warning-text: hsl(38, 80%, 30%);
+  --color-success-text: hsl(142, 58%, 28%);
 
   /* Semantic subtle backgrounds */
   --color-error-subtle:   hsl(4,  50%, 95%);
@@ -194,14 +206,15 @@ Premium UIs avoid pure black shadows. Use a very dark, desaturated brand hue.
 - [ ] Is saturation reduced progressively as lightness increases in the grey scale?
 - [ ] Is pure black (#000000) on pure white (#FFFFFF) avoided in favor of near-blacks (e.g., #222) and off-whites (e.g., #EEE)?
 - [ ] Are status colours (Success, Warning, Error) visually weighted to match the brand primary?
-- [ ] If the brand primary is orange or amber, is warning colour clearly distinct from it?
+- [ ] Is every brand colour, accents included, clearly distinct from success, warning and error, or kept off badges, pills and figures?
+- [ ] With a red, orange or green brand, is the interface mostly greyscale, with the brand colour on at most the primary button and no look-alike status or delete button beside it?
 - [ ] Does each brand colour have at minimum: subtle, base, hover, active variants?
 - [ ] Does every colour carry a role (surface, text, link, accent), including the off-white for cards and hairlines?
 - [ ] Are semantic colours aligned in Saturation and Lightness to create a cohesive visual weight?
 - [ ] Does brand-coloured text use a darker text step of the accent, measured on every surface it sits on (4.5:1 body, 3:1 large text and UI)?
 - [ ] Is there a dedicated `--color-focus` token that meets accessibility contrast requirements?
 - [ ] Are selection, overlay, and shadow colours derived from the brand hue rather than generic black/grey?
-- [ ] Are disabled states neutral (greys) to avoid confusion with interactive brand colours?
+- [ ] Are disabled states neutral grey, apart from the faded button for the next step of the journey?
 - [ ] Does the link colour have a distinct `visited` state derived algorithmically?
 
 ## Common Anti-Patterns

@@ -60,13 +60,25 @@ Users don't mind waiting as much if they understand *what* they are waiting for 
 
 ---
 
+## The First 100 ms
+
+Within about 100 ms of a click, tap or keypress, the control itself shows it was received. This does not wait for the network. Without it people assume the click missed and click again.
+
+- **The control changes state at once:** active on press, then loading, with a short transition. Its label may change ("Approve" to "Approving"), its width and position do not ([[button-states]]).
+- **The next row stays usable.** Only the control that was pressed is locked while its request runs.
+- **A small change** in the current view reports its result in place or in a toast.
+- **A longer job** moves to the background and reports to the notification centre, with a toast when it finishes or needs something ([[notifications-and-recovery]]).
+- **When the data in the current view is about to change or move,** the affected region shows it at once, with placeholder rows if needed. Header, sidebar, navigation and logo stay still.
+
+---
+
 ## Choosing the Right Loading State
 
 | Wait Duration | Best Pattern | Use for |
 |---|---|---|
 | **Short (< 1s)** | **Inline Spinner / Loader** | Button actions, small updates, quick data fetches |
 | **Medium (1s – 3s)** | **Skeleton Screen** | Cards, lists, dashboards, profile pages |
-| **Long (> 3s)** | **Determinate Progress Bar** | File uploads, complex exports, heavy processing |
+| **Long (> 3s)** | **Determinate Progress Bar** when progress can be measured, else spinner or skeleton up to about 10s | File uploads, complex exports, heavy processing |
 | **Full Page** | **Staggered Entry / Animated Sections** | Initial app load, hero sections, immersive transitions |
 
 ---
@@ -216,8 +228,18 @@ The cursor signals affordance: the arrow for ordinary content, `pointer` for som
 A loading state buys patience. It does not buy time, and it cannot rescue a request that is going to fail. The thresholds below are the long-established response-time limits, not a new finding; what follows from them is the part usually skipped.
 
 - **Up to about 10 seconds:** a spinner or skeleton carries the wait.
-- **Beyond that:** the interface needs real progress and a way to cancel. An indeterminate animation has stopped being information and become decoration over an unknown.
+- **Beyond that:** the interface needs real progress and a way to cancel or, where the work must not be interrupted, to leave it running. An indeterminate animation has stopped being information and become decoration over an unknown.
 - **Past about 30 seconds:** people read the application as stuck whatever is animating, and start reloading or leaving.
+
+**The button on a running operation says what it promises:**
+
+- **Cancel:** everything returns to how it was. When some of the work is already done, pause and ask, because only the user knows whether it is worth keeping: "340 of 1,200 rows are imported. [Continue import] [Keep 340 rows] [Remove them]". With nothing done yet, cancel without asking.
+- **Stop:** work ends here and what is done stays done. No dialog; state the result: "Stopped. 340 of 1,200 rows imported."
+- **Close:** hides the progress. The work continues, and a visible marker leads back to it.
+
+**Some work must not be cut in half.** Offer to keep the finished part only when it is valid on its own. When stopping midway would leave data half merged or inconsistent, disable Cancel and Stop once writing begins and say why: "Rows are being merged. This cannot be interrupted." If it can still be interrupted, warn first and name the state it leaves behind. Close stays available, so the user is never held in front of it.
+
+Aborting a request does not undo what the server has done. If it cannot roll back, the button is Stop.
 
 **When a request routinely crosses those thresholds, the fix is the request.** If it is heading for a backend timeout, a richer indicator only delays the error the user was always going to get, while hiding from the team that the product is broken. The spinner moves the failure later, so nobody fixes the cause, and people abandon the task anyway.
 
@@ -230,7 +252,10 @@ A loading state buys patience. It does not buy time, and it cannot rescue a requ
 - [ ] Is the loading state appropriate for the expected wait duration (spinner vs skeleton)?
 - [ ] Does the skeleton screen match the physical layout of the incoming content?
 - [ ] Is there a subtle shimmer animation on skeletons to signal "active loading"?
-- [ ] Are buttons disabled during loading to prevent duplicate actions?
+- [ ] Does every control show within about 100 ms that it was pressed, without changing width or locking its neighbours?
+- [ ] Do Cancel, Stop and Close each do what they say, with the resulting state shown, and does Cancel ask what to do with finished work?
+- [ ] Is interruption disabled with a reason, or warned about, when it would leave data inconsistent?
+- [ ] Is the pressed button locked during loading to prevent duplicate actions, and only that one?
 - [ ] Does the control that triggered a load stay mounted while its content arrives?
 - [ ] On a list reload, do tab counts, the table header and the row count hold until the new data lands?
 - [ ] Does content fade in over skeletons (150–200ms) rather than blinking into existence?
