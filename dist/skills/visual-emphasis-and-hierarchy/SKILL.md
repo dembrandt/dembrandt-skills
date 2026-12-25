@@ -38,7 +38,7 @@ Colour is the strongest emphasis signal and therefore the most easily overused.
 
 - **One brand colour for primary actions** — used sparingly so it retains its signal
 - Secondary and tertiary actions should be neutral (grey, outlined) so the primary colour stands out
-- Status colours (red, orange, green) should never appear on primary CTAs — they carry their own semantic meaning
+- Status colours (red, orange, green) should not appear on primary CTAs — they carry their own semantic meaning. The exception is a brand whose own colour is one of them ([[algorithmic-color-palette]])
 
 ## Brand Colour as Large Areas
 
@@ -124,7 +124,7 @@ Users in left-to-right reading cultures scan top-left first. Position reinforces
 - Most important content: top of the page, above the fold
 - On a landing page the hero carries one value promise, large and with air around it — for the sequence below it, see the product narrative framework in [[layout-paradigms-and-consistency]]
 - Warnings and critical status: top of the affected section, not buried at the bottom
-- Destructive actions (Delete, Remove): visually separated from constructive actions, often at the end of an action group
+- Destructive actions (Delete, Remove): visually separated from constructive actions, often at the end of an action group. On the page they stay quiet: an outline, a ghost button or a link, with or without an icon. An icon alone, with an accessible name, or a place in the ⋯ menu suits a small, rare action
 
 ## Surface the One Key Thing in Data-Heavy Views
 

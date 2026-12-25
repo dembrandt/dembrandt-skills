@@ -45,6 +45,10 @@ From the current view the user can tell where they are, what an action will do a
 - **Caution grows with risk.** A small reversible action runs at once with Undo. A large one names its consequences and proceeds in steps ([[notifications-and-recovery]]).
 - **A cramped view holds too much.** Move a feature to where it belongs before shrinking type or spacing ([[layout-paradigms-and-consistency]]).
 
+### 5. Serious is not plain
+
+Enterprise tools are calmer than consumer sites, not worse looking. Good charts, infographics and considered visuals belong here when they carry information. A bold look is fine when it is well made and does not slow the work.
+
 ---
 
 ## Hierarchical Accordion Tables
