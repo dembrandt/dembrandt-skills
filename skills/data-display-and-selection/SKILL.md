@@ -241,7 +241,11 @@ In a list people browse, per-row actions (Edit, Delete, View) appear on hover an
 [Name]  [Status]  [Date]  [Amount]  [Edit] [⋯]  ← on hover
 ```
 
-**In a work queue the action is always visible.** When the action is the reason the list exists, such as Approve and Reject in an approval queue, it shows at rest on every row. The rest (Comment, Reassign) go in the row menu.
+**In a work queue the action is always visible.** When the action is the reason the list exists, such as Approve and Reject in an approval queue, it shows at rest, the same on every row. The rest (Comment, Reassign) go in the row menu.
+
+- **Keep the column of buttons quiet.** Outline the main action and make the other a ghost button or a link. Use the small size and muted colour, never a filled button on every row. Text still meets contrast, and targets stay at least 24px.
+- **Many at once goes through the bar.** When one or more rows are selected, the selection bar above the list shows the count and the same actions. "Select all open" there picks every row still waiting.
+- **On a phone** the actions collapse into one dropdown button per row, at least 44px high.
 
 **A withheld action leaves one constant phrase in its slot.** When an action that shows in the row at rest is unavailable and several independent checks can cause it, the slot states the consequence in the same words on every blocked row, and the failed checks are listed on demand as label and value pairs. Per-cause text in the row works for one cause and breaks at two: it truncates, grows a "+2" or shows the first and hides the rest, and a column of varying texts cannot be scanned. The list opens on focus and tap as well as hover.
 
@@ -332,6 +336,7 @@ Give one-click copy to identifiers a user carries into an email or another syste
 - [ ] Once a selection exists, does the summary line count the selection rather than the search result?
 - [ ] Does the empty state differ between "no results" and "genuinely empty"?
 - [ ] Are per-row actions revealed on hover and focus in browse lists, always visible in work queues, and reachable on touch?
+- [ ] Are repeated row buttons small and quiet, with at most one outlined and none filled?
 - [ ] Does a dashboard show a short work queue in full, with its actions?
 - [ ] Does each filterable axis have one control, with no second toggle on the same axis?
 - [ ] Does a table header share the table's surface, with tint kept for group rows and a shadow only while rows scroll under it?
