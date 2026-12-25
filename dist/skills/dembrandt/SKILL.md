@@ -32,7 +32,7 @@ Sub-skills (load as needed):
 
 **When sources disagree:** the design system wins over the brand guide, since it is the brand worked out for interfaces. The brand wins over a skill's taste rules, such as tracking or scale ratio. Legibility and accessibility minimums win over both, apart from a contrast exception the design system names ([[wcag-accessibility]]). Name each deviation once in the output.
 
-**Gate:** Brand tone and colour system agreed before proceeding.
+**Gate:** Brand tone and colour system agreed before proceeding. *Check:* the user confirmed them, or they come from the design system or the brand guide. If neither exists, state the assumption and go on.
 
 ---
 
@@ -49,7 +49,7 @@ Sub-skills (load as needed):
 - `sizing-units` — px vs rem vs relative: which values move when the user enlarges text
 - `status-colors-and-errors` — minimal semantic colours, error recovery, prevention
 
-**Gate:** Tokens defined and consistent across component family.
+**Gate:** Tokens defined and consistent across component family. *Check:* search the code for raw values that bypass them, and compare radius, height and colour across buttons, inputs and pills. Without code, compare them on the page or in the design.
 
 ---
 
@@ -69,7 +69,7 @@ Sub-skills (load as needed):
 - `sticky-and-fixed-elements` — headers, bottom toolbars, z-index tokens
 - `scroll-areas` — avoid inner scroll, one axis only, user-controlled
 
-**Gate:** Layout is coherent across breakpoints and user contexts.
+**Gate:** Layout is coherent across breakpoints and user contexts. *Check:* look at it at phone, tablet and desktop width.
 
 ---
 
@@ -93,7 +93,7 @@ Sub-skills (load as needed):
 - `global-toolbar-controls` — currency, language, region and unit selectors
 - `notifications-and-recovery` — toasts, banners, retry, undo — always a path forward
 
-**Gate:** All interactive states handled; no dead ends.
+**Gate:** All interactive states handled; no dead ends. *Check:* put each control through its states, and follow every path to its end, empty and error included.
 
 ---
 
@@ -108,7 +108,7 @@ Sub-skills (load as needed):
 - `loading-states-and-perceived-performance` — spinners, skeleton screens, staggered entry
 - `motion-and-storytelling` — Disney principles and cinematic language in UI
 
-**Gate:** Flow is legible end-to-end; perceived performance is acceptable.
+**Gate:** Flow is legible end-to-end; perceived performance is acceptable. *Check:* walk the main flow from start to finish on a slowed connection.
 
 ---
 
@@ -121,7 +121,7 @@ Sub-skills (load as needed):
 - `semantic-html-and-seo` — HTML5, alt texts, Open Graph, progressive enhancement
 - `performance-and-web-vitals` — Lighthouse audit, LCP, CLS, INP, images, fonts, JS loading
 
-**Gate:** Passes WCAG 2.2 AA. Whether a law requires it is a separate question ([[wcag-accessibility]]).
+**Gate:** Passes WCAG 2.2 AA. *Check:* a tool for what a tool can test, by hand for the rest, as the skill's table divides them. Whether a law requires it is a separate question ([[wcag-accessibility]]).
 
 ---
 
@@ -133,7 +133,26 @@ Produce one structured review, not a stream of loose comments. Group findings by
 2. **Major** — breaks consistency, hierarchy, or a core UX principle. Fix this iteration.
 3. **Minor** — polish, micro-interactions, perceived-performance refinements. Backlog.
 
-For each finding give the stage it came from, the specific element, what is wrong, and the concrete fix.
+**Report each gate as passed, failed or not checked.**
+
+- Passed: every part of its check was run and nothing failed.
+- Failed: any part failed, even if other parts were not run.
+- Not checked: nothing failed, but a part was not run, for example without a browser. Name that part and who can run it. This is never a pass.
+
+**Checks do no harm.** Run them on a test environment or with test data. On a live product, stop before anything that pays, sends, deletes or changes real data, and report the rest of that path as not checked.
+
+**Each finding carries its evidence.** Give the stage, the element, what was observed, what is required, whom it affects, the fix, and the check that proves the fix. Say how it was observed: measured, seen in the running interface, seen in a design file or screenshot, or read from the code.
+
+```
+Stage 6 · .secondary-label on white
+Observed:  contrast 3.2:1, measured
+Required:  4.5:1 for normal text
+Affects:   anyone with low vision, or a phone in sunlight
+Fix:       use the darker text token
+Check:     measure the same pair again
+```
+
+After a fix, run that check again before closing the finding.
 
 Run only the stages the task needs. An existing product with settled brand and tokens starts at Stage 3; a pure accessibility pass runs Stage 6 alone. State which stages you ran and which you skipped, and why.
 
