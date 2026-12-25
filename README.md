@@ -16,7 +16,7 @@ Your agent writes the component in seconds. It does not know the modal should be
 npx skills add dembrandt/dembrandt-skills --all
 ```
 
-Skills load only when a prompt needs them, so `--all` costs nothing. `--global` installs for every project. 43 of the 45 skills work on the install alone. Two read live sites and need the [engine](#the-engine). Installs are copies: run `npx skills update --discover` to pick up later changes and skills added since.
+Skills load only when a prompt needs them, so `--all` costs nothing. `--global` installs for every project. 44 of the 46 skills work on the install alone. Two read live sites and need the [engine](#the-engine). Installs are copies: run `npx skills update --discover` to pick up later changes and skills added since.
 
 Then try it. Open a UI file and ask your agent:
 
@@ -95,6 +95,7 @@ Ask in your own words and the matching skill loads. Ask broadly, "review this sc
 | `repeated-component-alignment` | Repeated components as slot models: equal size, pinned anchors, clamp + recover text |
 | `operational-expert-tool-ui` | Dense, workflow-driven UIs for trained daily B2B users |
 | `coordinated-data-views` | Keep a table and a visual view (map, diagram, chart) in sync |
+| `node-graph-editors` | Node-graph and flowchart editors: labelled outlets, nested flows, stored state marked |
 | `domain-expert-configuration` | Expose solver/algorithm settings in domain language |
 | `app-shell` | Top bar, sidebar rail, app launcher, tenant and environment cue, status bar: one shell across an estate |
 | `global-toolbar-controls` | Currency, language, region and unit selectors: frequent but not primary |
