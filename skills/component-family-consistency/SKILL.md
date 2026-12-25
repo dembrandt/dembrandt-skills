@@ -296,7 +296,7 @@ The same colour roles apply uniformly across all components:
 | Rest border | `--color-border` |
 | Focus border / ring | `--color-primary` |
 | Error border | `--color-error` |
-| Disabled | `--color-text-secondary` at reduced opacity |
+| Disabled | Neutral grey, or the own colour faded on the next step of the journey ([[button-states]]) |
 | Selected / active fill | `--color-primary` |
 | Hover background | `--color-primary-subtle` |
 

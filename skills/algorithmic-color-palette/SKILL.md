@@ -171,7 +171,7 @@ Loading states should be neutral and recessive.
 ### Disabled States
 Disabled elements must communicate unreachability.
 - **Method:** Use `grey-500` for text and `grey-200` for backgrounds/borders.
-- **Rule:** Avoid using brand tints for disabled backgrounds to prevent "pseudo-active" confusion.
+- **Exception:** a button that is the next required step of the journey keeps its own colour, faded ([[button-states]]). Elsewhere a brand tint looks active, so avoid it.
 
 ### Brand-Tinted Shadows
 Premium UIs avoid pure black shadows. Use a very dark, desaturated brand hue.
@@ -252,7 +252,7 @@ Premium UIs avoid pure black shadows. Use a very dark, desaturated brand hue.
 - [ ] Does brand-coloured text use a darker text step of the accent, measured on every surface it sits on (4.5:1 body, 3:1 large text and UI)?
 - [ ] Is there a dedicated `--color-focus` token that meets accessibility contrast requirements?
 - [ ] Are selection, overlay, and shadow colours derived from the brand hue rather than generic black/grey?
-- [ ] Are disabled states neutral (greys) to avoid confusion with interactive brand colours?
+- [ ] Are disabled states neutral grey, apart from the faded button for the next step of the journey?
 - [ ] Does the link colour have a distinct `visited` state derived algorithmically?
 
 ## Common Anti-Patterns
