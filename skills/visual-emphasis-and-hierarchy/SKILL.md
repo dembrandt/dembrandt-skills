@@ -162,7 +162,7 @@ Text legibility is often compromised when placed directly over photographs or co
 Users in left-to-right reading cultures scan top-left first. Position reinforces hierarchy:
 
 - Primary action of a form or dialog: bottom-right, the natural end of the reading flow
-- Primary action of a page: the product decides the spot, and every page of that product keeps it. Place it high, beside the title or at the right of the page header, because an action at the end of a long page goes unnoticed. The bottom works when the footer is sticky ([[sticky-and-fixed-elements]]). A sidebar works too, and there the action follows the sidebar's own scrolling and collapsing, so check it stays reachable in both
+- Primary action of a page: the product decides the spot, and every page of that product keeps it. Place it high, beside the title or at the right of the page header, because an action at the end of a long page goes unnoticed. On a list page, such as orders, the default is the top right edge in the primary colour. The bottom works when the footer is sticky ([[sticky-and-fixed-elements]]). A sidebar works too, and there the action follows the sidebar's own scrolling and collapsing, so check it stays reachable in both
 - Most important content: top of the page, above the fold
 - On a landing page the hero carries one value promise, large and with air around it — for the sequence below it, see the product narrative framework in [[layout-paradigms-and-consistency]]
 - Warnings and critical status: top of the affected section, not buried at the bottom
