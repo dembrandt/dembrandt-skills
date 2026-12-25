@@ -46,6 +46,10 @@ These divergences are healthy and worth stating explicitly rather than letting t
   screen. Marketing has few words and much picture and video, so its steps can be wide and its hero large. Each
   surface declares one scale and stays on it. The role names stay the same, so a title is a title in both
   ([[modular-scale-typography]]).
+- **Large variants.** Marketing adds bigger variants to the shared system: a display level above `h1`, often
+  called `.h0`, larger buttons, larger cards. They extend the same components, with the same states and tokens,
+  and the product does not use them. `.h0` is a look; the element is still the page's one `<h1>`
+  ([[semantic-html-and-seo]]).
 - **Weight.** Marketing leans bold, because a headline is competing for attention. Product leans medium and
   semibold, because everything on screen is already wanted.
 - **Radius.** Marketing can afford larger, softer cards: few elements, lots of air. Product goes tighter, because
