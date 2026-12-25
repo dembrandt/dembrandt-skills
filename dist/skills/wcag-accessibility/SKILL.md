@@ -15,7 +15,7 @@ WCAG 2.2 AA organises requirements under four principles: **Perceivable, Operabl
 
 - **The European Accessibility Act covers a list, not every digital product.** Directive (EU) 2019/882 applies to named products, and to named services provided to consumers after 28 June 2025. Among the services are e-commerce, consumer banking, e-books and electronic communications.
 - **There are exceptions.** Microenterprises providing services are exempt, some older content is left out, and there are transition periods. National law and public sector rules may add to it.
-- **EN 301 549 is a standard, not the law.** It is a way to show conformity. V3.2.1 builds on WCAG 2.1 AA, and V4.1.1, published in September 2026, on WCAG 2.2 AA. Before naming a version in a conformance claim, check which one the Official Journal cites.
+- **EN 301 549 is a standard, not the law.** It is a way to show conformity. V3.2.1 builds on WCAG 2.1 AA, and V4.1.1, published in September 2026, on WCAG 2.2 AA. Before naming a version in a conformance claim, check which one the Official Journal cites, and under which directive. A citation under the Web Accessibility Directive, which covers the public sector, is not one under this Act.
 - **Following this skill is not a certificate or legal advice.** Never tell a user that their product complies with the law. Say what was tested, what failed, and that whether the Act applies is a question for their lawyer.
 
 ---
@@ -31,7 +31,7 @@ Users must be able to perceive all content and UI components.
 | Large text (≥ 18pt / ≥ 14pt bold) | **3 : 1** | 4.5 : 1 |
 | UI components and graphical objects | **3 : 1** | — |
 
-> **Check contrast on the real rendered page, not the spec (dembrandt engine, optional).** Design-time swatches lie once real text lands on real backgrounds, gradients, and overlays. `get_findings` / `render_report` run against the live DOM and surface the actual failing text/background pairs with their measured ratios — a fast way to catch the combinations a static palette review misses. See [`extract-design`](../extract-design/SKILL.md).
+> **Check contrast on the real rendered page, not the spec (dembrandt engine, optional).** Design-time swatches lie once real text lands on real backgrounds. `get_findings` / `render_report` run against the live DOM and surface the actual failing text/background pairs with their measured ratios — a fast way to catch the combinations a static palette review misses. The ratio is taken from the background colour alone, so text over an image or gradient still needs a check by eye. See [`extract-design`](../extract-design/SKILL.md).
 
 **Disabled elements are exempt.** WCAG explicitly excludes inactive UI components from contrast requirements (WCAG 1.4.3 exception). A disabled button may use low-contrast text — this is intentional and correct, as it communicates the unavailable state.
 
@@ -182,13 +182,16 @@ A design system may name one or two text styles that are meant to go unnoticed a
 
 An automated pass is not an accessibility pass. Report the two parts separately, and list what was not tested.
 
-| A tool can test (axe, Lighthouse, dembrandt) | A person has to test |
+| A tool can test (axe, Lighthouse) | Needs a check by hand |
 |---|---|
-| Contrast of text on a plain background | Text over images and gradients |
+| Contrast of text on a plain background; dembrandt measures this one too | Text over images and gradients, and 3:1 for borders, icons and focus rings |
 | A missing `alt`, label or `lang` | Whether the alt text or label says the right thing |
 | Invalid or conflicting ARIA | What a screen reader actually announces |
 | Focusable elements without a name | Whether focus order follows the task, and focus never gets lost |
-| Target size | Whether every action works without a mouse and without dragging |
+| Targets against the 24×24px minimum | Whether touch targets reach 44×44px |
+| | Whether every action works without a mouse and without dragging |
+
+An agent with a browser can do the keyboard and focus checks itself, and says that it did. What a screen reader really says, and whether a text means the right thing to its users, need a person.
 
 ---
 
