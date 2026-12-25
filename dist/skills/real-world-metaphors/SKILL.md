@@ -22,7 +22,7 @@ A card is a bounded, self-contained unit of content — like a physical index ca
 **Key properties:**
 - Cards should be graspable: elevation (`--shadow-sm`), border-radius, and clear boundary
 - All cards in a set should be the same width; height can vary with content
-- One primary action per card — secondary actions appear on hover or inside a detail view
+- One primary action per card — secondary actions appear on hover and keyboard focus, in an always visible menu on touch, or inside a detail view
 - Cards imply "I can pick this up and do something with it" — if nothing happens on click, use a list instead
 
 ### Carousel / Horizontal Scroll

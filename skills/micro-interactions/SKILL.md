@@ -164,7 +164,7 @@ Content that slides down as if gravity is pulling it into place feels natural. C
 
 ### Button Interaction Feedback (Stability Rule)
 
-Buttons must never change their outer dimensions or shift their position in the layout when hovered, focused, or clicked.
+Buttons never shift their position in the layout or push their neighbours when hovered, focused, or clicked. In serious products they never change size either; see the Sacred Rule below for where a playful brand may.
 
 ```css
 .btn {

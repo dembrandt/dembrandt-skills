@@ -49,10 +49,10 @@ Reaching for `rgba(brand, 0.1)` or `opacity: 0.6` to produce a lighter shade of 
 
 ```css
 /* Wrong — the rendered colour depends on whatever is behind it */
-.badge { background: rgba(37, 99, 235, 0.12); }
+.callout { background: rgba(37, 99, 235, 0.12); }
 
 /* Right — a resolved token with a known value */
-.badge { background: var(--color-brand-50); }
+.callout { background: var(--color-brand-50); }
 ```
 
 Three things break with the transparent version:

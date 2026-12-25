@@ -74,7 +74,7 @@ The split between views depends on which is primary:
 
 **Visual-primary (understanding arrangement and relationships):** Visual view takes 60–70%; table is a supporting panel.
 
-**Equal weight:** A 50/50 split with a draggable divider. Persist the user's preferred split.
+**Equal weight:** A 50/50 split with a draggable divider that also moves with the arrow keys and has preset widths to click ([[wcag-accessibility]]). Persist the user's preferred split.
 
 ```
 ┌─────────────────────┬────────────────┐

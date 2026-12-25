@@ -42,7 +42,7 @@ Do not reset the UI on every visit — the expert has spent time configuring it 
 From the current view the user can tell where they are, what an action will do and what the next step is.
 
 - **Context travels along.** A detail view keeps a summary of its parent, and a parent summarises what is inside it.
-- **Caution grows with risk.** A small reversible action runs at once with Undo. A large one names its consequences and proceeds in steps ([[notifications-and-recovery]]).
+- **Caution grows with risk.** A small reversible action runs at once with Undo. A large or unrecoverable one confirms instead, names its consequences and, when heavy, proceeds in steps ([[notifications-and-recovery]]).
 - **A cramped view holds too much.** Move a feature to where it belongs before shrinking type or spacing ([[layout-paradigms-and-consistency]]).
 
 ### 5. Serious is not plain

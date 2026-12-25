@@ -314,9 +314,9 @@ For optimal reading comfort, keep body text between **45–75 characters per lin
 ### Text Width Has a Floor, a Ceiling and One Owner
 The container sets the available width. Inside it, the text slot sets its own limits, in `ch` or `rem` so they follow the font size.
 
-- **Floor:** about `12rem` for a title or description. Below it the layout changes: status and actions wrap under the text, or a column drops. The text does not shrink further.
+- **Floor:** about `12rem` for a title or description. Below it the layout changes: status and actions wrap under the text, or a column drops. The slot does not get narrower.
 - **Ceiling:** the measure above applies to descriptions in wide cards, panels, dialogs and helper text too.
-- **Order of giving way:** shorten the interface's own words first, three to two to one, then an abbreviation whose full form is reachable. Names are shortened only by a fixed pattern, "John L.", while they can still be told apart ([[repeated-component-alignment]]). User-written text is never reworded.
+- **Order of giving way:** in cards and lists follow the order in [[repeated-component-alignment]]. Where words are shortened, start with the interface's own, three to two to one, then an abbreviation whose full form is reachable. Names are shortened only by a fixed pattern, "John L.", while they can still be told apart. User-written text is never reworded.
 - **Words break only as a last resort,** as when one long compound is wider than the slot: `hyphens: auto` with a correct `lang`, and `overflow-wrap: break-word`. `overflow-wrap: anywhere` and `word-break: break-all` are for URLs, IDs and hashes.
 
 Needing this often means the view holds too much. Rebalance features between views first ([[layout-paradigms-and-consistency]]).

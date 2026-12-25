@@ -57,8 +57,9 @@ The key word is **subtlety**. In UI, motion should be felt, not watched.
 Objects compress on impact and extend on acceleration. In UI: a button that scales down slightly on press and springs back communicates physicality and responsiveness.
 
 ```css
-button:active { transform: scale(0.96); }
-button { transition: transform 80ms ease-out; }
+/* playful consumer brands and games only */
+.btn-primary { transition: transform 80ms ease-out; }
+.btn-primary:active { transform: scale(0.96); }
 ```
 
 Use sparingly — reserved for primary CTAs and satisfying confirmations, and never in enterprise tools or dashboards, where buttons keep their size ([[micro-interactions]]).

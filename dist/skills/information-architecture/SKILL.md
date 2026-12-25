@@ -115,7 +115,7 @@ This cannot be undone."
 - Title names the specific entity — "Delete project: Website Redesign?" not "Are you sure?"
 - Body states exactly what will be affected and whether it can be undone
 - The destructive action is labelled with the action, not "OK" or "Yes"
-- The destructive action is visually distinct: red fill, or positioned on the right
+- The destructive action is visually distinct: filled in the design system's delete colour, red by default, or positioned on the right
 - Cancel is always available and is the default focus (keyboard enter should not trigger deletion)
 - For the highest-risk actions (account deletion, irreversible bulk operations), require the user to type the entity name to confirm
 

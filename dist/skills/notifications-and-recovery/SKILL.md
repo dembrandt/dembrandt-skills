@@ -124,7 +124,7 @@ Choose by what is lost, and use one protection, never both. Each needless dialog
 | Recoverable | An email, a contact | Act at once and offer Undo. No dialog |
 | Trivial or easily recreated | A tag, a filter | Just do it. No prompt |
 
-Bulk deletes keep their confirm naming the count ([[data-display-and-selection]]).
+Bulk deletes keep their confirm naming the count ([[data-display-and-selection]]). An editor with a version history is the exception: it deletes at once and says what went.
 
 ```
 "Contact deleted.  [Undo delete]  ×"

@@ -9,7 +9,7 @@ description: WCAG 2.2 AA compliance as required by the European Accessibility Ac
 
 The **European Accessibility Act (EAA)** requires digital products and services in the EU to meet **EN 301 549**, which references **WCAG 2.2 Level AA** as the technical baseline. This is not optional — it is a legal requirement for products operating in the EU market.
 
-**Default: always build to WCAG 2.2 AA.** Deviating requires explicit, documented justification. Do not skip accessibility requirements because of timeline pressure or design preference.
+**Default: always build to WCAG 2.2 AA.** Deviating requires explicit, documented justification; the one deviation this skill describes is A Deliberate Contrast Exception, below. Do not skip accessibility requirements because of timeline pressure or design preference.
 
 WCAG 2.2 AA organises requirements under four principles: **Perceivable, Operable, Understandable, Robust**.
 
@@ -177,7 +177,7 @@ A design system may name one or two text styles that are meant to go unnoticed a
 
 | Area | Check |
 |---|---|
-| Contrast | All active text ≥ 4.5:1 (normal) or 3:1 (large/UI) |
+| Contrast | All active text ≥ 4.5:1 (normal) or 3:1 (large/UI), apart from an exception named in the design system |
 | Contrast | Any deliberate exception is named in the design system, at least 3:1, reported as an AA failure |
 | Dragging | Every drag also works by clicking or tapping, and by keyboard |
 | Contrast | Disabled elements exempt — intentionally low contrast is fine |

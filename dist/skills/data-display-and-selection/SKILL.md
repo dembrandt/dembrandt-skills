@@ -99,7 +99,7 @@ When one or more items are selected, mass actions appear. They disappear when no
 ```
 
 - Lead with the selection count: "3 selected" — confirms the scope before any action
-- Show only actions applicable to the selection — if some actions require a single item, disable them for multi-select
+- Show only actions applicable to the selection — if some actions require a single item, disable them for multi-select and say why ([[button-states]])
 - "Clear" deselects everything and dismisses the toolbar
 - Destructive mass actions (Delete) always trigger a confirm dialog naming the count: "Delete 3 projects? This cannot be undone."
 - **A bulk action that will skip blocked members says so with a dot.** Place a small dot in the blocked rows' warning colour after the label, like a superscript, and keep the label unchanged. The dot is not the only signal: the button's accessible name and a tooltip say how many will be skipped ("Add all, 3 will be skipped"). The rows say which and why. An asterisk promises a footnote the interface does not have and reads as "required".
@@ -176,7 +176,7 @@ In a list people browse, per-row actions (Edit, Delete, View) appear on hover an
 
 ```
 [Name]  [Status]  [Date]  [Amount]          ← at rest
-[Name]  [Status]  [Date]  [Amount]  [Edit] [⋯]  ← on hover
+[Name]  [Status]  [Date]  [Amount]  [Edit] [⋯]  ← on hover or focus
 ```
 
 **In a work queue the action is always visible.** When the action is the reason the list exists, such as Approve and Reject in an approval queue, it shows at rest, the same on every row. The rest (Comment, Reassign) go in the row menu.

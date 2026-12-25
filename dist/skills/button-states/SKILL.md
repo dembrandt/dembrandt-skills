@@ -15,7 +15,7 @@ Every interactive component must have a complete, visually distinct state for ea
 | **Hover** | Mouse over | Slightly darker, subtle background shift |
 | **Active / Pressed** | Mouse down / tap | Noticeably darker |
 | **Focus** | Keyboard navigation | Visible focus ring, no change to fill |
-| **Disabled** | Not available | Low contrast, cursor: not-allowed, no interaction |
+| **Disabled** | Not available | Low contrast, cursor: not-allowed, cannot be activated, says why |
 | **Loading** | Async action in progress | Spinner or pulse, non-interactive |
 
 ## Deriving State Colours Algorithmically

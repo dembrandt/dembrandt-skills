@@ -204,7 +204,7 @@ Aborting a request does not undo what the server has done. If it cannot roll bac
 - [ ] Does every control show within about 100 ms that it was pressed, without changing width or locking its neighbours?
 - [ ] Do Cancel, Stop and Close each do what they say, with the resulting state shown, and does Cancel ask what to do with finished work?
 - [ ] Is interruption disabled with a reason, or warned about, when it would leave data inconsistent?
-- [ ] Are buttons disabled during loading to prevent duplicate actions?
+- [ ] Is the pressed button locked during loading to prevent duplicate actions, and only that one?
 - [ ] Does the control that triggered a load stay mounted while its content arrives?
 - [ ] On a list reload, do tab counts, the table header and the row count hold until the new data lands?
 - [ ] Does content fade in over skeletons (150–200ms) rather than blinking into existence?
