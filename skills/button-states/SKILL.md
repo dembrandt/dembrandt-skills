@@ -161,7 +161,7 @@ When a button triggers an async action, acknowledge the press within about 100 m
 }
 ```
 
-**The cursor does not change while loading.** It signals affordance, not progress: the arrow for ordinary content, `pointer` for something you can act on. Progress belongs to the element and the loading region, which the user is already looking at, rather than to wherever the mouse happens to rest. `cursor: wait` is also inert next to `pointer-events: none`, so the rule reads as deliberate while doing nothing.
+**Always show progress, on the button itself.** The spinner or busy label is where the user is already looking, and it works on touch and for keyboard users, who have no cursor to watch. A `cursor: wait` cannot replace it: beside `pointer-events: none` it never appears. Keep the cursor for showing what can be clicked.
 
 - Keep the button width stable during loading — avoid layout shift when label is replaced by spinner
 - `pointer-events` stops the mouse only. Ignore repeat activation in the handler too, or Enter submits twice
@@ -220,4 +220,4 @@ Keep the scale value between `0.95–0.98`. Below `0.95` feels like the button i
 - [ ] Does loading state prevent re-submission?
 - [ ] Are transition durations 80–150ms — not instant, not slow?
 - [ ] Does `cursor: pointer` appear on all interactive elements at rest?
-- [ ] Does the cursor stay unchanged while an action runs, with progress shown by the element itself?
+- [ ] Does the button itself show progress while an action runs, rather than relying on the cursor?
