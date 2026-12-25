@@ -159,7 +159,7 @@ Sub-skills (load as needed):
 - `semantic-html-and-seo` — HTML5, alt texts, Open Graph, progressive enhancement
 - `performance-and-web-vitals` — Lighthouse audit, LCP, CLS, INP, images, fonts, JS loading
 
-**Gate:** Passes WCAG 2.2 AA. Required by EU Accessibility Act (EAA) for products launched after June 2025.
+**Gate:** Passes WCAG 2.2 AA. Whether a law requires it is a separate question ([[wcag-accessibility]]).
 
 ---
 

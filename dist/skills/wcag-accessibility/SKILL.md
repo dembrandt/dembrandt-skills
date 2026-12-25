@@ -1,17 +1,22 @@
 ---
 name: wcag-accessibility
-description: WCAG 2.2 AA compliance as required by the European Accessibility Act. Use when designing, building or reviewing any user-facing interface for accessibility.
+description: WCAG 2.2 AA as the default bar, and what the European Accessibility Act does and does not cover. Use when designing, building or reviewing any user-facing interface for accessibility.
 ---
 
-# WCAG Accessibility (EN 301 549 / European Standard)
+# WCAG Accessibility
 
 ## The Standard
 
-The **European Accessibility Act (EAA)** requires digital products and services in the EU to meet **EN 301 549**, which references **WCAG 2.2 Level AA** as the technical baseline. This is not optional — it is a legal requirement for products operating in the EU market.
-
-**Default: always build to WCAG 2.2 AA.** Deviating requires explicit, documented justification; the one deviation this skill describes is A Deliberate Contrast Exception, below. Do not skip accessibility requirements because of timeline pressure or design preference.
+**Default: always build to WCAG 2.2 AA.** This is the bar of this skill, whether or not a law asks for it. Deviating requires explicit, documented justification; the one deviation this skill describes is A Deliberate Contrast Exception, below. Do not skip accessibility requirements because of timeline pressure or design preference.
 
 WCAG 2.2 AA organises requirements under four principles: **Perceivable, Operable, Understandable, Robust**.
+
+### What the Law Covers
+
+- **The European Accessibility Act covers a list, not every digital product.** Directive (EU) 2019/882 applies to named products, and to named services provided to consumers after 28 June 2025. Among the services are e-commerce, consumer banking, e-books and electronic communications.
+- **There are exceptions.** Microenterprises providing services are exempt, some older content is left out, and there are transition periods. National law and public sector rules may add to it.
+- **EN 301 549 is a standard, not the law.** It is a way to show conformity. V3.2.1 builds on WCAG 2.1 AA, and V4.1.1, published in September 2026, on WCAG 2.2 AA. Before naming a version in a conformance claim, check which one the Official Journal cites.
+- **Following this skill is not a certificate or legal advice.** Never tell a user that their product complies with the law. Say what was tested, what failed, and that whether the Act applies is a question for their lawyer.
 
 ---
 
