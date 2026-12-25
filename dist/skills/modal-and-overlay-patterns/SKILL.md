@@ -66,8 +66,9 @@ A dropdown lists selectable options or actions anchored to a trigger button. It 
 
 - Separate **select dropdowns** (the user picks one value that persists) from **action menus** (the user triggers an action that doesn't persist as a value).
 - Width: at least as wide as the trigger; cap at 280px.
-- Long lists: add a search input at the top when there are more than 8–10 items.
-- Keyboard: `↑`/`↓` to move between items, `Enter` to select, `Escape` to close.
+- Long lists: add a search input at the top when there are more than 8–10 items, and keep it in place while the list scrolls.
+- A list never runs off the screen. It may extend past the edge of its dialog, and opens upward when there is no room below. Cap its height to the space available and scroll the list itself, with a visible scrollbar or a half-cut last row showing there is more ([[scroll-areas]]).
+- Keyboard: `↑`/`↓` to move between items, keeping the active one in view, `Enter` to select, `Escape` to close.
 
 **A full-screen menu under a sticky header.** `backdrop-filter`, `filter` and `transform` make an element the containing block for its fixed descendants, so a `position: fixed` menu inside a blurred header is sized to the header and clipped. Anchor the menu to the header with `position: absolute; top: 100%` and a height of `100dvh` minus the header, or render it outside that ancestor. It is a navigation menu, not the immersive full-screen overlay in the table above, so Escape closes it. While it is open, make the header opaque, lock page scroll, show a close mark and set `aria-expanded` on the trigger. Manage focus as for any overlay (see Focus Management): move it into the menu on open, keep `Tab` within the menu and its close mark, and return it to the trigger on close. Close on Escape and when the viewport grows past the breakpoint that hides the trigger.
 
@@ -282,6 +283,7 @@ A tooltip on one cell of a flush group opens clear of the whole group. When cell
 - [ ] Is the correct overlay type chosen for the task (tooltip / popover / menu / bottom sheet / drawer / modal)?
 - [ ] Is a modal avoided when a drawer or inline pattern would suffice?
 - [ ] Does the modal/drawer have a visible title, body, and clear action buttons?
+- [ ] Does a long menu or select stay on screen, scroll inside itself, show that there is more, and offer search?
 - [ ] Does overflow content scroll within the body — with the header and footer fixed?
 - [ ] Does Escape cancel every dialog, destructive ones included, and is click-outside disabled for those?
 - [ ] Does focus start on Cancel or the text field in a destructive dialog, so a reflexive Enter deletes nothing?
