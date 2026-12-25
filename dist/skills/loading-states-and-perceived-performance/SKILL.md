@@ -177,7 +177,7 @@ The cursor signals affordance: the arrow for ordinary content, `pointer` for som
 A loading state buys patience. It does not buy time, and it cannot rescue a request that is going to fail. The thresholds below are the long-established response-time limits, not a new finding; what follows from them is the part usually skipped.
 
 - **Up to about 10 seconds:** a spinner or skeleton carries the wait.
-- **Beyond that:** the interface needs real progress and a way to cancel. An indeterminate animation has stopped being information and become decoration over an unknown.
+- **Beyond that:** the interface needs real progress and a way to cancel or, where the work must not be interrupted, to leave it running. An indeterminate animation has stopped being information and become decoration over an unknown.
 - **Past about 30 seconds:** people read the application as stuck whatever is animating, and start reloading or leaving.
 
 **The button on a running operation says what it promises:**
@@ -185,6 +185,8 @@ A loading state buys patience. It does not buy time, and it cannot rescue a requ
 - **Cancel:** everything returns to how it was. When some of the work is already done, pause and ask, because only the user knows whether it is worth keeping: "340 of 1,200 rows are imported. [Continue import] [Keep 340 rows] [Remove them]". With nothing done yet, cancel without asking.
 - **Stop:** work ends here and what is done stays done. No dialog; state the result: "Stopped. 340 of 1,200 rows imported."
 - **Close:** hides the progress. The work continues, and a visible marker leads back to it.
+
+**Some work must not be cut in half.** Offer to keep the finished part only when it is valid on its own. When stopping midway would leave data half merged or inconsistent, disable Cancel and Stop once writing begins and say why: "Rows are being merged. This cannot be interrupted." If it can still be interrupted, warn first and name the state it leaves behind. Close stays available, so the user is never held in front of it.
 
 Aborting a request does not undo what the server has done. If it cannot roll back, the button is Stop.
 
@@ -201,6 +203,7 @@ Aborting a request does not undo what the server has done. If it cannot roll bac
 - [ ] Is there a subtle shimmer animation on skeletons to signal "active loading"?
 - [ ] Does every control show within about 100 ms that it was pressed, without changing width or locking its neighbours?
 - [ ] Do Cancel, Stop and Close each do what they say, with the resulting state shown, and does Cancel ask what to do with finished work?
+- [ ] Is interruption disabled with a reason, or warned about, when it would leave data inconsistent?
 - [ ] Are buttons disabled during loading to prevent duplicate actions?
 - [ ] Does the control that triggered a load stay mounted while its content arrives?
 - [ ] On a list reload, do tab counts, the table header and the row count hold until the new data lands?
