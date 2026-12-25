@@ -107,13 +107,13 @@ With normalized tokens, make the following decisions explicitly. Do not leave th
 ### Accessibility (WCAG 2.2 AA)
 Run contrast check on normalized tokens:
 - `color-text` on `color-surface`: must be ≥ 4.5:1
-- `color-text-secondary` on `color-surface`: must be ≥ 4.5:1
+- `color-text-secondary` on `color-surface`: must be ≥ 4.5:1, unless the design system names it as a deliberate exception ([[wcag-accessibility]])
 - `color-primary` on white/surface (button label): must be ≥ 4.5:1
 
 If any fail, darken or lighten the token to meet the threshold. Document the adjustment.
 
 ### Error / Status Colours
-- Confirm `color-error` is red and used only for errors
+- Confirm `color-error` is red and used only for errors and destructive actions, unless the design system gives delete its own colour ([[status-colors-and-errors]])
 - Confirm `color-warning` is orange/amber and used only for warnings
 - If the brand uses orange as a primary colour, it cannot double as a warning — a distinct amber must be defined for warning states
 
@@ -236,6 +236,6 @@ Building **several brands from one pipeline**, don't treat each as a fresh start
 - [ ] One primary button per view
 - [ ] All buttons share `--radius-button`
 - [ ] `cursor: pointer` on all interactive elements
-- [ ] Error colour reserved exclusively for errors
+- [ ] Error colour reserved for errors and destructive actions
 - [ ] Warning colour (orange) reserved exclusively for warnings
 - [ ] Spacing derived from a single base unit

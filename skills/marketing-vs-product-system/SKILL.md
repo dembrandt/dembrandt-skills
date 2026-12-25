@@ -85,7 +85,7 @@ else. Neither is a special case; both are the general rule applied.
 | Font families | Type scale in use |
 | Radius *scale* (the set of allowed steps) | Which step a surface reaches for |
 | Icon library | Icon size and weight |
-| Contrast floors for text (4.5:1 body, 3:1 large) | Density, spacing rhythm |
+| Contrast floors for text (4.5:1 body, 3:1 large) and any named exception to them | Density, spacing rhythm |
 | Component contracts (what a button is) | Button size defaults |
 
 If a value answers *who are we*, it is shared. If it answers *what is this screen for*, it is the surface's own

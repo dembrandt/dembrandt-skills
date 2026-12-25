@@ -120,10 +120,13 @@ Sticky and fixed elements create stacking context. Define z-index as named token
 --z-sticky:     200;
 --z-header:     300;
 --z-modal:      400;
+--z-popup:      450;
 --z-toast:      500;
 ```
 
 Every fixed or sticky element must declare its z-index explicitly using a token. Avoid ad-hoc values like `z-index: 9999` — they signal an unmanaged stacking context and will eventually conflict.
+
+`--z-popup` is for menus, select lists, popovers and tooltips rendered outside their trigger. On `--z-dropdown` they open behind the dialog they were opened from, and the control looks dead. A dialog opened with `showModal()` sits in the browser's top layer, above every z-index: there, put the popup inside the dialog element and give it the `popover` attribute. Outside the dialog it is inert, and without `popover` the dialog can clip it. Test every such popup inside a dialog.
 
 ## How Many Fixed Layers Is Too Many
 
@@ -141,5 +144,6 @@ A fixed header + fixed bottom toolbar + floating button + sticky sidebar + stick
 - [ ] Does the fixed header compensate for its height with body padding?
 - [ ] Does the bottom toolbar respect `env(safe-area-inset-bottom)` on mobile?
 - [ ] Are all z-index values defined as named tokens, not arbitrary numbers?
+- [ ] Does every menu, select and tooltip open above the dialog it was opened from?
 - [ ] Is the total number of simultaneous fixed layers minimal — header + one bottom element maximum in most cases?
 - [ ] Does content scrolling behind a fixed element not visually bleed through (background + shadow on the fixed element)?

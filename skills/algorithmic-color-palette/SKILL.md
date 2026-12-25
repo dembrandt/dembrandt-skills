@@ -136,6 +136,13 @@ Status colours (error, warning, success, info) should feel harmonious with the b
 
 **The "Vibrancy" Rule:** If the brand is muted (low saturation), the semantic colours should also be slightly muted. If the brand is neon/vibrant, the semantics should follow suit. Cohesion comes from shared intensity.
 
+### When a Brand Colour Is Close to a Status Colour
+Compare every brand colour, accents included, with success, warning and error. A brass accent collides with warning as easily as an orange primary. Choose an interface colour clear of all three when you can. When you cannot, separate them by place: people read colour as status where status usually sits.
+
+- **Brand colour stays on fixed surfaces:** the logo, the navbar, a search section's background, the top edge of a card. Or give it one job, such as links.
+- **It never appears where status does:** badges, pills, icons beside a value, or figures. A total in brand green reads as a good result.
+- **The rest of the interface goes mostly monochrome.** With a red, orange or green brand a Buy or Save button may take the brand colour when what surrounds it is greyscale; a strong hue all over is tiring. Otherwise the primary button is black, dark grey or the brand's secondary colour, the usual choice in enterprise tools. It holds its rank through contrast and the empty space around it, not through hue ([[visual-emphasis-and-hierarchy]]).
+
 ## Functional and Interactive Colours
 
 Standard UI elements require dedicated functional tokens beyond basic brand and semantic colours.
@@ -232,7 +239,8 @@ Premium UIs avoid pure black shadows. Use a very dark, desaturated brand hue.
 - [ ] Is saturation reduced progressively as lightness increases in the grey scale?
 - [ ] Is pure black (#000000) on pure white (#FFFFFF) avoided in favor of near-blacks (e.g., #222) and off-whites (e.g., #EEE)?
 - [ ] Are status colours (Success, Warning, Error) visually weighted to match the brand primary?
-- [ ] If the brand primary is orange or amber, is warning colour clearly distinct from it?
+- [ ] Is every brand colour, accents included, clearly distinct from success, warning and error, or kept off badges, pills and figures?
+- [ ] With a red, orange or green brand, is the interface mostly greyscale, with the brand colour on at most the primary button and no look-alike status or delete button beside it?
 - [ ] Does each brand colour have at minimum: subtle, base, hover, active variants?
 - [ ] Does every colour carry a role (surface, text, link, accent), including the off-white for cards and hairlines?
 - [ ] Are semantic colours aligned in Saturation and Lightness to create a cohesive visual weight?

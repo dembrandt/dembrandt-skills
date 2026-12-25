@@ -124,7 +124,7 @@ Choose by what is lost, and use one protection, never both. Each needless dialog
 | Recoverable | An email, a contact | Act at once and offer Undo. No dialog |
 | Trivial or easily recreated | A tag, a filter | Just do it. No prompt |
 
-Bulk deletes keep their confirm naming the count ([[data-display-and-selection]]).
+Bulk deletes keep their confirm naming the count ([[data-display-and-selection]]). An editor with a version history is the exception: it deletes at once and says what went.
 
 ```
 "Contact deleted.  [Undo delete]  ×"
@@ -133,6 +133,7 @@ Bulk deletes keep their confirm naming the count ([[data-display-and-selection]]
 - The toast is a shortcut, not the only route. Deleted items stay recoverable in a trash, archive or history view. When something that matters could be lost, keep them for a stated time, such as 30 days in "Recently deleted", and show when each one goes for good.
 - Where a time limit is unavoidable, such as unsending a message, pause it while the toast has hover or focus, warn before it expires and let one simple action extend it: at least 20 seconds to respond, at least ten times (WCAG 2.2.1).
 - Name the action: "Undo delete", not "Undo". In editors, Cmd/Ctrl+Z does the same.
+- A tool where people build something over days, such as an editor, keeps a version history to restore from after undo has run out.
 - After undo, bring the restored item into view.
 
 ### Autosave and Draft Recovery
