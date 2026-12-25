@@ -51,7 +51,7 @@ Global toolbar controls are secondary UI — they should not draw the eye away f
 
 - **Font size: 14px** — deliberately smaller than body text, and the floor of the type scale
 - **Colour: muted** — use a secondary text colour (`--color-text-secondary`), not the primary text colour
-- **No bold** — regular weight only
+- **No bold** — medium (500), because muted small text in regular weight is hard to read ([[wcag-accessibility]])
 - **Compact spacing** — tighter padding than primary navigation items
 - **Separator** — a `|` or thin vertical rule between adjacent controls (language | currency) keeps them grouped without using full button chrome
 
@@ -59,7 +59,7 @@ Global toolbar controls are secondary UI — they should not draw the eye away f
 .toolbar-control {
   font-size: var(--text-sm);       /* 14px */
   color: var(--color-text-secondary);
-  font-weight: 400;
+  font-weight: 500;
   padding: 4px 8px;
 }
 ```

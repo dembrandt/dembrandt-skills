@@ -52,6 +52,24 @@ Never use `<div>` or `<span>` as interactive elements without full ARIA annotati
 
 ---
 
+### Small and Muted Text
+
+Muted and small is a style, so it lives in a class. The element says what the text is:
+
+```html
+<p class="meta">Updated <time datetime="2026-12-26T09:30:00+02:00">2 hours ago</time></p>
+
+<label for="vat">VAT number</label>
+<input id="vat" aria-describedby="vat-hint">
+<p id="vat-hint" class="meta">Starts with the country code</p>
+
+<p><small>Prices exclude VAT.</small></p>
+```
+
+- `<time>` carries the exact moment when the text is relative.
+- `<small>` is for side comments such as legal text and copyright, not for making text small.
+- A muted line under a title is a `<p>`, never an `<h5>` or `<h6>` chosen for its size.
+
 ## Images and Alt Text
 
 Every `<img>` needs an `alt` attribute. What goes in it depends on context.
@@ -275,6 +293,7 @@ Pointer precision can select a default behaviour, not only target size. Read the
 - [ ] Each `<section>` meant as a landmark named by its visible heading, every `<nav>` labelled when there are several
 - [ ] Server response, before scripts, holds the text, prices and links with their `href`
 - [ ] Semantic elements used: `<main>`, `<nav>`, `<header>`, `<footer>`, `<article>`, `<section>`
+- [ ] Small muted text styled by a class; `<time datetime>` for dates, `<small>` only for side comments, hints tied to their field
 - [ ] Every `<img>` has a meaningful `alt` or `alt=""` for decorative images
 - [ ] On public pages, `<title>` is unique, 50–60 characters, keyword-first
 - [ ] App routes set the title most specific first, with the application name last

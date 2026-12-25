@@ -75,7 +75,7 @@ Typography weight communicates importance within text and aids scannability.
 - **Bold a 2 to 5 word cluster that carries a point.** Bold is the second scanning layer after headings. A reader who skims the headings and the bold text alone should collect the claims, not the vocabulary.
 - **Bold headings and labels.** Use weight to distinguish the structure of the information from the information itself.
 - **Regular weight for supporting content.** Keep descriptions and secondary info in regular weight to provide a "rest area" for the eye.
-- **Light or muted colour for metadata.** Use low contrast for timestamps, secondary labels, or "fine print".
+- **Muted colour and one step smaller for metadata.** Timestamps, secondary labels and fine print recede by colour and size, never by thinness: at least 14px, 4.5:1 and weight 500 ([[wcag-accessibility]]). Pick the element by meaning, not by looks ([[semantic-html-and-seo]]).
 
 In data-heavy UIs (tables, dashboards), bold the **primary metric or the row's identifying name**. The eye should be able to jump from one bold anchor to the next to quickly locate data.
 
