@@ -70,6 +70,8 @@ Good HTML is not just markup — it is the contract between your content, search
 
 Use the element that describes the content's meaning, not just its appearance.
 
+**The design comes out of the markup.** Write the HTML first: what is the title, the list, the action, the side note. That order and nesting is the visual hierarchy, and the styling makes it visible. When the page makes no sense with the styles off, or a style has no element to belong to, fix the structure before the CSS.
+
 ### Document structure
 ```html
 <header>       <!-- site header, logo, primary nav -->
@@ -107,8 +109,6 @@ A `<section>` is a landmark only when it has a name. For a section worth jumping
 
 Never use `<div>` or `<span>` as interactive elements without full ARIA annotation — and even then, prefer the native element.
 
----
-
 ### Small and Muted Text
 
 Muted and small is a style, so it lives in a class. The element says what the text is:
@@ -126,6 +126,8 @@ Muted and small is a style, so it lives in a class. The element says what the te
 - `<time>` carries the exact moment when the text is relative.
 - `<small>` is for side comments such as legal text and copyright, not for making text small.
 - A muted line under a title is a `<p>`, never an `<h5>` or `<h6>` chosen for its size.
+
+---
 
 ## Images and Alt Text
 
@@ -345,6 +347,7 @@ Pointer precision can select a default behaviour, not only target size. Read the
 
 ## Review Checklist
 
+- [ ] With styles off, does the page still read in the right order, with its hierarchy intact?
 - [ ] One `<h1>` per page, headings form a logical outline
 - [ ] Heading level set by the outline, size by a class
 - [ ] Each `<section>` meant as a landmark named by its visible heading, every `<nav>` labelled when there are several
