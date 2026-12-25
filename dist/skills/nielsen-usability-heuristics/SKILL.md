@@ -81,11 +81,11 @@ Prevention addresses both slips (unintentional actions) and mistakes (misunderst
 
 **In practice:**
 - Use constraints to make wrong inputs impossible (e.g. disable a Submit button until required fields are complete)
-- Confirm before irreversible actions; recoverable ones get Undo instead
+- Confirm before irreversible, wide-scope and bulk actions; other recoverable ones get Undo instead
 - Use input masks, validation, and sensible defaults to guide correct input
 - Design forms so the happy path is the obvious path
 
-**Review question:** For every destructive or irreversible action, is there at most one protection: a confirmation if it cannot be recovered, an undo path if it can, none if it is trivial?
+**Review question:** For every destructive or irreversible action, is there at most one protection: a confirmation if it is irreversible, wide in scope or bulk, an undo path if it is recoverable, none if it is trivial?
 
 ---
 
@@ -178,7 +178,7 @@ Help should be contextual, searchable, and actionable — not a last resort buri
 | 2 | Real-world language | No jargon, terminology matches user vocabulary |
 | 3 | User control | Undo for recoverable actions, exit paths always visible |
 | 4 | Consistency | Same action = same label and behaviour everywhere |
-| 5 | Error prevention | Irreversible actions confirm, recoverable ones undo |
+| 5 | Error prevention | Irreversible, wide-scope and bulk actions confirm, other recoverable ones undo |
 | 6 | Recognition over recall | Options visible in context, no hidden commands |
 | 7 | Flexibility | Power users have faster paths to frequent tasks |
 | 8 | Minimalist design | Every element earns its place |
