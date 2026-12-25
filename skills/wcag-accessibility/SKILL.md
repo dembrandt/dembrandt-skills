@@ -229,6 +229,20 @@ A design system may name one or two text styles that are meant to go unnoticed a
 
 ---
 
+## What a Tool Can Test and What It Cannot
+
+An automated pass is not an accessibility pass. Report the two parts separately, and list what was not tested.
+
+| A tool can test (axe, Lighthouse, dembrandt) | A person has to test |
+|---|---|
+| Contrast of text on a plain background | Text over images and gradients |
+| A missing `alt`, label or `lang` | Whether the alt text or label says the right thing |
+| Invalid or conflicting ARIA | What a screen reader actually announces |
+| Focusable elements without a name | Whether focus order follows the task, and focus never gets lost |
+| Target size | Whether every action works without a mouse and without dragging |
+
+---
+
 ## Review Checklist
 
 | Area | Check |
