@@ -21,7 +21,7 @@ button:active { transform: scale(0.96); }
 button { transition: transform 80ms ease-out; }
 ```
 
-Use sparingly — reserved for primary CTAs and satisfying confirmations.
+Use sparingly — reserved for primary CTAs and satisfying confirmations, and never in enterprise tools or dashboards, where buttons keep their size ([[micro-interactions]]).
 
 ### 2. Anticipation
 A small preparatory movement before the main action. In UI: a menu item shifting slightly before opening, or a loading indicator appearing before a transition begins, prepares the user for what is coming.

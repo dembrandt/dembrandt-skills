@@ -174,9 +174,11 @@ Users often miss updates that occur far away from their current focus or click a
 
 Interactive elements — especially buttons — must be layout-stable.
 
-- **No Scaling:** Never use `transform: scale()` on hover or click for buttons. It causes visual vibrating and can feel "squishy" rather than premium.
+- **No Scaling:** Do not use `transform: scale()` on hover or click for buttons. It causes visual vibrating and can feel "squishy" rather than premium.
 - **No Shifting:** Never use `translate` or margins that change the element's position relative to its neighbors.
 - **Why:** Layout stability creates a sense of professional engineering and "sturdiness." If the UI moves under the user's cursor, it feels unpredictable.
+
+**How strict this is depends on how serious the product is.** In enterprise tools, dashboards and anything used all day, a button never changes size: press shows in colour alone. A marketing page or a light consumer app may let a primary button dip a few percent on press. In a game a button may shake or shatter, because there the effect is part of the play. Whatever the style, the clickable area and the neighbours stay put.
 
 ---
 
@@ -218,7 +220,7 @@ Micro-interactions are seasoning, not the meal.
 
 ## Review Checklist
 
-- [ ] **Sacred Rule:** Do buttons and interactive elements remain perfectly stable (no size change, no shifting) during hover and click?
+- [ ] **Sacred Rule:** Do buttons keep their size and place during hover and click, with movement only where the product is playful enough for it?
 - [ ] Does each micro-interaction confirm an action, reward a milestone, or aid understanding?
 - [ ] Is the duration 200–600ms — not instant, not slow enough to feel like waiting?
 - [ ] Does motion reference natural physics (spring, ease-out, overshoot) rather than linear timing?

@@ -13,7 +13,7 @@ Every interactive component must have a complete, visually distinct state for ea
 |---|---|---|
 | **Rest** | Default | Base colour, cursor: pointer |
 | **Hover** | Mouse over | Slightly darker, subtle background shift |
-| **Active / Pressed** | Mouse down / tap | Noticeably darker, slight scale-down |
+| **Active / Pressed** | Mouse down / tap | Noticeably darker |
 | **Focus** | Keyboard navigation | Visible focus ring, no change to fill |
 | **Disabled** | Not available | Low contrast, cursor: not-allowed, no interaction |
 | **Loading** | Async action in progress | Spinner or pulse, non-interactive |
@@ -129,7 +129,7 @@ The active state tells the user the press landed, before any request starts. Eve
 
 ## Scale on Active (Optional)
 
-A subtle scale-down on press adds physical feedback — borrowed from Disney's squash principle.
+A subtle scale-down on press adds physical feedback — borrowed from Disney's squash principle. Use it on marketing pages, light consumer apps and games. In enterprise tools and dashboards a button never changes size ([[micro-interactions]]).
 
 ```css
 .btn:active {
@@ -155,7 +155,7 @@ Keep the scale value between `0.95–0.98`. Below `0.95` feels like the button i
 }
 
 .btn:hover           { background: var(--color-primary-hover); }
-.btn:active          { background: var(--color-primary-active); transform: scale(0.97); }
+.btn:active          { background: var(--color-primary-active); }
 .btn:focus-visible   { outline: 2px solid var(--color-primary); outline-offset: 3px; }
 .btn:disabled        { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
 .btn.btn--loading    { opacity: 0.7; pointer-events: none; }
