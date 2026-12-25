@@ -62,7 +62,7 @@ Identify the role of each extracted colour:
 **Decision rule:** if the extracted palette has more than 2 brand colours competing for `color-primary`, pick the one with highest usage on interactive elements.
 
 ### Typography
-Map extracted sizes to a scale. Verify ratio coherence — if sizes do not follow a consistent ratio, round them to the nearest modular scale step (base 16px, ratio 1.25 recommended).
+Map extracted sizes to roles and keep the brand's own values, even when they follow no single ratio; report the ones that fit no step. Use a modular scale (base 16px, ratio 1.25) only to fill sizes the brand does not have. Legibility minimums still apply ([[dembrandt]]).
 
 | Token | Min size | Role |
 |---|---|---|
