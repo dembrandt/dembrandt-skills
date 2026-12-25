@@ -111,8 +111,8 @@ Round to whole pixels or rem — the ratio provides the intent, exact pixel roun
 ```js
 // tailwind.config.js
 fontSize: {
-  'xs':   ['0.625rem', { lineHeight: '1rem' }],
-  'sm':   ['0.813rem', { lineHeight: '1.25rem' }],
+  'xs':   ['0.75rem',  { lineHeight: '1rem' }],  // eyebrows and words inside marks only
+  'sm':   ['0.875rem', { lineHeight: '1.25rem' }],
   'base': ['1rem',     { lineHeight: '1.5rem' }],
   'lg':   ['1.25rem',  { lineHeight: '1.75rem' }],
   'xl':   ['1.563rem', { lineHeight: '2rem' }],

@@ -133,6 +133,8 @@ Focus is a keyboard navigation requirement (WCAG 2.2). It must be visible and mu
 
 An `aria-disabled` button still receives the pointer, so exclude it from the hover and active rules, or it darkens as if it worked.
 
+**Fade the step the user is heading for, grey out the rest.** When the button is a required and wanted step of the journey, such as Save, Continue or Pay, it keeps its own colour, faded as above, so it reads as "next, once this is filled in". Any other filled button that must stay visible, such as one blocked by the user's role, turns neutral: `--color-grey-200` behind `--color-grey-500`, no opacity. A tint there would promise something the user is not about to get. Each needs its reason beside it.
+
 - Disabled elements are exempt from WCAG contrast requirements — low opacity is correct and intentional
 - Use `pointer-events: none` on native `disabled` only. A control that explains itself on hover needs its pointer events
 - Do not change the shape or size of a disabled button — only colour and cursor change
@@ -192,8 +194,8 @@ Keep the scale value between `0.95–0.98`. Below `0.95` feels like the button i
   color: white;
   border-radius: var(--radius-button);
   padding: var(--component-padding-y-md) var(--component-padding-x-md);
-  height: var(--component-height-md);
-  border: none;
+  min-height: var(--component-height-md);
+  border: 1px solid transparent;
   transition: background 120ms ease-out, transform 80ms ease-out;
 }
 
@@ -213,7 +215,7 @@ Keep the scale value between `0.95–0.98`. Below `0.95` feels like the button i
 - [ ] Does the active state show at once on press, and pass straight into loading?
 - [ ] Are hover and active colours derived from the base by lightness adjustment (not chosen arbitrarily)?
 - [ ] Is focus state visible and using `outline` (not removed)?
-- [ ] Is disabled state low-opacity with `cursor: not-allowed`?
+- [ ] Is a disabled button faded in its own colour when it is the next step of the journey, neutral grey otherwise, with `cursor: not-allowed`?
 - [ ] Does every disabled control say how to enable it, by keyboard and touch too?
 - [ ] Does loading state prevent re-submission?
 - [ ] Are transition durations 80–150ms — not instant, not slow?

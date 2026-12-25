@@ -116,7 +116,7 @@ Typography weight communicates importance within text and aids scannability.
 - **Bold a 2 to 5 word cluster that carries a point.** Bold is the second scanning layer after headings. A reader who skims the headings and the bold text alone should collect the claims, not the vocabulary.
 - **Bold headings and labels.** Use weight to distinguish the structure of the information from the information itself.
 - **Regular weight for supporting content.** Keep descriptions and secondary info in regular weight to provide a "rest area" for the eye.
-- **Light or muted colour for metadata.** Use low contrast for timestamps, secondary labels, or "fine print".
+- **Muted colour and one step smaller for metadata.** Timestamps, secondary labels and fine print recede by colour and size, never by thinness: at least 14px, 4.5:1 and weight 500 ([[wcag-accessibility]]). Pick the element by meaning, not by looks ([[semantic-html-and-seo]]).
 
 In data-heavy UIs (tables, dashboards), bold the **primary metric or the row's identifying name**. The eye should be able to jump from one bold anchor to the next to quickly locate data.
 
@@ -161,7 +161,8 @@ Text legibility is often compromised when placed directly over photographs or co
 
 Users in left-to-right reading cultures scan top-left first. Position reinforces hierarchy:
 
-- Primary action: bottom-right of a form or dialog (natural end of the reading flow), or top-right of a page header
+- Primary action of a form or dialog: bottom-right, the natural end of the reading flow
+- Primary action of a page: the product decides the spot, and every page of that product keeps it. Place it high, beside the title or at the right of the page header, because an action at the end of a long page goes unnoticed. On a list page, such as orders, the default is the top right edge in the primary colour. The bottom works when the footer is sticky ([[sticky-and-fixed-elements]]). A sidebar works too, and there the action follows the sidebar's own scrolling and collapsing, so check it stays reachable in both
 - Most important content: top of the page, above the fold
 - On a landing page the hero carries one value promise, large and with air around it — for the sequence below it, see the product narrative framework in [[layout-paradigms-and-consistency]]
 - Warnings and critical status: top of the affected section, not buried at the bottom

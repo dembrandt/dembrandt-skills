@@ -106,7 +106,7 @@ Toasts confirm that a background action completed. They appear without interrupt
 Inline errors appear adjacent to the element that caused them. They are the most contextual and actionable form of error feedback.
 
 **Form validation:**
-- Validate on blur (leaving a field), not on every keystroke — keystroke validation is noisy
+- Validate on blur (leaving a field), not on every keystroke — keystroke validation is noisy. Complex formats such as an IBAN or a new password are the exception ([[form-design]])
 - Validate on submit for the complete form
 - Show the error message directly below the field, in red, with an icon
 - The field border changes to `--color-error`

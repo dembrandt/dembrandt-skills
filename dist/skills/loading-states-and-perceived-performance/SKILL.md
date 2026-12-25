@@ -27,7 +27,7 @@ Within about 100 ms of a click, tap or keypress, the control itself shows it was
 |---|---|---|
 | **Short (< 1s)** | **Inline Spinner / Loader** | Button actions, small updates, quick data fetches |
 | **Medium (1s – 3s)** | **Skeleton Screen** | Cards, lists, dashboards, profile pages |
-| **Long (> 3s)** | **Determinate Progress Bar** | File uploads, complex exports, heavy processing |
+| **Long (> 3s)** | **Determinate Progress Bar** when progress can be measured, else spinner or skeleton up to about 10s | File uploads, complex exports, heavy processing |
 | **Full Page** | **Staggered Entry / Animated Sections** | Initial app load, hero sections, immersive transitions |
 
 ---

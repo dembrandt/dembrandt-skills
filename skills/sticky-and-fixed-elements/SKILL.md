@@ -91,7 +91,7 @@ Bottom toolbars should:
 - Respect the safe area inset on devices with a home indicator: `padding-bottom: env(safe-area-inset-bottom)`
 - Be visually separated from content (background fill, top border, or shadow)
 - Contain 3–5 items maximum — more than 5 should move to a menu or a different pattern
-- Use icons with labels for navigation tabs, or icons alone for contextual toolbars (with tooltips)
+- Use icons with labels for navigation tabs, or unambiguous icons alone, with an accessible name, for contextual toolbars; touch users never see a tooltip
 
 On desktop, bottom toolbars are uncommon. Status bars, editor toolbars, and command palettes are the desktop equivalent — these are typically `position: fixed` at the bottom or `position: sticky` within their scroll container.
 

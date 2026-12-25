@@ -70,6 +70,10 @@ Good HTML is not just markup — it is the contract between your content, search
 
 Use the element that describes the content's meaning, not just its appearance.
 
+**The design comes out of the markup.** Write the HTML first: what is the title, the list, the action, the side note. That order and nesting is the visual hierarchy, and the styling makes it visible. When the page makes no sense with the styles off, or a style has no element to belong to, fix the structure before the CSS.
+
+**The design system speaks the same language.** Meaning picks the element, the element takes a role from the design system, and the role holds the values: a timestamp is `<time>`, its role is metadata, and metadata decides colour, size and weight. Name roles, components and tokens by what they are for (`metadata`, `danger`), not by how they look (`grey-small`, `red`). Then one change to the role reaches every place that means the same thing.
+
 ### Document structure
 ```html
 <header>       <!-- site header, logo, primary nav -->
@@ -106,6 +110,24 @@ A `<section>` is a landmark only when it has a name. For a section worth jumping
 ```
 
 Never use `<div>` or `<span>` as interactive elements without full ARIA annotation — and even then, prefer the native element.
+
+### Small and Muted Text
+
+Muted and small is how the metadata role looks, so it lives in that role's class, here `.meta`. The element says what the text is:
+
+```html
+<p class="meta">Updated <time datetime="2026-12-26T09:30:00+02:00">2 hours ago</time></p>
+
+<label for="vat">VAT number</label>
+<input id="vat" aria-describedby="vat-hint">
+<p id="vat-hint" class="meta">Starts with the country code</p>
+
+<p><small>Prices exclude VAT.</small></p>
+```
+
+- `<time>` carries the exact moment when the text is relative.
+- `<small>` is for side comments such as legal text and copyright, not for making text small.
+- A muted line under a title is a `<p>`, never an `<h5>` or `<h6>` chosen for its size.
 
 ---
 
@@ -327,11 +349,14 @@ Pointer precision can select a default behaviour, not only target size. Read the
 
 ## Review Checklist
 
+- [ ] With styles off, does the page still read in the right order, with its hierarchy intact?
+- [ ] Do elements take their look from design system roles named by purpose, not from raw values or names of looks?
 - [ ] One `<h1>` per page, headings form a logical outline
 - [ ] Heading level set by the outline, size by a class
 - [ ] Each `<section>` meant as a landmark named by its visible heading, every `<nav>` labelled when there are several
 - [ ] Server response, before scripts, holds the text, prices and links with their `href`
 - [ ] Semantic elements used: `<main>`, `<nav>`, `<header>`, `<footer>`, `<article>`, `<section>`
+- [ ] Small muted text styled by a class; `<time datetime>` for dates, `<small>` only for side comments, hints tied to their field
 - [ ] Every `<img>` has a meaningful `alt` or `alt=""` for decorative images
 - [ ] On public pages, `<title>` is unique, 50–60 characters, keyword-first
 - [ ] App routes set the title most specific first, with the application name last

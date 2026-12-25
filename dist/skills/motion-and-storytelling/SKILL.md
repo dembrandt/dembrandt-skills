@@ -131,6 +131,7 @@ In comics, the reader's imagination fills the space between panels. In UI, trans
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important; /* or loops flicker */
     transition-duration: 0.01ms !important;
   }
 }
@@ -142,7 +143,7 @@ The media query silences stylesheet animations only. Also switch off what runs f
 
 3. **Duration under 400ms for almost everything.** If an animation takes longer, it is slowing the user down.
 
-4. **Never animate layout properties** (`width`, `height`, `padding`, `top`, `left`) — they cause reflow. Animate `transform` and `opacity` only — they run on the GPU.
+4. **Never animate layout properties** (`width`, `height`, `padding`, `top`, `left`) — they cause reflow. Animate `transform` and `opacity` only — they run on the GPU. The one exception is the height of a small disclosure such as an accordion.
 
 5. **One motion at a time per region.** Simultaneous competing animations create visual noise. Stage them.
 
@@ -153,7 +154,7 @@ The media query silences stylesheet animations only. Also switch off what runs f
 - [ ] Is linear easing avoided?
 - [ ] Are durations under 400ms for component-level transitions?
 - [ ] Does a crossfade fade the old state out over the new one, with no empty frame between?
-- [ ] Are only `transform` and `opacity` animated (not layout properties)?
+- [ ] Are only `transform` and `opacity` animated (not layout properties), apart from a small disclosure's height?
 - [ ] Do entrance animations move from a meaningful direction (bottom for scroll-reveal, origin for scale)?
 - [ ] Does motion match brand tone (bouncy for playful, precise for enterprise)?
 - [ ] Are staggered entrances used for list items rather than simultaneous appearance?

@@ -82,7 +82,7 @@ else. Neither is a special case; both are the general rule applied.
 | Shared, one value for both | Chosen per surface |
 |---|---|
 | Hue: brand accent, warm accent, status colours | Which of them dominates a screen |
-| Font families | Type scale in use |
+| Font families, the 16px base, the names of type roles (title, body, metadata) | The type scale behind those roles |
 | Radius *scale* (the set of allowed steps) | Which step a surface reaches for |
 | Icon library | Icon size and weight |
 | Contrast floors for text (4.5:1 body, 3:1 large) and any named exception to them | Density, spacing rhythm |
@@ -93,11 +93,22 @@ call. A product screen picking a tighter radius is design. A product screen pick
 
 ## What Legitimately Differs
 
+**General principles carry a marketing site further than an internal tool.** Marketing sites resemble each other: a
+promise, proof, an action. An internal tool depends on its trade, on how complex the work is and on how visual the
+data is. A dispatch map, a ledger and an image archive need different scales, densities and layouts. Settle those
+three before choosing values for a product, and treat the product side of the list below as a starting point
+([[operational-expert-tool-ui]], [[ui-density]]).
+
 These divergences are healthy and worth stating explicitly rather than letting them happen by accident:
 
-- **Type scale.** Marketing lives in the display registers and has real hero sizes. Product lives two or three
-  steps down, with the small end of the scale carrying most of the interface. The scale is the same ladder; the
-  two surfaces stand on different rungs.
+- **Type scale.** Product usually needs a tighter scale of its own, because many sizes sit close together on one
+  screen. Marketing has few words and much picture and video, so its steps can be wide and its hero large. Each
+  surface declares one scale and stays on it. The role names stay the same, so a title is a title in both
+  ([[modular-scale-typography]]).
+- **Large variants.** Marketing adds bigger variants to the shared system: a display level above `h1`, often
+  called `.h0`, larger buttons, larger cards. They extend the same components, with the same states and tokens,
+  and the product does not use them. `.h0` is a look; the element is still the page's one `<h1>`
+  ([[semantic-html-and-seo]]).
 - **Weight.** Marketing leans bold, because a headline is competing for attention. Product leans medium and
   semibold, because everything on screen is already wanted.
 - **Radius.** Marketing can afford larger, softer cards: few elements, lots of air. Product goes tighter, because

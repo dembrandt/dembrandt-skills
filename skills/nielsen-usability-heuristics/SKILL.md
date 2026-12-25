@@ -120,7 +120,7 @@ Good error messages matter, but the best designs prevent errors from occurring i
 Prevention addresses both slips (unintentional actions) and mistakes (misunderstanding of design intent).
 
 **In practice:**
-- Use constraints to make wrong inputs impossible (e.g. disable a Submit button until required fields are complete)
+- Use constraints to make wrong inputs impossible (e.g. disable Submit on a short form until required fields are complete, and say what is missing)
 - Confirm before irreversible, wide-scope and bulk actions; other recoverable ones get Undo instead
 - Use input masks, validation, and sensible defaults to guide correct input
 - Design forms so the happy path is the obvious path
