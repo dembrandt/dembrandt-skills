@@ -68,7 +68,7 @@ When the user picks an outlet by click or keyboard, move the view quickly so the
 
 If an element is invalid without a companion record (a loop without its inner flow), one create gesture makes both, selects the new element and offers the next step ("Open and add steps"). An empty companion gets its own visible state, not an absent preview. Deleting the element removes the companion too.
 
-A tool where people build something over days keeps a version history. With one, delete at once and say what went: "Loop and 5 steps deleted. [Undo delete]". Without one, confirm first and name the same consequences ([[notifications-and-recovery]]).
+A tool where people build something over days keeps a version history. With one, delete at once and say what went: "Loop and 5 steps deleted. [Undo delete]". Without one, confirm before deleting an element whose companion has content, and name the same consequences; other deletes rely on undo ([[notifications-and-recovery]]).
 
 Every drag has an equivalent without dragging, by click and by keyboard: choose an outlet, then choose the target node or "Add step". Where nodes can be placed by hand, a selected node also moves with the arrow keys, or by choosing Move and clicking where it goes. WCAG 2.2 AA requires the single-pointer alternative ([[wcag-accessibility]]).
 
