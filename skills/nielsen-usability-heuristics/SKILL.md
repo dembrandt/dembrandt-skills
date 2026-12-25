@@ -88,10 +88,10 @@ Users often perform actions by mistake. They need a clearly marked emergency exi
 Easy undo and escape paths foster confidence and prevent users from feeling trapped.
 
 **In practice:**
-- Always provide Undo for destructive or irreversible actions
+- Offer Undo for recoverable actions, named for what it reverses: "Undo delete"
 - Modals and dialogs need an obvious close/cancel action
 - Multi-step flows need a way to go back
-- Destructive actions (delete, publish, send) should be reversible where possible — or require explicit confirmation
+- Choose undo or confirmation by what is lost, never both ([[notifications-and-recovery]])
 
 **Review question:** Can the user get out of any state without losing their work or needing to contact support?
 
@@ -121,11 +121,11 @@ Prevention addresses both slips (unintentional actions) and mistakes (misunderst
 
 **In practice:**
 - Use constraints to make wrong inputs impossible (e.g. disable a Submit button until required fields are complete)
-- Confirm before destructive or irreversible actions
+- Confirm before irreversible, wide-scope and bulk actions; other recoverable ones get Undo instead
 - Use input masks, validation, and sensible defaults to guide correct input
 - Design forms so the happy path is the obvious path
 
-**Review question:** For every destructive or irreversible action, is there a confirmation step or an undo path?
+**Review question:** For every destructive or irreversible action, is there at most one protection: a confirmation if it is irreversible, wide in scope or bulk, an undo path if it is recoverable, none if it is trivial?
 
 ---
 
@@ -216,9 +216,9 @@ Help should be contextual, searchable, and actionable — not a last resort buri
 |---|---|---|
 | 1 | System status | Every action gives visible feedback within 1s |
 | 2 | Real-world language | No jargon, terminology matches user vocabulary |
-| 3 | User control | Undo available, exit paths always visible |
+| 3 | User control | Undo for recoverable actions, exit paths always visible |
 | 4 | Consistency | Same action = same label and behaviour everywhere |
-| 5 | Error prevention | Irreversible actions have confirmation or undo |
+| 5 | Error prevention | Irreversible, wide-scope and bulk actions confirm, other recoverable ones undo |
 | 6 | Recognition over recall | Options visible in context, no hidden commands |
 | 7 | Flexibility | Power users have faster paths to frequent tasks |
 | 8 | Minimalist design | Every element earns its place |
