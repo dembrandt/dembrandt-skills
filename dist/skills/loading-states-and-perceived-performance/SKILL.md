@@ -168,6 +168,14 @@ A loading state buys patience. It does not buy time, and it cannot rescue a requ
 - **Beyond that:** the interface needs real progress and a way to cancel. An indeterminate animation has stopped being information and become decoration over an unknown.
 - **Past about 30 seconds:** people read the application as stuck whatever is animating, and start reloading or leaving.
 
+**The button on a running operation says what it promises:**
+
+- **Cancel:** everything returns to how it was. Ask first only when finished work would be lost.
+- **Stop:** work ends here and what is done stays done. No dialog; state the result: "Stopped. 340 of 1,200 rows imported."
+- **Close:** hides the progress. The work continues, and a visible marker leads back to it.
+
+Aborting a request does not undo what the server has done. If it cannot roll back, the button is Stop.
+
 **When a request routinely crosses those thresholds, the fix is the request.** If it is heading for a backend timeout, a richer indicator only delays the error the user was always going to get, while hiding from the team that the product is broken. The spinner moves the failure later, so nobody fixes the cause, and people abandon the task anyway.
 
 **When the wait is genuinely irreducible, the fix is not the request either.** A large export, a model call, a video transcode: some work takes the time it takes, and no indicator shortens it. There the answer is to take the work out of the view. Accept the job, tell the user it is running, release them to do something else, and notify them when it lands, with the result waiting somewhere they can find it. Holding a person in front of a progress bar for two minutes is a choice, and it is rarely the one they would make. The failure to avoid is treating an irreducible wait as a performance bug and an optimisable one as a fact of life; they need opposite responses, so decide which you have before you design the wait.
@@ -179,6 +187,7 @@ A loading state buys patience. It does not buy time, and it cannot rescue a requ
 - [ ] Is the loading state appropriate for the expected wait duration (spinner vs skeleton)?
 - [ ] Does the skeleton screen match the physical layout of the incoming content?
 - [ ] Is there a subtle shimmer animation on skeletons to signal "active loading"?
+- [ ] Do Cancel, Stop and Close each do what they say, with the resulting state shown?
 - [ ] Are buttons disabled during loading to prevent duplicate actions?
 - [ ] Does the control that triggered a load stay mounted while its content arrives?
 - [ ] On a list reload, do tab counts, the table header and the row count hold until the new data lands?

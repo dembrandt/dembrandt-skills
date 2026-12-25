@@ -20,7 +20,7 @@ Choose the lightest type that satisfies the task. Heavier overlays carry higher 
 | **Dropdown / Menu** | No | Yes | List of actions or options | Click outside, Escape, selection |
 | **Bottom sheet** (mobile) | Partial (dimmed) | No | Actions or content on small screens | Swipe down, tap scrim, Escape |
 | **Drawer / Side panel** | Partial (dimmed) | No | Secondary editing, detail views, long forms | Escape, explicit close; optionally click scrim |
-| **Dialog / Modal** | Yes (full scrim) | No | Blocking task: confirm action, fill required form | Escape (non-destructive only), explicit button |
+| **Dialog / Modal** | Yes (full scrim) | No | Blocking task: confirm action, fill required form | Escape, explicit button |
 | **Full-screen overlay** | Yes (complete) | No | Immersive task: media viewer, complex configuration | Explicit close only |
 
 **Decision rule:** If the user can continue using the rest of the app while the overlay is open, use a non-blocking type (drawer, popover). If the app must wait for the user's response, use a modal.
@@ -152,12 +152,12 @@ Content that overflows the modal height should scroll within the **body area onl
 
 | Trigger | Allowed for non-destructive? | Allowed for destructive? |
 |---|---|---|
-| `Escape` key | Yes | No — require explicit Cancel |
+| `Escape` key | Yes | Yes — it does exactly what Cancel does |
 | Click outside scrim | Yes (optional) | No — too easy to dismiss accidentally |
 | Close button (✕) | Yes | Yes |
 | Cancel button | Yes | Yes |
 
-For destructive or irreversible actions: disable Escape and click-outside dismissal. The user must explicitly press Cancel or Confirm.
+For destructive or irreversible actions, disable click-outside dismissal only. Escape closes the dialog and changes nothing. Enter activates the focused control, so focus never starts on the destructive button.
 
 ### Stacking modals
 
@@ -217,7 +217,7 @@ transition. See [[wcag-accessibility]].
 Every overlay must manage focus correctly. Broken focus management is one of the most common accessibility failures.
 
 ### On open
-1. Move focus to the first interactive element inside the overlay (usually the first field, or the confirm button for confirmations).
+1. Move focus to the first interactive element inside the overlay (usually the first field; in a destructive confirmation, Cancel or the field where the name is typed).
 2. Trap focus: `Tab` and `Shift+Tab` cycle within the overlay only; focus cannot escape to the content behind the scrim.
 
 ### On close
@@ -283,7 +283,8 @@ A tooltip on one cell of a flush group opens clear of the whole group. When cell
 - [ ] Is a modal avoided when a drawer or inline pattern would suffice?
 - [ ] Does the modal/drawer have a visible title, body, and clear action buttons?
 - [ ] Does overflow content scroll within the body — with the header and footer fixed?
-- [ ] Is Escape disabled for destructive actions (click-outside too)?
+- [ ] Does Escape cancel every dialog, destructive ones included, and is click-outside disabled for those?
+- [ ] Does focus start on Cancel or the text field in a destructive dialog, so a reflexive Enter deletes nothing?
 - [ ] Does focus move into the overlay on open, and return to the trigger on close?
 - [ ] Is focus trapped within the overlay while it's open?
 - [ ] Is `role="dialog"`, `aria-modal="true"`, `aria-labelledby` set correctly?

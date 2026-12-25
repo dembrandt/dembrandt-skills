@@ -111,7 +111,7 @@ Every error should answer three questions:
 The most damaging errors — data loss, irreversible actions, broken state — should be prevented at the design level, not handled after the fact.
 
 - **Confirm before irreversible actions:** "Delete this project and all 47 tasks? This cannot be undone."
-- **Disable unavailable actions** rather than letting users trigger them and hit an error
+- **Hide or disable unavailable actions**, with a reason when disabled, rather than letting users trigger them and hit an error ([[button-states]])
 - **Autosave** where possible so a browser crash or accidental close does not destroy work
 - **Optimistic UI** with rollback: show the success state immediately, silently retry on failure, surface an error only if the retry also fails
 

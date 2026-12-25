@@ -150,6 +150,15 @@ For instances to be **equal height as siblings**, the container track must stret
 }
 ```
 
+**In a narrow card the text keeps a floor.** `min-width: 0` alone lets a fixed pill squeeze the title to a few characters. Outside tables, let the row wrap so the status moves under the text ([[modular-scale-typography]]):
+
+```css
+.card-row        { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.card-row__text  { flex: 1 1 12rem; min-width: 0; }
+```
+
+When the text runs to several lines, align the icon to the first line, not to the block's centre.
+
 Do **not** force equal size with a hard-coded `height` — the tallest natural instance sets the size, and content beyond it clips or overflows. Let the track stretch and pin the anchor.
 
 ---
@@ -260,6 +269,7 @@ When a canvas competes with controls for vertical space, show only the controls 
 - [ ] Do label/value lists use a fixed label column instead of a flex row with a separator glyph?
 - [ ] Are multi-line slots clamped to a line count and single-line values ellipsised?
 - [ ] Do flex rows that truncate have `min-width: 0` so the text is allowed to shrink?
+- [ ] In a narrow card, does the status wrap under the text before the text breaks mid-word?
 - [ ] Is the full value recoverable (title/tooltip/reveal) wherever text is truncated?
 - [ ] Is the tooltip applied only when the text actually overflows?
 - [ ] Do content authors have target lengths, so truncation is a safety net rather than the norm?

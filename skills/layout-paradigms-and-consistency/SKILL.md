@@ -109,7 +109,7 @@ Start from the nature of the content and the primary task, not from a default gr
 | Content nature / primary task | Layout paradigm | Why it fits | When NOT to use it |
 |---|---|---|---|
 | A stream of recent, homogeneous items, consumed top-down | **Feed** | Recency and flow are the message; infinite, low-commitment scanning | When items must be compared field-by-field, or order is not temporal |
-| Items moving through stages of a workflow | **Board / Kanban** | Columns make state visible and transitions physical (drag) | When there are no discrete stages, or items have many attributes to compare |
+| Items moving through stages of a workflow | **Board / Kanban** | Columns make state visible and transitions physical (drag, plus "Move to…" in the card menu) | When there are no discrete stages, or items have many attributes to compare |
 | Many records compared across the same fields | **Table** | Aligned columns make values directly comparable; sort/filter is natural | When records are visual or heterogeneous, or on small screens |
 | Browsing visual, heterogeneous items | **Gallery / Grid** | The artifact itself is the content; thumbnails carry meaning | When precise values matter more than the visual |
 | A list plus the detail of the selected item | **Master–detail / Split** | Keeps context while drilling in; fast scanning + deep reading. Detail starts where the list ends, not at the far edge — see [[gestalt-ui-organisation]] | On mobile where two panes don't fit (collapse to drill-down) |

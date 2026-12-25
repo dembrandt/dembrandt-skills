@@ -44,7 +44,7 @@ Step title
 
 **Back navigation:** Always available. Users must be able to go back and change earlier decisions without losing their progress on later steps.
 
-**Forward navigation:** Disabled until the current step is complete. Validate on Continue, not on Submit at the end.
+**Forward navigation:** Disabled until the current step is complete, with what is missing stated beside it. Validate on Continue, not on Submit at the end.
 
 **Exit path:** Make it clear how to abandon the flow without losing partial progress. Autosave drafts where possible.
 

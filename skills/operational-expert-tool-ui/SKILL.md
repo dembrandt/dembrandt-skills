@@ -84,6 +84,14 @@ Filters, column widths, view modes, and open/closed panels are part of the opera
 
 Do not reset the UI on every visit — the expert has spent time configuring it to their workflow.
 
+### 4. Never make the expert guess
+
+From the current view the user can tell where they are, what an action will do and what the next step is.
+
+- **Context travels along.** A detail view keeps a summary of its parent, and a parent summarises what is inside it.
+- **Caution grows with risk.** A small reversible action runs at once with Undo. A large one names its consequences and proceeds in steps ([[notifications-and-recovery]]).
+- **A cramped view holds too much.** Move a feature to where it belongs before shrinking type or spacing ([[layout-paradigms-and-consistency]]).
+
 ---
 
 ## Hierarchical Accordion Tables
@@ -177,6 +185,7 @@ Never silently complete a bulk operation with no feedback — the expert needs t
 
 - [ ] Is the information density appropriate for trained daily users (compact rows, inline status)?
 - [ ] Does the layout reflect the workflow sequence (left-to-right or top-to-bottom task flow)?
+- [ ] Can the user tell where they are, what an action will do and what comes next without leaving the view?
 - [ ] Are filters, view modes, and open panels persisted across sessions?
 - [ ] Is hierarchical data shown as in-place accordions, not separate pages?
 - [ ] Are per-row inclusion controls always visible, not hidden on hover?

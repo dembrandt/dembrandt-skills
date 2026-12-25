@@ -76,6 +76,13 @@ Never use `outline: none` without providing a custom focus style. The focus ring
 ### Touch Target Size
 Interactive elements on touch devices must be at least **24×24px** (WCAG 2.2) — **44×44px** is the recommended comfortable minimum (Apple HIG, Material Design). Small icon buttons need padding to reach this size even if the visual icon is smaller.
 
+### Dragging
+Every drag has another route to the same result: one that works with a single click or tap (WCAG 2.5.7), and one that works from the keyboard (2.1.1).
+
+- A board card has "Move to…" in its menu, with the keyboard shortcut shown beside it. An open record has its own Move button.
+- Reordering has "Move up" and "Move down". Resizing has a width field.
+- Escape during a drag puts the item back.
+
 ### No Seizure Triggers
 Nothing on screen should flash more than 3 times per second.
 
@@ -155,11 +162,24 @@ This means:
 
 ---
 
+## A Deliberate Contrast Exception
+
+A design system may name one or two text styles that are meant to go unnoticed and sit slightly below 4.5:1. Follow such an exception; never add one.
+
+- It never goes below 3:1.
+- It never covers what the user needs to proceed: prices, errors, instructions, fields, buttons or focus.
+- Try weight, position and a lighter grey that still passes first. `#767676` on white is quiet and meets 4.5:1.
+- WCAG has no such exception. The text fails AA, so do not claim conformance for the page, and treat it as a legal risk where the EAA applies.
+
+---
+
 ## Review Checklist
 
 | Area | Check |
 |---|---|
 | Contrast | All active text ≥ 4.5:1 (normal) or 3:1 (large/UI) |
+| Contrast | Any deliberate exception is named in the design system, at least 3:1, reported as an AA failure |
+| Dragging | Every drag also works by single click or tap, and by keyboard |
 | Contrast | Disabled elements exempt — intentionally low contrast is fine |
 | Colour | Colour is never the only information carrier |
 | Keyboard | All interactive elements reachable and operable by keyboard |

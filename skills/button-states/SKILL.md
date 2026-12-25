@@ -127,13 +127,24 @@ Focus is a keyboard navigation requirement (WCAG 2.2). It must be visible and mu
 .btn[aria-disabled="true"] {
   opacity: 0.4;
   cursor: not-allowed;
-  pointer-events: none;
 }
+.btn:disabled { pointer-events: none; }
 ```
 
 - Disabled elements are exempt from WCAG contrast requirements — low opacity is correct and intentional
-- Use `pointer-events: none` to prevent click events even if JS is bypassed
+- Use `pointer-events: none` on native `disabled` only. A control that explains itself on hover needs its pointer events
 - Do not change the shape or size of a disabled button — only colour and cursor change
+
+### Hide or Disable
+
+Show the actions that work now and hide the rest. Keep an unavailable action visible, disabled and with a reason, when it is:
+
+- the primary action or a purchase, because it is the state the user is working towards
+- the step forward in a short form or wizard with required fields missing ([[form-design]])
+- in a toolbar, where buttons that come and go move the others under the cursor
+- blocked by the user's role in an internal tool ([[ui-context-and-scope]])
+
+The reason says how to proceed: "Add a delivery address to continue", not "Not available". Put it in text beside the control. If it is a tooltip, use `aria-disabled="true"` and block the action in the handler, since native `disabled` takes no keyboard focus. Touch has no hover, so there the text is always visible.
 
 ## Loading State
 
@@ -193,6 +204,7 @@ Keep the scale value between `0.95–0.98`. Below `0.95` feels like the button i
 - [ ] Are hover and active colours derived from the base by lightness adjustment (not chosen arbitrarily)?
 - [ ] Is focus state visible and using `outline` (not removed)?
 - [ ] Is disabled state low-opacity with `cursor: not-allowed`?
+- [ ] Does every disabled control say how to enable it, by keyboard and touch too?
 - [ ] Does loading state prevent re-submission?
 - [ ] Are transition durations 80–150ms — not instant, not slow?
 - [ ] Does `cursor: pointer` appear on all interactive elements at rest?

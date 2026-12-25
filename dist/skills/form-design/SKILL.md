@@ -74,6 +74,8 @@ The submit button enables when the form is valid. This is one of the clearest af
 <button type="submit" disabled={!isFormValid}>Submit</button>
 ```
 
+Say what is missing beside the disabled button: "Add a delivery address to continue" ([[button-states]]).
+
 For long or complex forms where real-time validation is not practical, do not disable the submit — validate on submit and scroll to errors instead. Disabled submit on a long form frustrates users who cannot tell what is missing.
 
 **Loading state on submit:** Replace label with spinner, disable the button. Prevent double-submission.
@@ -206,7 +208,7 @@ Translating UI copy makes every text-based test selector locale-dependent. Pin t
 - [ ] Error message is adjacent to the field that failed
 - [ ] Error message is associated via `aria-describedby`
 - [ ] Required/optional marked on the minority of fields
-- [ ] Submit button is disabled when form is invalid (for short forms)
+- [ ] Submit button is disabled when form is invalid (for short forms), with what is missing stated beside it
 - [ ] Submit button shows a loading state and prevents re-submission
 - [ ] Related fields are grouped in `<fieldset>` with `<legend>`
 - [ ] Correct `type` attribute on all inputs

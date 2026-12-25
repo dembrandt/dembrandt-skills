@@ -271,6 +271,16 @@ For optimal reading comfort, keep body text between **45–75 characters per lin
 - Lines that are too long make it hard for the eye to find the start of the next line.
 - Lines that are too short break the reading rhythm and create distracting "rags."
 
+### Text Width Has a Floor, a Ceiling and One Owner
+The container sets the available width. Inside it, the text slot sets its own limits, in `ch` or `rem` so they follow the font size.
+
+- **Floor:** about `12rem` for a title or description. Below it the layout changes: status and actions wrap under the text, or a column drops. The text does not shrink further.
+- **Ceiling:** the measure above applies to descriptions in wide cards, panels, dialogs and helper text too.
+- **Order of giving way:** shorten the interface's own words first, three to two to one, then an abbreviation whose full form is reachable. Names and user-written text are never reworded.
+- **Words never break in the middle.** `overflow-wrap: anywhere` and `word-break: break-all` are for URLs, IDs and hashes.
+
+Needing this often means the view holds too much. Rebalance features between views first ([[layout-paradigms-and-consistency]]).
+
 ### Measure, Leading and Size Move Together
 Line length, line-height (leading) and font size are not three independent knobs — they are one system. This is a foundational typographic principle (Bringhurst's *The Elements of Typographic Style*) repeatedly validated on digital platforms, and it underpins the line-height ramps in the Material and Apple HIG type scales.
 
@@ -397,6 +407,7 @@ Hints, metadata, captions and HUD labels are read too, so they default to the sa
 - [ ] Are font size tokens named by role (`--text-body`, `--text-h1`) or step (`--text-base`, `--text-2xl`), not by raw pixel value?
 - [ ] Does the chosen ratio suit the UI density? (tight ratio for data-heavy UIs, wider ratio for marketing)
 - [ ] Is body text line length between 45–75 characters?
+- [ ] Does every text slot have a minimum width, below which its neighbours move instead of the text shrinking?
 - [ ] Does any supporting text beside a title wrap, or strand a word on its own line? Shorten it, step it down the scale, or give it room; never leave it.
 - [ ] Is `text-wrap: balance` set once, for headings and short-copy classes, and off body copy?
 - [ ] Are legends, axis labels and chip text written as labels rather than sentences?
