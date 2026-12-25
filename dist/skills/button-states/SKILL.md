@@ -129,7 +129,7 @@ The active state tells the user the press landed, before any request starts. Eve
 
 ## Scale on Active (Optional)
 
-A subtle scale-down on press adds physical feedback — borrowed from Disney's squash principle. Use it on marketing pages, light consumer apps and games. In enterprise tools and dashboards a button never changes size ([[micro-interactions]]).
+A subtle scale-down on press adds physical feedback — borrowed from Disney's squash principle. On consumer sites the brand decides whether it fits, and games may go further. In enterprise tools and dashboards a button never changes size ([[micro-interactions]]).
 
 ```css
 .btn:active {
