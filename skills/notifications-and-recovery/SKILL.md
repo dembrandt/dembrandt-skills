@@ -181,7 +181,7 @@ Bulk deletes keep their confirm naming the count ([[data-display-and-selection]]
 ```
 
 - The toast is a shortcut, not the only route. Deleted items stay recoverable in a trash, archive or history view. When something that matters could be lost, keep them for a stated time, such as 30 days in "Recently deleted", and show when each one goes for good.
-- Where a time limit is unavoidable, such as unsending a message, pause it while the toast has hover or focus, warn before it expires and let the user extend it (WCAG 2.2.1).
+- Where a time limit is unavoidable, such as unsending a message, pause it while the toast has hover or focus, warn before it expires and let one simple action extend it: at least 20 seconds to respond, at least ten times (WCAG 2.2.1).
 - Name the action: "Undo delete", not "Undo". In editors, Cmd/Ctrl+Z does the same.
 - A tool where people build something over days, such as an editor, keeps a version history to restore from after undo has run out.
 - After undo, bring the restored item into view.
