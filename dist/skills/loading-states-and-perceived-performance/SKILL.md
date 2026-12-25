@@ -182,7 +182,7 @@ A loading state buys patience. It does not buy time, and it cannot rescue a requ
 
 **The button on a running operation says what it promises:**
 
-- **Cancel:** everything returns to how it was. Ask first only when finished work would be lost.
+- **Cancel:** everything returns to how it was. When some of the work is already done, pause and ask, because only the user knows whether it is worth keeping: "340 of 1,200 rows are imported. [Continue import] [Keep 340 rows] [Remove them]". With nothing done yet, cancel without asking.
 - **Stop:** work ends here and what is done stays done. No dialog; state the result: "Stopped. 340 of 1,200 rows imported."
 - **Close:** hides the progress. The work continues, and a visible marker leads back to it.
 
@@ -200,7 +200,7 @@ Aborting a request does not undo what the server has done. If it cannot roll bac
 - [ ] Does the skeleton screen match the physical layout of the incoming content?
 - [ ] Is there a subtle shimmer animation on skeletons to signal "active loading"?
 - [ ] Does every control show within about 100 ms that it was pressed, without changing width or locking its neighbours?
-- [ ] Do Cancel, Stop and Close each do what they say, with the resulting state shown?
+- [ ] Do Cancel, Stop and Close each do what they say, with the resulting state shown, and does Cancel ask what to do with finished work?
 - [ ] Are buttons disabled during loading to prevent duplicate actions?
 - [ ] Does the control that triggered a load stay mounted while its content arrives?
 - [ ] On a list reload, do tab counts, the table header and the row count hold until the new data lands?
