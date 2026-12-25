@@ -123,6 +123,10 @@ When a button triggers an async action, acknowledge the press within about 100 m
 - Return to rest state on completion (success or error)
 - For long-running operations, pair with a status message — a spinner alone does not tell the user what is happening
 
+## The Active State Is the First Answer
+
+The active state tells the user the press landed, before any request starts. Every clickable element has one, with a colour change clear enough to see without the scale. The loading state follows it with no return to rest in between. Pressing Enter does not reliably trigger `:active`, so the loading state has to appear at once for keyboard users.
+
 ## Scale on Active (Optional)
 
 A subtle scale-down on press adds physical feedback — borrowed from Disney's squash principle.
@@ -161,6 +165,7 @@ Keep the scale value between `0.95–0.98`. Below `0.95` feels like the button i
 
 - [ ] Does every interactive element have all six states defined?
 - [ ] Does the primary button have a defined fill for each surface it sits on, each passing contrast?
+- [ ] Does the active state show at once on press, and pass straight into loading?
 - [ ] Are hover and active colours derived from the base by lightness adjustment (not chosen arbitrarily)?
 - [ ] Is focus state visible and using `outline` (not removed)?
 - [ ] Is disabled state low-opacity with `cursor: not-allowed`?

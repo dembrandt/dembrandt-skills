@@ -64,7 +64,7 @@ Users don't mind waiting as much if they understand *what* they are waiting for 
 
 Within about 100 ms of a click, tap or keypress, the control itself shows it was received. This does not wait for the network. Without it people assume the click missed and click again.
 
-- **The control changes state at once,** with a short transition. Its label may change ("Approve" to "Approving"), its width and position do not ([[button-states]]).
+- **The control changes state at once:** active on press, then loading, with a short transition. Its label may change ("Approve" to "Approving"), its width and position do not ([[button-states]]).
 - **The next row stays usable.** Only the control that was pressed is locked while its request runs.
 - **A small change** in the current view reports its result in place or in a toast.
 - **A longer job** moves to the background and reports to the notification centre, with a toast when it finishes or needs something ([[notifications-and-recovery]]).
