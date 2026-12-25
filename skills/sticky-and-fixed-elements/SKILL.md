@@ -126,7 +126,7 @@ Sticky and fixed elements create stacking context. Define z-index as named token
 
 Every fixed or sticky element must declare its z-index explicitly using a token. Avoid ad-hoc values like `z-index: 9999` — they signal an unmanaged stacking context and will eventually conflict.
 
-`--z-popup` is for menus, select lists, popovers and tooltips rendered outside their trigger. On `--z-dropdown` they open behind the dialog they were opened from, and the control looks dead. A dialog opened with `showModal()` sits in the browser's top layer, above every z-index: there, render the popup inside the dialog or use the `popover` attribute. Test every such popup inside a dialog.
+`--z-popup` is for menus, select lists, popovers and tooltips rendered outside their trigger. On `--z-dropdown` they open behind the dialog they were opened from, and the control looks dead. A dialog opened with `showModal()` sits in the browser's top layer, above every z-index: there, put the popup inside the dialog element and give it the `popover` attribute. Outside the dialog it is inert, and without `popover` the dialog can clip it. Test every such popup inside a dialog.
 
 ## How Many Fixed Layers Is Too Many
 

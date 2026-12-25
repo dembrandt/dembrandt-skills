@@ -277,7 +277,7 @@ The container sets the available width. Inside it, the text slot sets its own li
 - **Floor:** about `12rem` for a title or description. Below it the layout changes: status and actions wrap under the text, or a column drops. The text does not shrink further.
 - **Ceiling:** the measure above applies to descriptions in wide cards, panels, dialogs and helper text too.
 - **Order of giving way:** shorten the interface's own words first, three to two to one, then an abbreviation whose full form is reachable. Names are shortened only by a fixed pattern, "John L.", while they can still be told apart ([[repeated-component-alignment]]). User-written text is never reworded.
-- **Words never break in the middle.** `overflow-wrap: anywhere` and `word-break: break-all` are for URLs, IDs and hashes.
+- **Words break only as a last resort,** as when one long compound is wider than the slot: `hyphens: auto` with a correct `lang`, and `overflow-wrap: break-word`. `overflow-wrap: anywhere` and `word-break: break-all` are for URLs, IDs and hashes.
 
 Needing this often means the view holds too much. Rebalance features between views first ([[layout-paradigms-and-consistency]]).
 

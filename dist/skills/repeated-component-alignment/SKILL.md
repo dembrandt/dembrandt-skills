@@ -113,9 +113,10 @@ For instances to be **equal height as siblings**, the container track must stret
 **The width decides, not the content.** Every card in the grid switches together, and the same screen shows the same number of columns whether the names are short or long. Size the slot for the longest names the CMS really holds.
 
 ```css
-.grid-wrap { container-type: inline-size; }
-.card-row  { display: flex; gap: var(--space-3); }
-@container (max-width: 40rem) { .card-row { flex-direction: column; } }
+/* Grid tracks are equal, so every card crosses the limit at the same time. */
+.item     { container-type: inline-size; }
+.card-row { display: flex; gap: var(--space-3); }
+@container (max-width: 20rem) { .card-row { flex-direction: column; } }
 ```
 
 When the text runs to several lines, align the icon to the first line, not to the block's centre.

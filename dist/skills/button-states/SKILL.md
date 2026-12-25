@@ -91,6 +91,8 @@ Focus is a keyboard navigation requirement (WCAG 2.2). It must be visible and mu
 .btn:disabled { pointer-events: none; }
 ```
 
+An `aria-disabled` button still receives the pointer, so exclude it from the hover and active rules, or it darkens as if it worked.
+
 - Disabled elements are exempt from WCAG contrast requirements — low opacity is correct and intentional
 - Use `pointer-events: none` on native `disabled` only. A control that explains itself on hover needs its pointer events
 - Do not change the shape or size of a disabled button — only colour and cursor change
@@ -120,6 +122,7 @@ When a button triggers an async action, acknowledge the press within about 100 m
 **The cursor does not change while loading.** It signals affordance, not progress: the arrow for ordinary content, `pointer` for something you can act on. Progress belongs to the element and the loading region, which the user is already looking at, rather than to wherever the mouse happens to rest. `cursor: wait` is also inert next to `pointer-events: none`, so the rule reads as deliberate while doing nothing.
 
 - Keep the button width stable during loading — avoid layout shift when label is replaced by spinner
+- `pointer-events` stops the mouse only. Ignore repeat activation in the handler too, or Enter submits twice
 - Return to rest state on completion (success or error)
 - For long-running operations, pair with a status message — a spinner alone does not tell the user what is happening
 
@@ -154,10 +157,12 @@ Keep the scale value between `0.95–0.98`. Below `0.95` feels like the button i
   transition: background 120ms ease-out, transform 80ms ease-out;
 }
 
-.btn:hover           { background: var(--color-primary-hover); }
-.btn:active          { background: var(--color-primary-active); }
+.btn:hover:not([aria-disabled="true"])  { background: var(--color-primary-hover); }
+.btn:active:not([aria-disabled="true"]) { background: var(--color-primary-active); }
 .btn:focus-visible   { outline: 2px solid var(--color-primary); outline-offset: 3px; }
-.btn:disabled        { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+.btn:disabled,
+.btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
+.btn:disabled        { pointer-events: none; }
 .btn.btn--loading    { opacity: 0.7; pointer-events: none; }
 ```
 

@@ -77,7 +77,7 @@ Never use `outline: none` without providing a custom focus style. The focus ring
 Interactive elements on touch devices must be at least **24×24px** (WCAG 2.2) — **44×44px** is the recommended comfortable minimum (Apple HIG, Material Design). Small icon buttons need padding to reach this size even if the visual icon is smaller.
 
 ### Dragging
-Every drag has another route to the same result: one that works with a single click or tap (WCAG 2.5.7), and one that works from the keyboard (2.1.1).
+Every drag has another route to the same result: one that works by clicking or tapping without dragging (WCAG 2.5.7), and one that works from the keyboard (2.1.1). The exception is input where the path itself matters, such as freehand drawing.
 
 - A board card has "Move to…" in its menu, with the keyboard shortcut shown beside it. An open record has its own Move button.
 - Reordering has "Move up" and "Move down". Resizing has a width field.
@@ -179,7 +179,7 @@ A design system may name one or two text styles that are meant to go unnoticed a
 |---|---|
 | Contrast | All active text ≥ 4.5:1 (normal) or 3:1 (large/UI) |
 | Contrast | Any deliberate exception is named in the design system, at least 3:1, reported as an AA failure |
-| Dragging | Every drag also works by single click or tap, and by keyboard |
+| Dragging | Every drag also works by clicking or tapping, and by keyboard |
 | Contrast | Disabled elements exempt — intentionally low contrast is fine |
 | Colour | Colour is never the only information carrier |
 | Keyboard | All interactive elements reachable and operable by keyboard |
