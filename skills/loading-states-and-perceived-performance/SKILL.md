@@ -60,6 +60,18 @@ Users don't mind waiting as much if they understand *what* they are waiting for 
 
 ---
 
+## The First 100 ms
+
+Within about 100 ms of a click, tap or keypress, the control itself shows it was received. This does not wait for the network. Without it people assume the click missed and click again.
+
+- **The control changes state at once,** with a short transition. Its label may change ("Approve" to "Approving"), its width and position do not ([[button-states]]).
+- **The next row stays usable.** Only the control that was pressed is locked while its request runs.
+- **A small change** in the current view reports its result in place or in a toast.
+- **A longer job** moves to the background and reports to the notification centre, with a toast when it finishes or needs something ([[notifications-and-recovery]]).
+- **When the data in the current view is about to change or move,** the affected region shows it at once, with placeholder rows if needed. Header, sidebar, navigation and logo stay still.
+
+---
+
 ## Choosing the Right Loading State
 
 | Wait Duration | Best Pattern | Use for |
@@ -238,6 +250,7 @@ Aborting a request does not undo what the server has done. If it cannot roll bac
 - [ ] Is the loading state appropriate for the expected wait duration (spinner vs skeleton)?
 - [ ] Does the skeleton screen match the physical layout of the incoming content?
 - [ ] Is there a subtle shimmer animation on skeletons to signal "active loading"?
+- [ ] Does every control show within about 100 ms that it was pressed, without changing width or locking its neighbours?
 - [ ] Do Cancel, Stop and Close each do what they say, with the resulting state shown?
 - [ ] Are buttons disabled during loading to prevent duplicate actions?
 - [ ] Does the control that triggered a load stay mounted while its content arrives?

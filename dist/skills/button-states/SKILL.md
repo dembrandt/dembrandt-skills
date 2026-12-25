@@ -108,7 +108,7 @@ The reason says how to proceed: "Add a delivery address to continue", not "Not a
 
 ## Loading State
 
-When a button triggers an async action, replace the label with a spinner and prevent re-submission.
+When a button triggers an async action, acknowledge the press within about 100 ms, replace the label with a spinner or a busy label of the same width, and prevent re-submission ([[loading-states-and-perceived-performance]]).
 
 ```css
 .btn--loading {
