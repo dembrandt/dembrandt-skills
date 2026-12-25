@@ -29,7 +29,7 @@ Toasts confirm that a background action completed. They appear without interrupt
 
 **Placement:** bottom-center or bottom-right. Never top-center — it competes with page content and navigation.
 
-**Duration:** 4–6 seconds for information. Errors should persist until dismissed — the user needs time to read and act.
+**Duration:** 4–6 seconds for information. A toast with an action pauses on hover or focus. Errors should persist until dismissed — the user needs time to read and act.
 
 **Anatomy:**
 ```
@@ -38,12 +38,12 @@ Toasts confirm that a background action completed. They appear without interrupt
 
 - Icon: colour-coded (green ✓ success, red ✗ error, orange ⚠ warning, blue ℹ info)
 - Message: one sentence, plain language
-- Action (optional): "Undo", "Retry", "View" — one action maximum
+- Action (optional): "Undo delete", "Retry", "View" — one action maximum
 - Close button: always present on errors; optional on success
 
 ```
 ✓ "Changes saved."
-✓ "Message sent.  [Undo]"
+✓ "Message sent.  [Undo send]"
 ✗ "Could not save. Check your connection.  [Retry]"  ← persists until dismissed
 ```
 
@@ -115,16 +115,25 @@ For transient failures (network, timeout, rate limit):
 - After 3 failed retries, escalate: "Still having trouble? [Contact support]"
 - Show a spinner during retry — do not let the user click multiple times
 
-### Undo
-For destructive or irreversible actions (delete, archive, send):
+### Undo or Confirm
+Choose by what is lost, and use one protection, never both. Each needless dialog trains people to dismiss the one that matters.
+
+| What is lost | Example | Protection |
+|---|---|---|
+| Unrecoverable or critical | Delete an account or workspace | Confirm, naming the consequence ([[information-architecture]]) |
+| Recoverable | An email, a contact | Act at once and offer Undo. No dialog |
+| Trivial or easily recreated | A tag, a filter | Just do it. No prompt |
+
+Bulk deletes keep their confirm naming the count ([[data-display-and-selection]]).
 
 ```
-"Message sent.  [Undo]  ×"
+"Contact deleted.  [Undo delete]  ×"
 ```
 
-- Undo window: 5–10 seconds. Toast persists for this duration.
-- After the window closes, the action is final
-- Undo is preferable to confirmation dialogs for low-stakes actions — it is faster and less disruptive
+- The toast is a shortcut, not the only route. Deleted items stay recoverable in a trash, archive or history view.
+- Where a time limit is unavoidable, such as unsending a message, pause it while the toast has hover or focus, warn before it expires and let the user extend it (WCAG 2.2.1).
+- Name the action: "Undo delete", not "Undo". In editors, Cmd/Ctrl+Z does the same.
+- After undo, bring the restored item into view.
 
 ### Autosave and Draft Recovery
 For long-form inputs (forms, documents, editors):
@@ -192,6 +201,8 @@ Don't build a wall of per-event toggles. Two real needs dominate: **silence ever
 ## Review Checklist
 
 - [ ] Does every error have a recovery action (retry, undo, contact support)?
+- [ ] Does each destructive action get one protection by what is lost: confirm if unrecoverable, Undo if recoverable, nothing if trivial?
+- [ ] Does Undo name its action and stay reachable after the toast, with any time limit paused on hover or focus?
 - [ ] Do toasts auto-dismiss for success but persist for errors?
 - [ ] Is there never more than one toast visible at a time?
 - [ ] Are inline errors placed adjacent to the field, not at the top of the form?

@@ -105,7 +105,7 @@ A modal blocks the entire UI with a full scrim. Use it only when the app genuine
 
 ### When to use a modal
 
-- Confirming a destructive or irreversible action
+- Confirming an unrecoverable action ([[notifications-and-recovery]])
 - A required form that must be submitted before continuing
 - An error or warning that requires the user's acknowledgement
 
