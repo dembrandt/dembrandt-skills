@@ -13,7 +13,7 @@ When something changes — success, failure, or anything in between — the user
 
 | Pattern | When to use | Dismissal |
 |---|---|---|
-| **Toast** | Transient result of a user action (saved, sent, deleted) | Auto-dismiss 4–6s, manual close |
+| **Toast** | Transient result of a user action (saved, sent, deleted) | Auto-dismiss (see Duration below), manual close |
 | **Inline error** | Field-level validation, form errors | Clears on correction |
 | **Alert banner** | Persistent issue affecting the current context | Manual dismiss or resolved state |
 | **Modal / dialog** | Blocking error requiring a decision before continuing | User action required |
