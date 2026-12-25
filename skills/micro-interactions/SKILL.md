@@ -141,7 +141,9 @@ Mark moments of genuine completion — a form submitted, an onboarding step fini
 - **Checkmark animation** that draws on
 - **Subtle confetti** for high-value milestones (first purchase, account created, goal achieved) — use sparingly, never for routine actions
 - **Green fill transition** on a progress bar completing
-- **Number count-up** when a stat reaches its final value
+- **Number count-up** when a milestone or a promotional figure reaches its final value
+
+**A figure people rely on is right from the first frame.** Prices, balances, totals and measurements do not count up on load, because every frame on the way shows a wrong value to read, print or screenshot. When such a figure changes in view, swap the value at once and highlight it briefly. In an advert a price may animate for effect: move, scale or fade the correct price, or strike the old one and bring in the new.
 
 ### Reveal and Disclosure
 
@@ -264,6 +266,7 @@ Micro-interactions are seasoning, not the meal.
 - [ ] Is the animation non-blocking — the user can continue immediately?
 - [ ] Is `prefers-reduced-motion` respected by script-driven and library animations too, not only CSS?
 - [ ] Does every drag or swipe end and reset on `pointercancel`, not only on `pointerup`?
+- [ ] Do prices, balances and totals show the right value from the first frame, with count-up kept to milestones and promotional figures?
 - [ ] Are high-effort celebrations (confetti, bloom effects) reserved for genuine milestones?
 - [ ] Do animated icons clearly communicate the state change they represent?
 - [ ] Does the toggle/switch use a spring easing curve, not linear?
