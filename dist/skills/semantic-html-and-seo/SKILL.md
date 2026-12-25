@@ -15,6 +15,8 @@ Use the element that describes the content's meaning, not just its appearance.
 
 **The design comes out of the markup.** Write the HTML first: what is the title, the list, the action, the side note. That order and nesting is the visual hierarchy, and the styling makes it visible. When the page makes no sense with the styles off, or a style has no element to belong to, fix the structure before the CSS.
 
+**The design system speaks the same language.** Meaning picks the element, the element takes a role from the design system, and the role holds the values: a timestamp is `<time>`, its role is metadata, and metadata decides colour, size and weight. Name roles, components and tokens by what they are for (`metadata`, `danger`), not by how they look (`grey-small`, `red`). Then one change to the role reaches every place that means the same thing.
+
 ### Document structure
 ```html
 <header>       <!-- site header, logo, primary nav -->
@@ -54,7 +56,7 @@ Never use `<div>` or `<span>` as interactive elements without full ARIA annotati
 
 ### Small and Muted Text
 
-Muted and small is a style, so it lives in a class. The element says what the text is:
+Muted and small is how the metadata role looks, so it lives in that role's class, here `.meta`. The element says what the text is:
 
 ```html
 <p class="meta">Updated <time datetime="2026-12-26T09:30:00+02:00">2 hours ago</time></p>
@@ -291,6 +293,7 @@ Pointer precision can select a default behaviour, not only target size. Read the
 ## Review Checklist
 
 - [ ] With styles off, does the page still read in the right order, with its hierarchy intact?
+- [ ] Do elements take their look from design system roles named by purpose, not from raw values or names of looks?
 - [ ] One `<h1>` per page, headings form a logical outline
 - [ ] Heading level set by the outline, size by a class
 - [ ] Each `<section>` meant as a landmark named by its visible heading, every `<nav>` labelled when there are several
