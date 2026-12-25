@@ -238,6 +238,8 @@ Web fonts block rendering if not handled correctly.
 - `async`: executes as soon as downloaded, out of order — use for independent scripts (analytics)
 - Never block the main thread with synchronous `<script>` in `<head>`
 
+**Load a rarely opened widget on intent.** `async` stops a third-party widget from blocking, but every visitor still pays for its connection and script. When a survey, chat or booking widget opens only from its own trigger, fetch it on the first hover, keyboard focus or press of that trigger, and replay the press once it has loaded.
+
 ---
 
 ## Lighthouse CI (automated audits)
@@ -280,4 +282,5 @@ lhci autorun --upload.target=temporary-public-storage
 - [ ] `loading="lazy"` on all below-fold images
 - [ ] Web fonts use `font-display: swap` or `optional`
 - [ ] Non-critical JS loaded with `defer` or `async`
+- [ ] Widgets that open only from a trigger load on hover, focus or press, not with the page
 - [ ] Lighthouse CI configured to catch regressions in deployment pipeline

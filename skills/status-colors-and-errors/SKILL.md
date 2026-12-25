@@ -71,6 +71,8 @@ Every status colour added to a system is a cognitive burden on the user. They mu
 
 When in doubt, cut the colour — neutral grey communicates status without semantic weight, and neutral is better than a misused semantic colour.
 
+**An inline alert is flat.** It takes the status's subtle tint as its fill (`--color-error-subtle`, `--color-warning-subtle`, `--color-success-subtle`, see [[algorithmic-color-palette]]) and `--radius-md`, with no border, shadow or gradient: the fill alone sets it apart ([[surface-separation]]). An info alert derives its tint from the info colour the same way. One non-hue marker (an icon, a label, or a left bar drawn as its own filled element, never as a thick border on a rounded box, see [[elevation-and-depth]]) keeps the levels apart without colour vision. Elevation stays on what floats: overlays, popovers, dialogs. A shadowed, glossy alert reads as a floating card and contradicts its tie to the content.
+
 ## Orange Is Always a Warning
 
 Orange (amber) carries a specific signal: pay attention, something may go wrong. Do not use it for:
@@ -143,6 +145,7 @@ This is about amount, not state. Status still takes the semantic palette above, 
 - [ ] Does every status tone render visibly different from every other, with look-alike tokens merged?
 - [ ] Are record types and in-progress states that need no action free of status colour, with green kept for a good outcome or healthy state?
 - [ ] Do terminal states (lost, rejected, cancelled) look different from open ones, in the same colour in every place?
+- [ ] Is every inline alert flat, with a tint fill, a non-hue marker and no border, shadow or gradient?
 - [ ] Does a stepper show every step name as text and give a failed end its own colour?
 - [ ] Does a detail page show the record's state once, in one status element and at most one progress element?
 - [ ] Is orange/amber reserved exclusively for warnings?
