@@ -202,11 +202,11 @@ Produce a concrete, copy-pasteable output. Choose the format that fits the reque
   --text-h1:      3.063rem;
 
   /* Spacing */
-  --space-1:  <base>px;
-  --space-2:  <base×2>px;
-  --space-4:  <base×4>px;
-  --space-6:  <base×6>px;
-  --space-8:  <base×8>px;
+  --space-1:  <base/16>rem;
+  --space-2:  <base×2/16>rem;
+  --space-4:  <base×4/16>rem;
+  --space-6:  <base×6/16>rem;
+  --space-8:  <base×8/16>rem;
 
   /* Borders */
   --radius-button:  <extracted>px;
@@ -224,7 +224,7 @@ CONTRAST ISSUES
   - color-text-secondary on color-surface: X.X:1 (required 4.5:1) → fix: darken to #...
 
 HIERARCHY ISSUES
-  - 3 primary buttons on same screen → reduce to 1 primary, 2 secondary
+  - 3 primary buttons for the same step → reduce to 1 primary, 2 secondary
 
 CONSISTENCY ISSUES
   - Button radius varies (4px, 8px, 12px) → standardize to --radius-button: 8px
@@ -286,7 +286,7 @@ Building **several brands from one pipeline**, don't treat each as a fresh start
 - [ ] All tokens named semantically, not by value (`color-primary` not `color-blue-600`)
 - [ ] Body text ≥ 16px everywhere
 - [ ] Contrast ratios verified for all text/background combinations
-- [ ] One primary button per view
+- [ ] One primary button per view, or per step on a multi-step screen
 - [ ] All buttons share `--radius-button`
 - [ ] `cursor: pointer` on all interactive elements
 - [ ] Error colour reserved for errors and destructive actions

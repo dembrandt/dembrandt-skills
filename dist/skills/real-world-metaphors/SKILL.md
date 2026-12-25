@@ -21,9 +21,9 @@ A card is a bounded, self-contained unit of content — like a physical index ca
 
 **Key properties:**
 - Cards should be graspable: elevation (`--shadow-sm`), border-radius, and clear boundary
-- All cards in a set should be the same width; height can vary with content
+- All cards in a set should be the same width, and the same height within a row ([[repeated-component-alignment]])
 - One primary action per card — secondary actions appear on hover and keyboard focus, in an always visible menu on touch, or inside a detail view
-- Cards imply "I can pick this up and do something with it" — if nothing happens on click, use a list instead
+- Cards imply "I can pick this up and do something with it" — if a card holds no action at all, use a list instead
 
 ### Carousel / Horizontal Scroll
 A carousel borrows from the physical act of flipping through a stack or sliding items along a rail.
@@ -48,7 +48,7 @@ A drawer slides in from an edge, like a physical desk drawer — it brings addit
 
 **Key properties:**
 - The drawer should feel anchored to an edge — left for navigation, right for detail/settings
-- Always provide a clear close action (× button and clicking outside)
+- Always provide a × button; clicking outside is optional, and off when a form has unsaved input ([[modal-and-overlay-patterns]])
 - The content behind should dim slightly (overlay) to signal the drawer is a layer above
 
 ### Accordion
@@ -80,7 +80,7 @@ Like a sticky note attached to an object — appears on hover, provides brief ad
 
 ## Principles for Using Metaphors Well
 
-1. **The metaphor should match the interaction** — a card that does nothing on click creates a false affordance
+1. **The metaphor should match the interaction** — a card that looks clickable and does nothing creates a false affordance. The whole card is a link only when it has one destination ([[data-display-and-selection]])
 2. **Don't mix metaphors** — a carousel inside a card inside a drawer creates cognitive noise
 3. **Mobile borrows different metaphors than desktop** — swipe-to-dismiss, bottom sheets, and pull-to-refresh are mobile-native; forcing them onto desktop feels wrong in both directions
 4. **Elevation reinforces the metaphor** — a card without shadow doesn't feel graspable; a drawer without an overlay doesn't feel layered

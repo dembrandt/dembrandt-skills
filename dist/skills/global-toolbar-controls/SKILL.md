@@ -49,7 +49,7 @@ For more complex preference sets, a Settings page or panel is cleaner than cramm
 
 Global toolbar controls are secondary UI — they should not draw the eye away from primary content.
 
-- **Font size: 13–14px** — deliberately smaller than body text (14px maximum per the type scale)
+- **Font size: 14px** — deliberately smaller than body text, and the floor of the type scale
 - **Colour: muted** — use a secondary text colour (`--color-text-secondary`), not the primary text colour
 - **No bold** — regular weight only
 - **Compact spacing** — tighter padding than primary navigation items

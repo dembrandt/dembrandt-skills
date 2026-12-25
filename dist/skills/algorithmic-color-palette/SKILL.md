@@ -61,8 +61,8 @@ The accent and the text role are separate even when they share a hue. A saturate
 brand hue H
 grey-900: hsl(H, 12%, 10%)   ← near-black, text
 grey-700: hsl(H, 10%, 30%)   ← dark text, icons
-grey-500: hsl(H,  8%, 50%)   ← secondary text, placeholders
-grey-300: hsl(H,  6%, 70%)   ← disabled text, subtle labels
+grey-500: hsl(H,  8%, 42%)   ← secondary text, placeholders
+grey-300: hsl(H,  6%, 70%)   ← disabled text only
 grey-200: hsl(H,  5%, 82%)   ← borders, dividers
 grey-100: hsl(H,  4%, 92%)   ← input backgrounds, table stripes
 grey-50:  hsl(H,  3%, 96%)   ← page background, subtle fills
@@ -72,7 +72,7 @@ grey-50:  hsl(H,  3%, 96%)   ← page background, subtle fills
 
 ```css
 --color-grey-900: hsl(224, 12%, 10%);  /* #16171f — slightly blue-black */
---color-grey-500: hsl(224,  8%, 50%);  /* #7b7e8a — cool grey */
+--color-grey-500: hsl(224,  8%, 42%);  /* #636774 — cool grey */
 --color-grey-200: hsl(224,  5%, 82%);  /* #cfd0d5 — cool light border */
 --color-grey-50:  hsl(224,  3%, 96%);  /* #f4f4f6 — near-white with a hint of blue */
 ```
@@ -146,7 +146,7 @@ Premium UIs avoid pure black shadows. Use a very dark, desaturated brand hue.
 - **Token:** `--color-link`, `--color-link-visited`.
 
 ### Input and Validation
-- **Method:** Use semantic base colours for borders and text in error/success states.
+- **Method:** Use semantic base colours for borders and icons, and the darker `-text` step for words.
 - **Inactive Border:** `grey-200`.
 - **Active/Focus Border:** Brand Primary.
 
@@ -164,7 +164,7 @@ Premium UIs avoid pure black shadows. Use a very dark, desaturated brand hue.
   /* Brand-tinted neutrals */
   --color-grey-900: hsl(224, 12%, 10%);
   --color-grey-700: hsl(224, 10%, 30%);
-  --color-grey-500: hsl(224,  8%, 50%);
+  --color-grey-500: hsl(224,  8%, 42%);
   --color-grey-300: hsl(224,  6%, 70%);
   --color-grey-200: hsl(224,  5%, 82%);
   --color-grey-100: hsl(224,  4%, 92%);
@@ -175,6 +175,11 @@ Premium UIs avoid pure black shadows. Use a very dark, desaturated brand hue.
   --color-warning: hsl(38, 80%, 44%);
   --color-success: hsl(142, 58%, 35%);
   --color-info:    hsl(224, 70%, 27%); /* = primary */
+
+  /* Semantic text: 4.5:1 on white and on the subtle backgrounds */
+  --color-error-text:   hsl(4,  72%, 40%);
+  --color-warning-text: hsl(38, 80%, 30%);
+  --color-success-text: hsl(142, 58%, 28%);
 
   /* Semantic subtle backgrounds */
   --color-error-subtle:   hsl(4,  50%, 95%);

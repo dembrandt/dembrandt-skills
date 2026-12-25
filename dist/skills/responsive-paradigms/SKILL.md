@@ -64,7 +64,7 @@ An element that is `position: sticky` on desktop may need to become a fixed bott
   position: static; /* mobile: inline, not sticky */
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .toolbar {
     position: sticky;
     top: var(--header-height);
@@ -76,7 +76,7 @@ An element that is `position: sticky` on desktop may need to become a fixed bott
 | Desktop | Mobile |
 |---|---|
 | Persistent top nav or sidebar | Bottom tab bar or hamburger drawer |
-| Visible labels + icons | Icons only (bottom nav) or full list (drawer) |
+| Visible labels + icons | Icons with short labels (bottom nav) or full list (drawer) |
 | Hover states on nav items | None — touch only |
 | Dropdowns on hover | Tap to expand, full-screen or sheet |
 
@@ -97,11 +97,11 @@ Design and build mobile first, then enhance for larger screens. Mobile forces pr
 .container { padding: var(--space-4); }
 
 /* Enhance for larger screens */
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .container { padding: var(--space-8); }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .container {
     display: grid;
     grid-template-columns: 1fr 300px;
@@ -110,7 +110,7 @@ Design and build mobile first, then enhance for larger screens. Mobile forces pr
 }
 
 /* Ultra-wide protection */
-@media (min-width: 1600px) {
+@media (min-width: 100em) {
   .container {
     max-width: 1440px;
     margin-left: auto;
@@ -125,7 +125,7 @@ Responsive design doesn't mean "expand forever." On very large monitors (2K, 4K,
 
 - **Ergonomics:** Spreading critical UI elements across the full width of a 4K screen requires excessive neck movement and makes the interface feel "fragmented."
 - **Readability:** As noted in typography guidelines, line lengths should not exceed ~75 characters. On a 4K screen without a max-width, a single line of text could span thousands of pixels.
-- **The "Safe Zone":** Use a max-width container (typically between **1280px and 1600px**) for all primary content.
+- **The "Safe Zone":** Use a max-width container (typically between **1280px and 1600px**) for reading and marketing content. Tables, boards and canvases use the full work area ([[marketing-vs-product-system]]).
 - **Full-Bleed Exceptions:** Background colours, decorative images, and secondary footers can remain full-width to maintain the design's "energy" while the content remains centered and contained.
 - **Break out with container units:** To let one block fill the content area while the rest stays centred, make the content column a size container and give the block `width: 100cqw; margin-inline-start: calc(50% - 50cqw)`. Derive the text inset from the same unit so it lines up with the container edge. Negative margins stop working once the container reaches its max width, and viewport units ignore side panels and scrollbars.
 
@@ -153,7 +153,7 @@ Show gestures on touch and keys on keyboard, decided from the pointer and hover 
 - [ ] Is the layout built mobile-first with progressive enhancement upward?
 - [ ] Are hover-dependent interactions (tooltips, dropdowns) replaced with tap equivalents on touch?
 - [ ] Does the primary action remain reachable with one thumb on mobile?
-- [ ] Is the primary content capped with a max-width (e.g., 1440px) on ultra-wide/4K monitors?
+- [ ] Is reading content, though not tables or canvases, capped with a max-width (e.g., 1440px) on ultra-wide/4K monitors?
 - [ ] Does a full-bleed block use container query units, so it follows the column at any width?
 - [ ] Does the header brand mark scale with the breakpoint, with logo and menu control sharing the same edge inset?
 - [ ] Do wrapped rows (pills, stats, tags) match the alignment of the context they sit in, rather than defaulting to left in a centered column?

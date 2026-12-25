@@ -192,8 +192,8 @@ Keep the scale value between `0.95–0.98`. Below `0.95` feels like the button i
   color: white;
   border-radius: var(--radius-button);
   padding: var(--component-padding-y-md) var(--component-padding-x-md);
-  height: var(--component-height-md);
-  border: none;
+  min-height: var(--component-height-md);
+  border: 1px solid transparent;
   transition: background 120ms ease-out, transform 80ms ease-out;
 }
 

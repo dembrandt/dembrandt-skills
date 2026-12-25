@@ -151,5 +151,5 @@ The goal: a user should be able to *glance*, not *read*, to know where they are 
 - [ ] Is the density appropriate for the user type (power user = higher density, consumer = more space)?
 - [ ] Are spacing tokens used to define density — not one-off padding values?
 - [ ] On mobile: are secondary features collapsed, repositioned, or removed rather than shrunk?
-- [ ] Are touch targets ≥ 44×44px even in compact density variants?
+- [ ] Are targets ≥ 44×44px on touch even in compact variants, and ≥ 24×24px with a mouse?
 - [ ] Is a density toggle offered for enterprise tools where users have strong personal preferences?

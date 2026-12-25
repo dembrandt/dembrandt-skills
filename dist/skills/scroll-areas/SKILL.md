@@ -30,7 +30,7 @@ In these cases, proceed — but apply the constraints below.
 
 ## One Axis Only
 
-Never create a scroll container that scrolls on both axes simultaneously. Two-axis scroll is disorienting, hard to control precisely, and nearly unusable on touch devices.
+Never create a scroll container that scrolls on both axes simultaneously. Two-axis scroll is disorienting, hard to control precisely, and nearly unusable on touch devices. Two exceptions: a data table with a pinned header row and first column, which keep the reader's place on both axes, and a pan-and-zoom canvas.
 
 ```css
 /* One axis: vertical */
@@ -71,8 +71,8 @@ Neither cue is reliable: overlay scrollbars (macOS, touch) appear only while scr
 ## Review Checklist
 
 - [ ] Is every inner scroll area genuinely necessary, or can the layout be restructured to use page scroll?
-- [ ] Does every scroll container scroll on one axis only?
-- [ ] Is `overflow: auto` (two-axis) avoided on all scroll containers?
+- [ ] Does every scroll container scroll on one axis only, apart from pinned data tables and canvases?
+- [ ] Is `overflow: auto` (two-axis) avoided on all other scroll containers?
 - [ ] Is scroll always user-initiated — no hijacking, no forced auto-scroll — apart from the on-load exceptions above?
 - [ ] Is the scrollable region visually apparent (partial content, visible scrollbar)?
 - [ ] Does each nested scroll region show a shadow or fade at an edge only while content is hidden behind it?
