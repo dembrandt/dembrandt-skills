@@ -40,6 +40,12 @@ call. A product screen picking a tighter radius is design. A product screen pick
 
 ## What Legitimately Differs
 
+**General principles carry a marketing site further than an internal tool.** Marketing sites resemble each other: a
+promise, proof, an action. An internal tool depends on its trade, on how complex the work is and on how visual the
+data is. A dispatch map, a ledger and an image archive need different scales, densities and layouts. Settle those
+three before choosing values for a product, and treat the product side of the list below as a starting point
+([[operational-expert-tool-ui]], [[ui-density]]).
+
 These divergences are healthy and worth stating explicitly rather than letting them happen by accident:
 
 - **Type scale.** Product usually needs a tighter scale of its own, because many sizes sit close together on one
