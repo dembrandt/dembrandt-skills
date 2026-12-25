@@ -80,7 +80,7 @@ Team members will lose access immediately.
 
 ## Confirm Dialogs for Dangerous Actions
 
-Any action that is irreversible, affects a wide scope, or causes data loss requires explicit confirmation before execution. The confirm dialog is not a courtesy — it is a contract with the user.
+Any action that is irreversible, affects a wide scope, or loses data for good requires explicit confirmation before execution. A recoverable delete of one item gets Undo instead ([[notifications-and-recovery]]). The confirm dialog is not a courtesy — it is a contract with the user.
 
 **When a confirm dialog is required:**
 

@@ -79,7 +79,7 @@ Toasts confirm that a background action completed. They appear without interrupt
 
 **Placement:** bottom-center or bottom-right. Never top-center — it competes with page content and navigation.
 
-**Duration:** 4–6 seconds for information. A toast with an action pauses on hover or focus. Errors should persist until dismissed — the user needs time to read and act.
+**Duration:** 4–6 seconds for information. A toast with Undo stays 10–20 seconds. Any toast with an action pauses on hover or focus. Errors should persist until dismissed — the user needs time to read and act.
 
 **Anatomy:**
 ```
@@ -170,7 +170,7 @@ Choose by what is lost, and use one protection, never both. Each needless dialog
 
 | What is lost | Example | Protection |
 |---|---|---|
-| Unrecoverable or critical | Delete an account or workspace | Confirm, naming the consequence ([[information-architecture]]) |
+| Unrecoverable, or wide in scope | Delete an account or workspace | Confirm, naming the consequence ([[information-architecture]]) |
 | Recoverable | An email, a contact | Act at once and offer Undo. No dialog |
 | Trivial or easily recreated | A tag, a filter | Just do it. No prompt |
 
@@ -180,7 +180,7 @@ Bulk deletes keep their confirm naming the count ([[data-display-and-selection]]
 "Contact deleted.  [Undo delete]  ×"
 ```
 
-- The toast is a shortcut, not the only route. Deleted items stay recoverable in a trash, archive or history view.
+- The toast is a shortcut, not the only route. Deleted items stay recoverable in a trash, archive or history view. When something that matters could be lost, keep them for a stated time, such as 30 days in "Recently deleted", and show when each one goes for good.
 - Where a time limit is unavoidable, such as unsending a message, pause it while the toast has hover or focus, warn before it expires and let the user extend it (WCAG 2.2.1).
 - Name the action: "Undo delete", not "Undo". In editors, Cmd/Ctrl+Z does the same.
 - After undo, bring the restored item into view.
@@ -251,8 +251,8 @@ Don't build a wall of per-event toggles. Two real needs dominate: **silence ever
 ## Review Checklist
 
 - [ ] Does every error have a recovery action (retry, undo, contact support)?
-- [ ] Does each destructive action get one protection by what is lost: confirm if unrecoverable, Undo if recoverable, nothing if trivial?
-- [ ] Does Undo name its action and stay reachable after the toast, with any time limit paused on hover or focus?
+- [ ] Does each destructive action get one protection by what is lost: confirm if unrecoverable, wide in scope or bulk, Undo if recoverable, nothing if trivial?
+- [ ] Does Undo name its action, with the item still recoverable from a trash, archive or history after the toast, and any time limit paused on hover or focus?
 - [ ] Do toasts auto-dismiss for success but persist for errors?
 - [ ] Is there never more than one toast visible at a time?
 - [ ] Are inline errors placed adjacent to the field, not at the top of the form?
