@@ -1,6 +1,39 @@
 ---
-name: clone-website
-description: Rebuild a live web page 1:1 from measurement into Figma, Penpot or code, then verify it. Use when reproducing a page or checking a rebuild against the original.
+name: rebuild-website-from-measurement
+description: Clone a live web page 1:1 from measurement into Figma, Penpot or code, then verify it. Use when reproducing a page or checking a rebuild against the original.
+metadata:
+  priority: 8
+  promptSignals:
+    phrases:
+      - "clone this website"
+      - "clone a page"
+      - "copy this page"
+      - "recreate this site"
+      - "rebuild this page"
+      - "website to figma"
+      - "html to figma"
+      - "import site into figma"
+      - "pixel perfect copy"
+      - "reverse engineer landing page"
+      - "1:1 copy"
+      - "teardown"
+retrieval:
+  aliases:
+    - clone website
+    - website to figma
+    - html to design layers
+    - rebuild a landing page
+    - page teardown
+  intents:
+    - reproduce a live page as editable design layers
+    - rebuild a competitor landing page for a teardown
+    - migrate a production page back into a design tool
+    - verify that a rebuild matches the original page
+  examples:
+    - clone stripe.com/pricing into Figma
+    - rebuild this landing page as React components
+    - turn this URL into editable layers
+    - check whether my rebuild matches the original page
 ---
 
 # Clone a Website, Accurately
@@ -42,7 +75,9 @@ Rendered state is the specification, not the file the server sent.
 Markup carries text verbatim and names every asset URL without a screenshot in
 the loop.
 
-Mirror it with wget in recursive mode: three levels deep, page requisites included, links converted for local viewing.
+```bash
+wget -r -l 3 -k -p -E -nc https://example.com/page
+```
 
 Host-spanning is left out on purpose: CDN assets stay unfetched, their URLs are
 in the markup, and they get downloaded directly at step 4. `wget` does not run
@@ -51,7 +86,7 @@ JavaScript, which is why it is the second capture and not the first.
 ## 3. Measure the design values
 
 Read the tokens off the live page rather than off a picture — the type scale,
-palette and spacing are already declared. Use [[extract-design]] for the
+palette and spacing are already declared. Use [[extract-design-from-website]] for the
 extraction; `--design-md` gives you a brief you can hand straight to the
 rebuild step.
 
@@ -133,6 +168,6 @@ and terms of service.
 
 ## Related
 
-- [[extract-design]] — the measurement step, and the verification pass
+- [[extract-design-from-website]] — the measurement step, and the verification pass
 - [[generate-ui-from-brand]] — when the goal is new UI in a brand, not a copy
 - [[authentic-product-representation]] — keeping rebuilt content truthful

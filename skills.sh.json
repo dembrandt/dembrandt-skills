@@ -1,0 +1,7 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "redirects": {
+    "extract-design": "extract-design-from-website",
+    "clone-website": "rebuild-website-from-measurement"
+  }
+}

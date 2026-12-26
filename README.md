@@ -45,7 +45,7 @@ Ask in your own words and the matching skill loads. Ask broadly, "review this sc
 | Our buttons, inputs and badges look like three different products. | component-family-consistency |
 | Design a multi-step onboarding flow for a B2B SaaS tool. | user-flows-and-guided-paths |
 | Does this pass WCAG 2.2 AA? | wcag-accessibility |
-| Extract the design system from stripe.com. | extract-design, needs the [engine](https://github.com/dembrandt/dembrandt) |
+| Extract the design system from stripe.com. | extract-design-from-website, needs the [engine](https://github.com/dembrandt/dembrandt) |
 
 ## Skills
 
@@ -125,8 +125,8 @@ Ask in your own words and the matching skill loads. Ask broadly, "review this sc
 
 | Skill | What it covers |
 |---|---|
-| `extract-design` | Extract real design tokens from any live website via Dembrandt CLI or MCP (requires dembrandt ≥ 0.40.2) |
-| `clone-website` | Rebuild a live page 1:1 from capture and computed styles, into Figma, Penpot or code |
+| `extract-design-from-website` | Extract real design tokens from any live website via Dembrandt CLI or MCP (requires dembrandt ≥ 0.40.2) |
+| `rebuild-website-from-measurement` | Rebuild a live page 1:1 from capture and computed styles, into Figma, Penpot or code |
 | `generate-ui-from-brand` | URL or DESIGN.md to tokens to decisions to UI spec (requires dembrandt ≥ 0.40.2) |
 | `dembrandt` | Full 6-stage UX orchestrator: brand, tokens, layout, components, polish, a11y gate |
 
@@ -134,7 +134,7 @@ Ask in your own words and the matching skill loads. Ask broadly, "review this sc
 
 [Dembrandt](https://github.com/dembrandt/dembrandt) turns any live website into design tokens in seconds, then enforces them in CI. It catches brand drift on every pull request, before it ships. Free and open source, at [dembrandt.com](https://dembrandt.com).
 
-Two skills, extract-design and generate-ui-from-brand, read tokens off a live site and need it. Add it to your agent's MCP config:
+Two skills, extract-design-from-website and generate-ui-from-brand, read tokens off a live site and need it. Add it to your agent's MCP config:
 
 ```json
 {
