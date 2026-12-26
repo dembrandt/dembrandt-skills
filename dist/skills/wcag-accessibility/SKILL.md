@@ -31,8 +31,6 @@ Users must be able to perceive all content and UI components.
 | Large text (≥ 18pt / ≥ 14pt bold) | **3 : 1** | 4.5 : 1 |
 | UI components and graphical objects | **3 : 1** | — |
 
-> **Check contrast on the real rendered page, not the spec (dembrandt engine, optional).** Design-time swatches lie once real text lands on real backgrounds. `get_findings` / `render_report` run against the live DOM and surface the actual failing text/background pairs with their measured ratios — a fast way to catch the combinations a static palette review misses. The ratio is taken from the background colour alone, so text over an image or gradient still needs a check by eye. See [`extract-design-from-website`](../extract-design-from-website/SKILL.md).
-
 **Disabled elements are exempt.** WCAG explicitly excludes inactive UI components from contrast requirements (WCAG 1.4.3 exception). A disabled button may use low-contrast text — this is intentional and correct, as it communicates the unavailable state.
 
 Do not use colour as the only means of conveying information (e.g. a red border alone to indicate an error — add an icon or text label).
@@ -184,7 +182,7 @@ An automated pass is not an accessibility pass. Report the two parts separately,
 
 | A tool can test (axe, Lighthouse) | Needs a check by hand |
 |---|---|
-| Contrast of text on a plain background; dembrandt measures this one too | Text over images and gradients, and 3:1 for borders, icons and focus rings |
+| Contrast of text on a plain background | Text over images and gradients, and 3:1 for borders, icons and focus rings |
 | A missing `alt`, label or `lang` | Whether the alt text or label says the right thing |
 | Invalid or conflicting ARIA | What a screen reader actually announces |
 | Focusable elements without a name | Whether focus order follows the task, and focus never gets lost |
