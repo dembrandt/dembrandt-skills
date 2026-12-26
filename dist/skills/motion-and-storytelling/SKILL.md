@@ -146,15 +146,3 @@ The media query silences stylesheet animations only. Also switch off what runs f
 4. **Never animate layout properties** (`width`, `height`, `padding`, `top`, `left`) — they cause reflow. Animate `transform` and `opacity` only — they run on the GPU. The one exception is the height of a small disclosure such as an accordion.
 
 5. **One motion at a time per region.** Simultaneous competing animations create visual noise. Stage them.
-
-## Review Checklist
-
-- [ ] Does `prefers-reduced-motion` disable or reduce all animations, including script, library and route transitions?
-- [ ] Are all transitions using `ease-out` (enter), `ease-in` (exit), or `ease-in-out` (reposition)?
-- [ ] Is linear easing avoided?
-- [ ] Are durations under 400ms for component-level transitions?
-- [ ] Does a crossfade fade the old state out over the new one, with no empty frame between?
-- [ ] Are only `transform` and `opacity` animated (not layout properties), apart from a small disclosure's height?
-- [ ] Do entrance animations move from a meaningful direction (bottom for scroll-reveal, origin for scale)?
-- [ ] Does motion match brand tone (bouncy for playful, precise for enterprise)?
-- [ ] Are staggered entrances used for list items rather than simultaneous appearance?

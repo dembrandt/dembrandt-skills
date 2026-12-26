@@ -167,17 +167,3 @@ Keep the scale value between `0.95–0.98`. Below `0.95` feels like the button i
 .btn:disabled        { pointer-events: none; }
 .btn.btn--loading    { opacity: 0.7; pointer-events: none; }
 ```
-
-## Review Checklist
-
-- [ ] Does every interactive element have all six states defined?
-- [ ] Does the primary button have a defined fill for each surface it sits on, each passing contrast?
-- [ ] Does the active state show at once on press, and pass straight into loading?
-- [ ] Are hover and active colours derived from the base by lightness adjustment (not chosen arbitrarily)?
-- [ ] Is focus state visible and using `outline` (not removed)?
-- [ ] Is a disabled button faded in its own colour when it is the next step of the journey, neutral grey otherwise, with `cursor: not-allowed`?
-- [ ] Does every disabled control say how to enable it, by keyboard and touch too?
-- [ ] Does loading state prevent re-submission?
-- [ ] Are transition durations 80–150ms — not instant, not slow?
-- [ ] Does `cursor: pointer` appear on all interactive elements at rest?
-- [ ] Does the button itself show progress while an action runs, rather than relying on the cursor?

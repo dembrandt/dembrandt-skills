@@ -198,22 +198,3 @@ Any string whose wording depends on a number goes through the message catalogue,
 Translating UI copy makes every text-based test selector locale-dependent. Pin the locale in the test setup in the same change.
 
 ---
-
-## Review Checklist
-
-- [ ] Every field has a visible label (not just placeholder)
-- [ ] Helper text is below the input and explains what to enter
-- [ ] Placeholder shows format or example, not a description
-- [ ] Validation triggers on blur for simple fields, real-time for complex ones
-- [ ] Error message is adjacent to the field that failed
-- [ ] Error message is associated via `aria-describedby`
-- [ ] Required/optional marked on the minority of fields
-- [ ] Submit button is disabled when form is invalid (for short forms), with what is missing stated beside it
-- [ ] Submit button shows a loading state and prevents re-submission
-- [ ] Related fields are grouped in `<fieldset>` with `<legend>`
-- [ ] Correct `type` attribute on all inputs
-- [ ] `autocomplete` attributes set on address, contact, and payment fields
-- [ ] Textareas grow with `field-sizing: content` between a minimum and maximum height
-- [ ] Autofocus only where typing is the visit's purpose, without scrolling the page
-- [ ] Count-dependent copy resolved through the catalogue with the count as a placeholder, never a one/other ternary
-- [ ] Tests that select by text pin the locale

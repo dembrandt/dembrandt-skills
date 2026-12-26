@@ -93,12 +93,3 @@ The most under-counted cost in a dense UI is **reading**. Every word the user mu
 - **Front-load the scannable bit.** Put the word or number the user scans for at the start of the line/label, so they don't read the whole thing to find it.
 
 The goal: a user should be able to *glance*, not *read*, to know where they are and what to do next.
-
-## Review Checklist
-
-- [ ] Is the density appropriate for the primary platform (desktop = can be denser, mobile = must be sparse)?
-- [ ] Is the density appropriate for the user type (power user = higher density, consumer = more space)?
-- [ ] Are spacing tokens used to define density — not one-off padding values?
-- [ ] On mobile: are secondary features collapsed, repositioned, or removed rather than shrunk?
-- [ ] Are targets ≥ 44×44px on touch even in compact variants, and ≥ 24×24px with a mouse?
-- [ ] Is a density toggle offered for enterprise tools where users have strong personal preferences?

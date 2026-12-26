@@ -196,24 +196,6 @@ Aborting a request does not undo what the server has done. If it cannot roll bac
 
 ---
 
-## Review Checklist
-
-- [ ] Is the loading state appropriate for the expected wait duration (spinner vs skeleton)?
-- [ ] Does the skeleton screen match the physical layout of the incoming content?
-- [ ] Is there a subtle shimmer animation on skeletons to signal "active loading"?
-- [ ] Does every control show within about 100 ms that it was pressed, without changing width or locking its neighbours?
-- [ ] Do Cancel, Stop and Close each do what they say, with the resulting state shown, and does Cancel ask what to do with finished work?
-- [ ] Is interruption disabled with a reason, or warned about, when it would leave data inconsistent?
-- [ ] Is the pressed button locked during loading to prevent duplicate actions, and only that one?
-- [ ] Does the control that triggered a load stay mounted while its content arrives?
-- [ ] On a list reload, do tab counts, the table header and the row count hold until the new data lands?
-- [ ] Does content fade in over skeletons (150–200ms) rather than blinking into existence?
-- [ ] For full-page loads, is a staggered entry used to guide the eye?
-- [ ] Is `prefers-reduced-motion` respected for all loading animations?
-- [ ] In "Optimistic UI" moments, is there a clear rollback path if the action fails?
-- [ ] Does content load in priority order (highest-value first, rest streaming in), fetching only what the current view needs rather than everything up front?
-- [ ] Where the next step is predictable, is it prefetched so it feels instant — without speculatively loading everything?
-
 ## Common Anti-Patterns
 
 | Anti-pattern | Problem | Fix |

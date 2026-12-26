@@ -200,19 +200,3 @@ If you find yourself nesting tabs, reconsider the information architecture:
 One level of tabs maximum in the primary content area.
 
 ---
-
-## Review Checklist
-
-- [ ] Are there 2–7 tabs, each sharing a common subject or context?
-- [ ] Is the tab strip not wrapping to multiple lines on any target viewport?
-- [ ] Is the active tab clearly distinguished by colour and/or indicator?
-- [ ] Do hover and focus states meet contrast requirements?
-- [ ] Are disabled tabs avoided (showing unavailability inside the panel instead)?
-- [ ] Does keyboard navigation follow roving tabindex (←/→ between tabs, Tab into panel)?
-- [ ] Is `role="tablist"`, `role="tab"`, `role="tabpanel"`, and `aria-selected` set correctly?
-- [ ] Are inactive panels hidden from the accessibility tree (`hidden` attribute)?
-- [ ] Is the active tab persisted in the URL (for deep-linkable views) or localStorage?
-- [ ] Are nested tabs avoided?
-- [ ] Does a filtering tab row cover one dimension, with the "All" tab in the same position on every list?
-- [ ] Does tab overflow use a select, a scrollable strip or a "More" menu, never wrapping?
-- [ ] Is the selected tab marked by an underline on that tab only, with no rule under the whole strip?

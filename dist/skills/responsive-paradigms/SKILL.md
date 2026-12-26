@@ -143,22 +143,3 @@ A row of pills, stats, or tags built with `flex-wrap` keeps its own alignment wh
 ## Help Matches the Input in Hand
 
 Show gestures on touch and keys on keyboard, decided from the pointer and hover media features, not from the viewport width that drives the layout. A key legend on a phone is dead weight; a narrow desktop window still has keys. Gestures with no visible affordance must be listed, because nothing else reveals them.
-
-## Review Checklist
-
-- [ ] Does mobile navigation use a bottom tab bar or drawer — not a top nav that requires thumb stretching?
-- [ ] Are touch targets ≥ 44×44px on all interactive elements?
-- [ ] Are secondary sections hidden or collapsed on mobile rather than just shrunk?
-- [ ] Does sticky positioning adapt per breakpoint — not every sticky desktop element stays sticky on mobile?
-- [ ] Is the layout built mobile-first with progressive enhancement upward?
-- [ ] Are hover-dependent interactions (tooltips, dropdowns) replaced with tap equivalents on touch?
-- [ ] Does the primary action remain reachable with one thumb on mobile?
-- [ ] Is reading content, though not tables or canvases, capped with a max-width (e.g., 1440px) on ultra-wide/4K monitors?
-- [ ] Does a full-bleed block use container query units, so it follows the column at any width?
-- [ ] Does the header brand mark scale with the breakpoint, with logo and menu control sharing the same edge inset?
-- [ ] Do wrapped rows (pills, stats, tags) match the alignment of the context they sit in, rather than defaulting to left in a centered column?
-- [ ] Does a component whose layout depends on its neighbours switch by a container query, or at the page's column change, rather than at a device breakpoint?
-- [ ] When a split layout with a photo collapses, does the photo become the background behind the card, with a crop that keeps its subject?
-- [ ] Is stacking the default reflow, with repositioning kept within an element's original container/region rather than moving it into a different scope?
-- [ ] Where labels are shortened or reduced to icon-only, is the full meaning recoverable (tooltip/`aria-label`, a kept-elsewhere label, or an unambiguous icon)?
-- [ ] Are input instructions chosen by pointer capability, with gestures listed where they have no affordance?

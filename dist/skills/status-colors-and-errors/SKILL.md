@@ -98,24 +98,6 @@ Avoid showing multiple simultaneous error types at once — one clear message is
 
 This is about amount, not state. Status still takes the semantic palette above, and a chart with a known convention keeps it (see [[data-display-and-selection]]). When a cell shows how alike two things are, or how much of something there is, shade it on one hue from near black (nothing in common) to the accent (the same). Red and yellow at the low end read as warnings and turn a page of differences into an error; green reads as a grade. A single hue reads as an amount, which is what the number is.
 
-## Review Checklist
-
-- [ ] Does the product use four or fewer semantic status colours, plus neutral grey?
-- [ ] Does each colour mean exactly one thing, used consistently everywhere?
-- [ ] Does every status tone render visibly different from every other, with look-alike tokens merged?
-- [ ] Are record types and in-progress states that need no action free of status colour, with green kept for a good outcome or healthy state?
-- [ ] Do terminal states (lost, rejected, cancelled) look different from open ones, in the same colour in every place?
-- [ ] Is every inline alert flat, with a tint fill, a non-hue marker and no border, shadow or gradient?
-- [ ] Does a stepper show every step name as text and give a failed end its own colour?
-- [ ] Does a detail page show the record's state once, in one status element and at most one progress element?
-- [ ] Is orange/amber reserved exclusively for warnings?
-- [ ] Does every error message state what went wrong and what to do next?
-- [ ] Do all transient errors (network, timeout) have a retry action?
-- [ ] Are irreversible destructive actions protected by a confirmation step?
-- [ ] Is autosave or draft recovery available for long-form or complex inputs?
-- [ ] Are multiple simultaneous error states avoided?
-- [ ] Is a similarity or magnitude scale drawn on one hue, with warning and success colours kept for state?
-
 ## Common Anti-Patterns
 
 | Anti-pattern | Problem | Fix |

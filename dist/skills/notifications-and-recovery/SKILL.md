@@ -198,18 +198,3 @@ Don't build a wall of per-event toggles. Two real needs dominate: **silence ever
 ```
 
 ---
-
-## Review Checklist
-
-- [ ] Does every error have a recovery action (retry, undo, contact support)?
-- [ ] Does each destructive action get one protection by what is lost: confirm if unrecoverable, wide in scope or bulk, Undo if recoverable, nothing if trivial?
-- [ ] Does Undo name its action, with the item still recoverable from a trash, archive or history after the toast, and any time limit paused on hover or focus?
-- [ ] Do toasts auto-dismiss for success but persist for errors?
-- [ ] Is there never more than one toast visible at a time?
-- [ ] Are inline errors placed adjacent to the field, not at the top of the form?
-- [ ] Are form errors associated to their inputs via `aria-describedby`?
-- [ ] Do alert banners appear at the top of the affected section, not always full-page?
-- [ ] Is autosave or draft recovery available for long-form inputs?
-- [ ] Do loading states use skeletons for content and spinners for targeted actions?
-- [ ] Does an error page lead with the message and a way out, with the status code last?
-- [ ] Are errors announced via `role="alert"` and status updates via `role="status"`?
