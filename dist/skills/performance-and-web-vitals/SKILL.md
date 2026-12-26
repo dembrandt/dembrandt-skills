@@ -197,10 +197,8 @@ Web fonts block rendering if not handled correctly.
 Run Lighthouse in CI to catch regressions before deployment.
 
 ```bash
-# Install @lhci/cli from its own instructions: https://www.npmjs.com/package/@lhci/cli
-
 # Run
-lhci autorun --upload.target=temporary-public-storage
+lhci autorun --upload.target=filesystem --upload.outputDir=./lighthouse-reports
 ```
 
 ```yaml

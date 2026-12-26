@@ -25,6 +25,4 @@ Ask broadly, such as "review this interface", and one skill takes the work throu
 
 ## Good to know
 
-The plugin is text only. It runs no program, connects to no server and collects no data.
-
-Two skills measure live websites. They need the free, open-source Dembrandt command line tool, which is not part of this plugin. The other skills work on their own.
+The plugin is text only. It contains no code, connects to no server and collects no data.

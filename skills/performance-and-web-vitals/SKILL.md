@@ -251,7 +251,7 @@ Run Lighthouse in CI to catch regressions before deployment.
 npm install -g @lhci/cli
 
 # Run
-lhci autorun --upload.target=temporary-public-storage
+lhci autorun --upload.target=filesystem --upload.outputDir=./lighthouse-reports
 ```
 
 ```yaml

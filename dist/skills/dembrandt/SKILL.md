@@ -13,9 +13,6 @@ Routes multi-concern UI/UX tasks through six ordered stages. Each stage loads su
 
 - Multi-concern task ("design review", "audit interface", "build UI") → use this orchestrator
 - Single-concern task ("check my colour palette", "review button states") → go directly to the sub-skill
-- Brand-to-token-to-spec pipeline with a URL or DESIGN.md → use `generate-ui-from-brand` instead
-- Reproducing an existing page rather than designing one → use `rebuild-website-from-measurement` instead
-- Reading the tokens off a live site and nothing more → use `extract-design-from-website` instead
 
 ---
 
@@ -158,6 +155,3 @@ Run only the stages the task needs. An existing product with settled brand and t
 
 ---
 
-## Relationship to `generate-ui-from-brand`
-
-`generate-ui-from-brand` is a token-extraction pipeline: URL or DESIGN.md → tokens → UI spec. It overlaps stages 1–2 of this orchestrator. Use it when you have a brand source and need a concrete spec. Use this orchestrator when you are reviewing or building across the full stack of UX concerns without a specific brand-extraction starting point.
