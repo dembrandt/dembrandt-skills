@@ -10,6 +10,13 @@
 
 Your agent writes the component in seconds. It does not know the modal should be a drawer, or that the grey it picked fails contrast. These skills carry that judgment: what to do, and what breaks otherwise. Works with Claude Code, Cursor, Codex, GitHub Copilot and any agent that reads the Open Agent Skills format.
 
+## Where to get it
+
+- **Any agent:** [skills.sh](https://skills.sh/dembrandt/dembrandt-skills), one command for Claude Code, Cursor, Codex, GitHub Copilot and others
+- **Claude Code:** the dembrandt plugin marketplace, which adds the measuring tool too
+
+Both are set up below.
+
 ## Quick start
 
 ```bash

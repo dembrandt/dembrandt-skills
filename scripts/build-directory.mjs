@@ -8,12 +8,14 @@ fs.mkdirSync(path.join(OUT, '.claude-plugin'), { recursive: true });
 const { mcpServers, ...manifest } = JSON.parse(fs.readFileSync('.claude-plugin/plugin.json', 'utf8'));
 const listing = {
   ...manifest,
+  description: manifest.description.replace(/, plus live token extraction .*/, '.'),
   privacyPolicyUrl: 'https://www.dembrandt.com/privacy',
   supportUrl: 'https://github.com/dembrandt/dembrandt-skills/issues',
   documentationUrl: 'https://www.dembrandt.com/getting-started',
 };
 fs.writeFileSync(path.join(OUT, '.claude-plugin/plugin.json'), JSON.stringify(listing, null, 2) + '\n');
 fs.copyFileSync('.claude-plugin/icon.png', path.join(OUT, '.claude-plugin/icon.png'));
+fs.copyFileSync('.claude-plugin/listing.jpg', path.join(OUT, 'listing.jpg'));
 fs.copyFileSync('LICENSE', path.join(OUT, 'LICENSE'));
 
 const plainFrontmatter = (md) => md.replace(/^---\n([\s\S]*?)\n---\n/, (_, fm) =>
@@ -53,17 +55,11 @@ for (const skill of fs.readdirSync('skills')) {
   }
 }
 
-fs.writeFileSync(path.join(OUT, 'README.md'), `# dembrandt skills
-
-Generated from the repository root by scripts/build-directory.mjs. Do not edit by hand.
-
-${manifest.description}
-
-This copy carries the skills only. The MCP server for live token extraction ships in the dembrandt plugin from the dembrandt marketplace.
-`);
+const skillCount = fs.readdirSync(path.join(OUT, 'skills')).length;
+fs.writeFileSync(path.join(OUT, 'README.md'), fs.readFileSync('.claude-plugin/listing.md', 'utf8').replaceAll('{{skills}}', skillCount));
 
 const textSize = fs.readdirSync(OUT, { recursive: true })
-  .filter((f) => !f.endsWith('.png') && fs.statSync(path.join(OUT, f)).isFile())
+  .filter((f) => !/\.(png|jpg)$/.test(f) && fs.statSync(path.join(OUT, f)).isFile())
   .reduce((sum, f) => sum + fs.statSync(path.join(OUT, f)).size, 0);
 console.log(`Directory copy: ${Math.round(textSize / 1024)} of ${TEXT_LIMIT / 1024} KiB of text.`);
 if (textSize > TEXT_LIMIT) throw new Error('the directory copy is over the text limit');
