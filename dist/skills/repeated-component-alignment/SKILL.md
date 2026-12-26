@@ -218,25 +218,3 @@ Text expands when translated — German and Finnish commonly run 30–40% longer
 When a canvas competes with controls for vertical space, show only the controls that work in the current state and let the others take the same slots in other states. Showing and hiding rows instead resizes the canvas on every state change, which reads as a glitch and moves the thing the user is looking at. Controls disabled in a state are the first to give up their slot.
 
 ---
-
-## Review Checklist
-
-- [ ] Is the repeated component a defined slot model — every instance fills the same slots in the same order?
-- [ ] Are sibling instances equal size via a stretched grid/flex track, not a hard-coded height?
-- [ ] Is the anchor (CTA / price / status / value) pinned — `margin-top: auto` for columns, `margin-left: auto` for rows — so it aligns across instances?
-- [ ] Does exactly one slot absorb length variance, with the rest fixed or clamped?
-- [ ] Do optional slots (badge, label) reserve space or overlay, so they never shift the slots after them?
-- [ ] Does media use a fixed `aspect-ratio` so its size never varies?
-- [ ] Is each image constrained in one dimension, and protected from grid or flex stretch?
-- [ ] Do label/value lists use a fixed label column instead of a flex row with a separator glyph?
-- [ ] Are multi-line slots clamped to a line count and single-line values ellipsised?
-- [ ] Do flex rows that truncate have `min-width: 0` so the text is allowed to shrink?
-- [ ] In a narrow card, does the status stack under the name before the name is shortened or breaks mid-word?
-- [ ] Do all cards change layout together by container width, with the same column count for short and long content?
-- [ ] Is the full value recoverable (title/tooltip/reveal) wherever text is truncated?
-- [ ] Is the tooltip applied only when the text actually overflows?
-- [ ] Do content authors have target lengths, so truncation is a safety net rather than the norm?
-- [ ] Have slots been checked against the longest-translating locale, not just the source language?
-- [ ] Where a cell swaps controls by state, does every state fill the same fixed-width slot?
-- [ ] Is a toolbar's primary action pinned to a non-wrapping row edge, with no conditional or variable-width sibling before it?
-- [ ] Does the control area keep the same height in every state, with state-specific controls sharing slots?

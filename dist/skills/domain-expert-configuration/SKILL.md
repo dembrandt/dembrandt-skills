@@ -148,17 +148,3 @@ When a model turns free text into a configuration, show its reading as the same 
 Prose forces a re-prompt to fix one number. A marked field makes it one gesture.
 
 ---
-
-## Review Checklist
-
-- [ ] Does every parameter label use domain language, not technical language?
-- [ ] Are parameters grouped by the domain concept they control, not by type or alphabetically?
-- [ ] Does every parameter have a visible default value?
-- [ ] Is there a "reset to default" action for individual parameters?
-- [ ] Do all numerical inputs show their unit adjacent to the field?
-- [ ] Are input types matched to domain semantics (toggle for binary, select for named options)?
-- [ ] Are advanced parameters hidden by default behind a disclosure control?
-- [ ] Is the distinction between saved configuration and session overrides explicit?
-- [ ] Is validation shown inline in domain language?
-- [ ] Are parameter interactions (conflicts, dependencies) explained in the UI?
-- [ ] Are model-inferred values shown as marked, editable fields, with selection and counts done in code?

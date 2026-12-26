@@ -106,23 +106,3 @@ Where one login opens several tools, "where am I?" gains two answers the user ne
 **Whose data.** In a multi-tenant or multi-customer tool the active tenant is named permanently, and repeated in the confirmation of anything destructive. Name it as a label; do not encode it as a colour or theme, which breaks the brand and makes contrast unpredictable. Colour is reserved for the environment cue above, where confusing production with staging has a real cost.
 
 **What permissions.** Internal users benefit from seeing the role they are operating under — it explains why an action is missing, and it makes an over-privileged session visible to the person holding it. Show the role in the shell, and prefer disabled-with-reason over silently hidden for actions the user's role blocks ([[nielsen-usability-heuristics]]). Customer-facing products should not surface roles this way; there, absence is the cleaner answer.
-
-## Review Checklist
-
-- [ ] Can the user always identify which section or record they are currently editing?
-- [ ] Are colour regions or borders used consistently to separate distinct contexts?
-- [ ] Do breadcrumbs start at the second level, from the parent's navigation name, with no generic home crumb?
-- [ ] Do action confirmation dialogs state the scope of what will be affected?
-- [ ] When acting on behalf of another account, is there a persistent, unmissable indicator naming who, plus an always-visible exit?
-- [ ] Do internal/back-office tools carry a persistent visual cue that distinguishes them from the customer-facing app (and staging from production)?
-- [ ] When a scope control is hidden in settings, is the active scope still shown read-only in the chrome?
-- [ ] Does the logged-out state mount only the login view, with no shell behind a blur or modal?
-- [ ] Is identifying data pseudonymised before it reaches an external model or service?
-- [ ] Does the sign-in page say what is inside, in general words on one framed surface beside the form?
-- [ ] When an identity provider hosts sign-in, does the product's own entry page carry one button and no credential fields?
-- [ ] Do auth screens feel fully on-brand, and does the login URL sit in the customer's own domain/subdomain with a shallow, legible path?
-- [ ] Are section titles written in user vocabulary, naming the active entity where relevant?
-- [ ] Is global search available when the content structure is too large to browse?
-- [ ] Where several tools share one login and one look, is the current application named persistently?
-- [ ] Is the active tenant named as a label rather than encoded as a colour or theme?
-- [ ] In internal tools, is the user's role visible — and are blocked actions disabled with a reason rather than silently absent?

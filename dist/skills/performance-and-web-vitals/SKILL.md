@@ -219,17 +219,3 @@ lhci autorun --upload.target=temporary-public-storage
 ```
 
 ---
-
-## Review Checklist
-
-- [ ] Lighthouse performance score ≥ 90
-- [ ] Lighthouse accessibility score = 100
-- [ ] LCP ≤ 2.5s — LCP image preloaded, no `loading="lazy"` on it
-- [ ] CLS ≤ 0.1 — all images have `width` and `height`, no layout-shifting animations
-- [ ] INP ≤ 200ms — no heavy synchronous JS on main thread
-- [ ] Images served as WebP or AVIF with correct dimensions
-- [ ] `loading="lazy"` on all below-fold images
-- [ ] Web fonts use `font-display: swap` or `optional`
-- [ ] Non-critical JS loaded with `defer` or `async`
-- [ ] Widgets that open only from a trigger load on hover, focus or press, not with the page
-- [ ] Lighthouse CI configured to catch regressions in deployment pipeline

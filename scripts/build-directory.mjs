@@ -32,6 +32,10 @@ const noInstalls = (md) => md
     'Mirror it with wget in recursive mode: three levels deep, page requisites included, links converted for local viewing.\n')
   .replace(/\bnpx (-y )?/g, '');
 
+// The checklists restate the rules above them; the directory refuses more than 500 KiB of text.
+const TEXT_LIMIT = 500 * 1024;
+const noChecklist = (md) => md.replace(/^## Review Checklist\n[\s\S]*?(?=^## |(?![\s\S]))/m, (list) => (list.includes('- [ ]') ? '' : list)).trimEnd() + '\n';
+
 const MCP_SETUP = /mcpServers|install-browser/;
 const FETCH_COMMAND = /^(wget|curl) /m;
 
@@ -40,7 +44,7 @@ for (const skill of fs.readdirSync('skills')) {
   for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.md'))) {
     const md = fs.readFileSync(path.join(dir, file), 'utf8');
     fs.mkdirSync(path.join(OUT, dir), { recursive: true });
-    const out = noInstalls(file === 'SKILL.md' ? plainFrontmatter(md) : md);
+    const out = noChecklist(noInstalls(file === 'SKILL.md' ? plainFrontmatter(md) : md));
     if (INSTALLS.test(out)) throw new Error(`${dir}/${file}: install command left in the directory copy`);
     if (MCP_SETUP.test(out)) throw new Error(`${dir}/${file}: MCP server setup left in the directory copy`);
     if (FETCH_COMMAND.test(out)) throw new Error(`${dir}/${file}: download command left in the directory copy`);
@@ -57,3 +61,9 @@ ${manifest.description}
 
 This copy carries the skills only. The MCP server for live token extraction ships in the dembrandt plugin from the dembrandt marketplace.
 `);
+
+const textSize = fs.readdirSync(OUT, { recursive: true })
+  .filter((f) => !f.endsWith('.png') && fs.statSync(path.join(OUT, f)).isFile())
+  .reduce((sum, f) => sum + fs.statSync(path.join(OUT, f)).size, 0);
+console.log(`Directory copy: ${Math.round(textSize / 1024)} of ${TEXT_LIMIT / 1024} KiB of text.`);
+if (textSize > TEXT_LIMIT) throw new Error('the directory copy is over the text limit');

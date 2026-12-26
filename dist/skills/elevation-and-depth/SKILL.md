@@ -104,18 +104,6 @@ Shadows are less visible on dark backgrounds. On dark surfaces, compensate with:
 - Adding a subtle border (`1px solid rgba(255,255,255,0.08)`) to define card edges
 - Increasing the elevation level by one step for the same perceived depth
 
-## Review Checklist
-
-- [ ] Is there a defined elevation scale as design tokens (not one-off shadow values per component)?
-- [ ] Does each elevated element use the correct level for its role (card ≠ modal)?
-- [ ] Are shadows light and diffuse, avoiding heavy black (#000) defaults?
-- [ ] For white cards on light backgrounds, is the shadow paired with a 1px border for better definition?
-- [ ] Is border-radius consistent across all button variants?
-- [ ] Do shadows feel subtle and diffuse rather than heavy and dark?
-- [ ] On dark surfaces, are card/panel edges visible through border or adjusted shadow?
-- [ ] Is elevation used to communicate layering — not just decoration?
-- [ ] If gradients are used, are they subtle (2–5% lightness change) and used to reinforce the lighting/elevation metaphor?
-
 ## Common Anti-Patterns
 
 | Anti-pattern | Problem | Fix |

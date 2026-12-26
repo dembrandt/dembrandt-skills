@@ -389,38 +389,3 @@ A repeated glyph, such as a list check mark, comes from one shared component, so
 ## A Bordered Component Stands Alone
 
 Before placing a component inside a card, check whether it already draws its own border, radius and background at the size in use. If it does, do not wrap it; two borders a few pixels apart look like a rendering fault. Use size variants as intended: the page-level size alone on a page, the compact size inside a table or list.
-
-## Review Checklist
-
-- [ ] Do buttons and inputs on the same form share the same height?
-- [ ] Is that height set explicitly rather than left to add up from padding, line-height and border?
-- [ ] Does every boxed control type exist at every step of the height scale, with no height written at a call site?
-- [ ] Do all controls in a row come from one shared class, rather than repeating the same values?
-- [ ] Does that class sit in the component layer and use longhand properties, so instance utilities still win?
-- [ ] Does it reference the existing radius, height and spacing tokens rather than copying their values?
-- [ ] Does every child of a control (avatar, label, icon) sit in the same content slot height?
-- [ ] Is every state defined on that class, so a new hover or focus ring cannot land on one sibling only?
-- [ ] Were the heights measured with the real stylesheet at more than one viewport, rather than reasoned about?
-- [ ] Do all bordered components use at most two border-width options (e.g., 1px and 4px)?
-- [ ] Does focus state look identical across all focusable components?
-- [ ] Does error state look identical across all components that can have errors?
-- [ ] Is there a single interaction language — one hover response, one active/pressed response, one focus ring, one motion signature — reused across the product, rather than 3–4 competing patterns?
-- [ ] Are all radius values derived from the same base token — not set independently per component?
-- [ ] Do pills and tags use `--radius-full` consistently?
-- [ ] Can a button, badge, and input be told apart from appearance alone (squint test) — with non-interactive elements carrying no hover response or pointer cursor?
-- [ ] Is gradient usage (if any) consistent across all button variants?
-- [ ] Before building a new component, was the existing library (and codebase) checked for one that fits as-is, or a one-off that could be generalised with a small change, rather than cloning?
-- [ ] Could a new component be added to the library using only existing tokens?
-- [ ] Are inline labels, statuses, code tokens, keyboard hints, and metrics separate components — not variants of a generic Badge?
-- [ ] Do chip/badge components use `em`-relative sizing so they scale with their text context?
-- [ ] Is chip colour defined in CSS classes (not inline props) so light/dark lives in one place?
-- [ ] On rows mixing text, badges, and icons, does everything share one type size and centre line?
-- [ ] Are status/traffic-light indicators vertically centred against their label?
-- [ ] Do small components avoid stacked/nested borders (boxed-in look)?
-- [ ] Do small components carry at most one icon?
-- [ ] Has card-in-card-in-card nesting been flattened in favour of spacing and hierarchy?
-- [ ] Is a repeated glyph drawn from one shared component rather than styled per page?
-- [ ] Does a component that draws its own border stand outside cards, at the size variant meant for its context?
-- [ ] Does a control after inline text set an inline display, so it stays on the value's line?
-- [ ] Is a layered library theme restyled from one token stylesheet ordered after it and before any utilities, with no `!important` or per-instance overrides?
-- [ ] Does a new view reuse the state marks and icons the product already uses, with none invented locally?

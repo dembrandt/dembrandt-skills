@@ -138,16 +138,3 @@ Coordinated views can trigger expensive re-renders if not carefully managed.
 - For canvas- or WebGL-rendered views, avoid re-creating elements on each highlight — update style properties on the existing ones instead
 
 ---
-
-## Review Checklist
-
-- [ ] Is selection state shared between views via a single store — not duplicated?
-- [ ] Does clicking a row highlight the corresponding visual element, and vice versa?
-- [ ] Does clicking a visual element scroll the table to the corresponding row?
-- [ ] Are colour assignments identical in both views, defined from a single source?
-- [ ] Is the shared legend shown once, not duplicated per view?
-- [ ] Are visual-specific controls (zoom, transparency, layer toggle) in the visual panel, not the table?
-- [ ] Does any analysis or summary panel sit beside the data, non-modal, with the page still scrollable?
-- [ ] Are hover highlight and click selection visually distinct states?
-- [ ] On mobile, is there a clear way to switch between views?
-- [ ] Are hover events debounced to avoid unnecessary re-renders?

@@ -99,13 +99,3 @@ Each fixed layer removes space from the content area and adds visual complexity.
 - 1 floating action button or contextual overlay
 
 A fixed header + fixed bottom toolbar + floating button + sticky sidebar + sticky table header all simultaneously is too many layers. Consolidate where possible.
-
-## Review Checklist
-
-- [ ] Is `sticky` used for section-scoped elements and `fixed` only for truly global UI?
-- [ ] Does the fixed header compensate for its height with body padding?
-- [ ] Does the bottom toolbar respect `env(safe-area-inset-bottom)` on mobile?
-- [ ] Are all z-index values defined as named tokens, not arbitrary numbers?
-- [ ] Does every menu, select and tooltip open above the dialog it was opened from?
-- [ ] Is the total number of simultaneous fixed layers minimal — header + one bottom element maximum in most cases?
-- [ ] Does content scrolling behind a fixed element not visually bleed through (background + shadow on the fixed element)?

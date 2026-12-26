@@ -199,24 +199,6 @@ Premium UIs avoid pure black shadows. Use a very dark, desaturated brand hue.
 }
 ```
 
-## Review Checklist
-
-- [ ] Are hover and active colours derived from the base by lightness adjustment, not chosen independently?
-- [ ] Are neutral greys tinted with the brand hue rather than using generic `#666` / `#eee`?
-- [ ] Is saturation reduced progressively as lightness increases in the grey scale?
-- [ ] Is pure black (#000000) on pure white (#FFFFFF) avoided in favor of near-blacks (e.g., #222) and off-whites (e.g., #EEE)?
-- [ ] Are status colours (Success, Warning, Error) visually weighted to match the brand primary?
-- [ ] Is every brand colour, accents included, clearly distinct from success, warning and error, or kept off badges, pills and figures?
-- [ ] With a red, orange or green brand, is the interface mostly greyscale, with the brand colour on at most the primary button and no look-alike status or delete button beside it?
-- [ ] Does each brand colour have at minimum: subtle, base, hover, active variants?
-- [ ] Does every colour carry a role (surface, text, link, accent), including the off-white for cards and hairlines?
-- [ ] Are semantic colours aligned in Saturation and Lightness to create a cohesive visual weight?
-- [ ] Does brand-coloured text use a darker text step of the accent, measured on every surface it sits on (4.5:1 body, 3:1 large text and UI)?
-- [ ] Is there a dedicated `--color-focus` token that meets accessibility contrast requirements?
-- [ ] Are selection, overlay, and shadow colours derived from the brand hue rather than generic black/grey?
-- [ ] Are disabled states neutral grey, apart from the faded button for the next step of the journey?
-- [ ] Does the link colour have a distinct `visited` state derived algorithmically?
-
 ## Common Anti-Patterns
 
 | Anti-pattern | Problem | Fix |

@@ -150,19 +150,3 @@ Most brand work does not land on a clean codebase. It lands on an estate that in
 Two things make this tractable. First, **the shape language is the last thing to arrive, not the first.** A legacy application can carry the brand convincingly with nothing but the right logo, the brand hue, and the typeface; matching radius and icon style is rung 3 work and usually never worth it there. Second, **decide per application how far up the ladder it goes** — identity, chrome, tokens, components — rather than treating anything short of a rewrite as failure. The ladder and the per-application decision live in [[layout-paradigms-and-consistency]].
 
 Where an old application does have variables — a Bootstrap or Sass build usually does — mapping brand colour and typeface onto them buys most of the perceived coherence for a fraction of the work. What you are buying is recognition, not fidelity: the user should know whose software this is within a second of it loading.
-
-## Review Checklist
-
-- [ ] Does the border-radius token match the brand's shape language (logo, illustrations, photography)?
-- [ ] Is the same radius logic applied to buttons, inputs, and cards?
-- [ ] Does the typeface tone match the overall brand personality?
-- [ ] Is a single icon library used consistently throughout?
-- [ ] Do icons match the brand in stroke weight (thin for refined, bold for accessible)?
-- [ ] Are rounded icon corners used for friendly brands and sharp corners for technical brands?
-- [ ] Are standard concepts (settings, profile, search, delete, notifications) using the conventional icon rather than an invented one?
-- [ ] Are icons used only where recognition pays off — not sprinkled on every label as decoration?
-- [ ] Do meaning-bearing marks use shipped icons, with unicode kept to scaffolding, and a drawn shape where a strong mark needs proportions the icon set lacks?
-- [ ] Are verb icons reserved for actions, never used as type markers?
-- [ ] Is the icon set version pinned, and does each concept use one glyph across the family?
-- [ ] Is the border-radius adjusted for surface size (e.g., larger for modals, tighter 2-8px for wells/backgrounds)?
-- [ ] Is there no visual contradiction between typeface style and shape choices (e.g. rounded type + sharp cards)?

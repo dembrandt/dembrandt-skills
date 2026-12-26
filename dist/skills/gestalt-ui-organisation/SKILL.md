@@ -79,21 +79,6 @@ The eye follows smooth paths and lines.
 - Avoid breaking alignment within a logical group
 - Grid-aligned layouts reinforce groupings through shared axis continuity
 
-## Review Checklist
-
-When reviewing a UI layout for Gestalt compliance:
-
-- [ ] Can a new user identify which controls belong together without reading labels?
-- [ ] Is proximity used as the primary grouping signal (not only borders/lines)?
-- [ ] Do visually similar elements share a functional purpose?
-- [ ] Are unrelated groups separated by meaningful whitespace?
-- [ ] Does each card hold one subject under one heading, with no orphan cell left in its grid?
-- [ ] Does the result of a click appear near the click, in the same place on every view?
-- [ ] Have unnecessary divider lines been removed in favour of whitespace (with spacing added to compensate)?
-- [ ] Does visual hierarchy match interaction hierarchy (primary > secondary > tertiary)?
-- [ ] Are destructive or irreversible actions visually distinct from constructive ones?
-- [ ] Is the figure/ground contrast sufficient for all interactive elements?
-
 ## Common Anti-Patterns
 
 | Anti-pattern | Problem | Fix |

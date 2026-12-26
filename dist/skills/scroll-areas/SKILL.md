@@ -67,13 +67,3 @@ Users must be able to tell a region is scrollable before they attempt to scroll 
 - On touch, a partial item at the edge is the primary affordance — ensure the container does not have `overflow: hidden` on the trailing edge
 
 Neither cue is reliable: overlay scrollbars (macOS, touch) appear only while scrolling, and a clipped item signals more only when the cut lands mid-item. **Give every nested scroll region an edge cue**: a shadow or fade shown only at an edge with hidden content. Gradients with `background-attachment: local` over shadows with `scroll` do this in pure CSS, but opaque row backgrounds cover them; there, fade the content with `mask-image`.
-
-## Review Checklist
-
-- [ ] Is every inner scroll area genuinely necessary, or can the layout be restructured to use page scroll?
-- [ ] Does every scroll container scroll on one axis only, apart from pinned data tables and canvases?
-- [ ] Is `overflow: auto` (two-axis) avoided on all other scroll containers?
-- [ ] Is scroll always user-initiated — no hijacking, no forced auto-scroll — apart from the on-load exceptions above?
-- [ ] Is the scrollable region visually apparent (partial content, visible scrollbar)?
-- [ ] Does each nested scroll region show a shadow or fade at an edge only while content is hidden behind it?
-- [ ] On touch devices, does scroll use native momentum, with no JS scroll emulation?

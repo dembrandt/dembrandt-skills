@@ -79,16 +79,3 @@ Global controls typically use a **compact dropdown** — clicking the label open
 ## Never Distort a Flag
 
 To fit a flag into a round or square icon, crop it or use artwork drawn for that shape. Give the icon box explicit equal width and height so no border, line-height or flex container can resize one axis; check rendered width and height separately.
-
-## Review Checklist
-
-- [ ] Are global controls placed consistently in one location across all pages?
-- [ ] Is the typography smaller and more muted than primary navigation?
-- [ ] Does the control show the current value as its label, for language the language itself, listed by endonym?
-- [ ] Are what-is-shown controls (region, tenant) grouped apart from how-it-is-shown preferences, and the preferences laid out in a row?
-- [ ] Do links and region switches keep the current language?
-- [ ] Is a persisted preference synced across tabs, and does it gate the first fetch that depends on it?
-- [ ] Is the dropdown or popover compact and keyboard-navigable?
-- [ ] Are global controls separated from user account settings?
-- [ ] On mobile, are global controls accessible without being prominent? (Often moved to a menu or footer on small screens)
-- [ ] Are flags cropped or shape-specific, in boxes with explicit equal sides, never scaled non-uniformly?

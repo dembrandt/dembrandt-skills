@@ -98,23 +98,3 @@ A sidebar that collapses to an icon rail gives the content column back the expan
 On a phone-width viewport (below about 768px) the sidebar is not narrowed, it is gone, and a drawer takes its place ([[modal-and-overlay-patterns]]). The drawer is the same sidebar — same logo row, same items in the same order, same footer — so the user keeps one mental model across devices ([[responsive-paradigms]]). What changes is the entry: a floating trigger in the bottom corner, inside the safe-area insets so a home indicator never covers it. The drawer scrims the page, locks body scroll, and closes itself on navigation; a drawer that stays open after a tap has made the user do the closing.
 
 Active state is a background shift plus weight, never colour alone ([[status-colors-and-errors]]). A dark rail inside a light app is fine, and common, but it needs its own surface tokens — base, raised, sunken — rather than borrowing the content area's ([[surface-separation]]).
-
-## Review Checklist
-
-- [ ] Is the shell in the same position, with the same behaviour and wording, across every application in the estate?
-- [ ] Where it is reduced, is the reduction justified by the entry path rather than by one app's taste?
-- [ ] Does a return affordance name its destination rather than saying "back"?
-- [ ] Does every control sit at the right level: estate-scope in the shell, app-scope in the app's own nav?
-- [ ] Does the launcher list exactly the tools this user can actually open?
-- [ ] Is the current tenant stated as a label rather than applied as a theme?
-- [ ] Is the environment (production / staging) unmistakable?
-- [ ] In a heavy tool, does the status bar carry ambient state — and stay quiet?
-- [ ] In a sidebar app, are estate-level controls in a pinned footer, ordered scope → preferences → identity?
-- [ ] Is the logo a link home, swapped per theme rather than inverted?
-- [ ] Is the active item marked by background and weight, not colour alone?
-- [ ] Collapsed to a rail, does every item still read from its icon, with its label kept for screen readers?
-- [ ] Does the collapse preference persist across reloads and tabs, and start collapsed only on narrow viewports?
-- [ ] On a phone, is the drawer the same sidebar, opened from a safe-area-aware trigger, and does it close on navigation?
-- [ ] Are sign-in-gated items shown with a quiet mark, and role-gated items removed?
-- [ ] Does the account menu hold only account actions, each row with hover feedback?
-- [ ] Are sibling tools linked directly from a navigation group, with one external mark on the group heading?

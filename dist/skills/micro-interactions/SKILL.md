@@ -217,18 +217,3 @@ Micro-interactions are seasoning, not the meal.
 **Ask for each interaction:** does this make the result clearer, or just more visually busy? If the answer is the latter, remove it.
 
 ---
-
-## Review Checklist
-
-- [ ] **Sacred Rule:** Do buttons keep their size and place during hover and click, with movement only where the product is playful enough for it?
-- [ ] Does each micro-interaction confirm an action, reward a milestone, or aid understanding?
-- [ ] Is the duration 200–600ms — not instant, not slow enough to feel like waiting?
-- [ ] Does motion reference natural physics (spring, ease-out, overshoot) rather than linear timing?
-- [ ] Is the animation non-blocking — the user can continue immediately?
-- [ ] Is `prefers-reduced-motion` respected by script-driven and library animations too, not only CSS?
-- [ ] Does every drag or swipe end and reset on `pointercancel`, not only on `pointerup`?
-- [ ] Do prices, balances and totals show the right value from the first frame, with count-up kept to milestones and promotional figures?
-- [ ] Are high-effort celebrations (confetti, bloom effects) reserved for genuine milestones?
-- [ ] Do animated icons clearly communicate the state change they represent?
-- [ ] Does the toggle/switch use a spring easing curve, not linear?
-- [ ] Are remote changes (outside focal area) highlighted with a brief, non-looping animation to guide the eye?

@@ -101,15 +101,3 @@ Dark mode is not just inverting colours. Common mistakes:
 ```
 
 ---
-
-## Review Checklist
-
-- [ ] Is the color mode choice deliberate and based on brand tone and use context?
-- [ ] If combined mode: does `prefers-color-scheme` set the default?
-- [ ] If a theme selector is built: is it placed in a low-profile but accessible location?
-- [ ] In dark mode: are surfaces differentiated by lightness steps, not just shadows?
-- [ ] In dark mode: do surface and border tokens share the base surface's hue, with no parallel set of hand-picked dark hexes?
-- [ ] In dark mode: is brand colour slightly desaturated to avoid visual aggression?
-- [ ] Are all text/background contrast ratios verified in both modes (WCAG 2.2 AA)?
-- [ ] Is font weight increased by one step for reversed text (light-on-dark) to maintain optical legibility?
-- [ ] Is pure black (#000000) avoided as a dark mode base surface?

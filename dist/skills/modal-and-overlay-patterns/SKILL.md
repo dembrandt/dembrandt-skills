@@ -278,28 +278,3 @@ Confirmation dialogs for destructive actions must name the item and consequence.
 A tooltip on one cell of a flush group opens clear of the whole group. When cells sit flush in a grid, treemap or segmented mark, position each cell's tooltip above or beside the entire group, never over a sibling: a tooltip anchored to a bottom-row cell hides the row the reader is about to point at. Make the tooltip ignore the pointer so moving to the neighbour opens the next one.
 
 ---
-
-## Review Checklist
-
-- [ ] Is the correct overlay type chosen for the task (tooltip / popover / menu / bottom sheet / drawer / modal)?
-- [ ] Is a modal avoided when a drawer or inline pattern would suffice?
-- [ ] Does the modal/drawer have a visible title, body, and clear action buttons?
-- [ ] Does a long menu or select stay on screen, scroll inside itself, show that there is more, and offer search past 8–10 items?
-- [ ] Does overflow content scroll within the body — with the header and footer fixed?
-- [ ] Does Escape cancel every dialog, destructive ones included, and is click-outside disabled for those?
-- [ ] Does focus start on Cancel or the text field in a destructive dialog, so a reflexive Enter deletes nothing?
-- [ ] Does focus move into the overlay on open, and return to the trigger on close?
-- [ ] Is focus trapped in overlays that block the page, and free to leave the ones that do not?
-- [ ] Is `role="dialog"` with `aria-labelledby` set correctly, and `aria-modal="true"` only where the page is blocked?
-- [ ] Does the destructive confirm dialog name the item and describe the consequence?
-- [ ] Is the destructive button labelled explicitly (not "OK" or "Confirm")?
-- [ ] Are stacked modals avoided?
-- [ ] Is no custom UI designed around `beforeunload`?
-- [ ] On mobile, are modals replaced with bottom sheets?
-- [ ] Does a full-screen menu escape any `backdrop-filter`, `filter` or `transform` ancestor, lock scroll, manage focus and close on Escape and on resize past its breakpoint?
-- [ ] Lightbox: does the click/pan model follow pointer type, with `+`/`−` buttons and keys beside the gestures?
-- [ ] Lightbox: does the cursor say zoom-in / zoom-out, and does a pan never toggle zoom on release?
-- [ ] Lightbox: does zoom reset on page change, and is the current scale exposed to screen readers?
-- [ ] Lightbox: do the tools sit clear of the image or deliberately on it, never half over its edge, at the screen edges and inside the safe-area insets on a phone?
-- [ ] Do tooltips on flush cells open outside the group and let the pointer pass to the neighbour?
-- [ ] Do all overlays share one shell (surface, border, radius, shadow scale) and one footer order?

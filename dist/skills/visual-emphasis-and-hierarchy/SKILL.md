@@ -163,25 +163,6 @@ The line under a verdict word says what the word does not: how much, how many, s
 
 In an app or product page header (the title area above a list, a record or a settings page) use one style for the heading and one for the text under it; a status badge or key figure keeps its own style. Each extra style, a larger subtitle, a coloured tagline, a second grey, asks the reader to rank facts the content does not rank, so facts of equal weight share one size, weight and colour. Keep the heading short enough to wrap cleanly; terms that must appear with it, such as names a reader searches for, go on a line directly below the heading, inside the header, in the body style. A disclaimer or notes box in the header uses one text colour: two greys in one box read as a mistake, not as hierarchy. Editorial and marketing heroes are different: they use the eyebrow, heading, ingress and body roles of the Editorial Hierarchy in [[modular-scale-typography]]. Either way the header stays inside that skill's four steps per view.
 
-## Review Checklist
-
-- [ ] Is there at most one primary (filled, brand-coloured) button per section?
-- [ ] On a multi-step screen, does each step have exactly one primary, with per-row and header actions demoted?
-- [ ] Is the primary action framed by enough whitespace to stand out from surrounding content?
-- [ ] Are secondary and tertiary actions visually recessive compared to the primary?
-- [ ] Is the most important content positioned highest and/or largest?
-- [ ] Are size differences between hierarchy levels perceptible, not just 1–2px?
-- [ ] Is brand colour used sparingly enough that it retains its emphasis signal?
-- [ ] Are destructive actions visually distinct and separated from constructive actions?
-- [ ] Do all buttons, links, and interactive elements use `cursor: pointer`?
-- [ ] Does each bolded run read as a claim on its own, 2 to 5 words, at most one per paragraph?
-- [ ] Is text overlaid on images easily legible (using shadows, tints, or smart image selection)?
-- [ ] Is a hero composed around its photo's subject, with the text in the content column on a known colour?
-- [ ] Over a photo of people, does the text start below a face-safe line that holds at every width?
-- [ ] Do text plates appear on every overlaid text or none, with top and bottom gaps equal as measured from the ink?
-- [ ] Does every caption under a verdict add a number or detail, or stay empty with its slot kept?
-- [ ] Does each app or product page header use one heading style and one body style, with one text colour per notes box?
-
 ## Common Anti-Patterns
 
 | Anti-pattern | Problem | Fix |

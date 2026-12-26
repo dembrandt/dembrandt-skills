@@ -391,40 +391,6 @@ If a design system fluidizes several small steps anyway (`text-fluid-xs`, `text-
 
 Hints, metadata, captions and HUD labels are read too, so they default to the same 16px as body copy. Build hierarchy with weight, colour and spacing first and go down the scale only when those are spent; secondary text never drops below 14px. Each step below base is a deliberate exception, not the default for anything called secondary.
 
-## Review Checklist
-
-- [ ] Are all font sizes derived from a single base + ratio?
-- [ ] Is the base size 16px or larger?
-- [ ] Is 14px used only for secondary/metadata text, never for body copy?
-- [ ] Is nothing below 14px used, apart from 12px eyebrows and words inside marks?
-- [ ] Counting distinct sub-16px text roles on a screen, are there only a few (≤3) and all from the secondary whitelist — never reading content?
-- [ ] Is body letter-spacing 0, with uppercase-label tracking capped at `0.04em` and used only when air is needed?
-- [ ] Does light-on-dark text use a slightly heavier cut to compensate for halation?
-- [ ] Are gaps around all-caps labels balanced by the visible glyphs, not by the line box?
-- [ ] Is monospace scoped to technical content, never used as a default or with uppercase?
-- [ ] Is there at least 3–4 distinct steps between body text and the largest heading?
-- [ ] Are adjacent steps (e.g. body vs. label) different enough to be distinguishable at a glance?
-- [ ] Are font size tokens named by role (`--text-body`, `--text-h1`) or step (`--text-base`, `--text-2xl`), not by raw pixel value?
-- [ ] Does the chosen ratio suit the UI density? (tight ratio for data-heavy UIs, wider ratio for marketing)
-- [ ] Is body text line length between 45–75 characters?
-- [ ] Does every text slot have a minimum width, below which its neighbours move instead of the text shrinking?
-- [ ] Does any supporting text beside a title wrap, or strand a word on its own line? Shorten it, step it down the scale, or give it room; never leave it.
-- [ ] Is `text-wrap: balance` set once, for headings and short-copy classes, and off body copy?
-- [ ] Are legends, axis labels and chip text written as labels rather than sentences?
-- [ ] Where text still does not fit after shortening, has the column count at that breakpoint been reconsidered, rather than the text squeezed further?
-- [ ] Where a label and its explanation stack in one slot, do they differ in weight and ink rather than being two identical grey lines?
-- [ ] Is truncation used only on identifiers, never on an explanation whose meaning is in the part being cut?
-- [ ] Does body line-height scale with the measure (≈1.4 narrow → ≈1.6+ wide), staying ≥1.4 and leaving 1.5 override headroom for WCAG 1.4.12?
-- [ ] Is heading leading tightened (≈1.1–1.25) as size grows, so large type still reads as one unit?
-- [ ] Is line-clamping used to keep grid/card layouts consistent?
-- [ ] Does clamped text keep a path to the full content (`title`/tooltip or detail view), and is must-read content never clamped?
-- [ ] If fluid type (`clamp()`) is used, is it applied only to the top of the scale, with a `rem`-based preferred term so zoom still works?
-- [ ] If two adjacent steps are both fluid (e.g. `xs`/`sm`), do they stay visibly distinct across the whole viewport range, not just at the MIN/MAX extremes?
-- [ ] Are editorial roles like pre-titles and lead text used to improve scannability?
-- [ ] Are headings differentiated by more than just size (e.g., color, case, spacing)?
-- [ ] Is the heading hierarchy limited to H1–H3 per view where possible?
-- [ ] Is reading text, including hints and metadata, 16px by default, with hierarchy carried by weight and colour before size, and nothing below 14px?
-
 ## Common Anti-Patterns
 
 | Anti-pattern | Problem | Fix |

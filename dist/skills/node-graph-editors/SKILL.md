@@ -42,19 +42,3 @@ A tool where people build something over days keeps a version history. With one,
 Every drag has an equivalent without dragging, by click and by keyboard: choose an outlet, then choose the target node or "Add step". Where nodes can be placed by hand, a selected node also moves with the arrow keys, or by choosing Move and clicking where it goes. WCAG 2.2 AA requires the single-pointer alternative ([[wcag-accessibility]]).
 
 ---
-
-## Review Checklist
-
-- [ ] Is every outlet labelled in text where it is grabbed, with space reserved for the label?
-- [ ] In a control flow, does every terminal node say "End" where other nodes have an outlet?
-- [ ] Is every behaviour-deciding field marked explicitly, not inferred from layout position?
-- [ ] Is every pointer drawn as a badge on its target, with an action to change it?
-- [ ] Does every frame around a sub-flow have exactly one marked entry and one marked exit?
-- [ ] Is a nested flow edited in its own view, unless all of it fits readably in the parent, its frame holds still during a drag and crossing connections are visibly refused?
-- [ ] Does every level show a summary of the levels above and below it?
-- [ ] Does a connection dropped on empty canvas get a visible response?
-- [ ] Does one create gesture produce a valid element, companion records included?
-- [ ] Does every delete have undo, and does one that takes a filled companion name what went with it, or confirm first where there is no version history?
-- [ ] Can every connection and node be created and moved without dragging, by click and by keyboard?
-
-See also [[coordinated-data-views]] for a canvas shown beside a table, and [[information-architecture]] for keeping the UI a mirror of the data model.

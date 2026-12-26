@@ -187,25 +187,3 @@ Choose the container by the content's weight: **accordion/expandable** for inlin
 Change over time and difference across peers are two questions. Give each its own vocabulary and never put both under one word on one card: a header that says "heavy drift" for peers against each other, over rows that say "drift: 3 changes" for each against its own past, cannot be read.
 
 ---
-
-## Review Checklist
-
-- [ ] Are entity names derived from user vocabulary, not system terminology?
-- [ ] Is the same name used consistently across every surface (nav, breadcrumb, dialog, error)?
-- [ ] Does the UI hierarchy reflect the data model hierarchy?
-- [ ] Are data state transitions (draft → published, pending → paid) clearly visible and labelled?
-- [ ] Does every action communicate its scope before the user commits?
-- [ ] Do all irreversible or wide-scope actions have a confirm dialog?
-- [ ] Does the confirm dialog name the specific entity and list consequences?
-- [ ] Is the destructive action in the confirm dialog labelled with the action, not "OK"?
-- [ ] Is Cancel the default focus in confirm dialogs?
-- [ ] Is primary navigation grouped by user goal, not product feature?
-- [ ] Does every destination appear in the navigation exactly once, under one name?
-- [ ] Does each navigation level follow a single grouping principle?
-- [ ] Did the last items added to the navigation extend an existing group rather than open a catch-all?
-- [ ] Is global search available for products with more than 3 navigation levels?
-- [ ] Does the product logo link back to the landing page or primary dashboard?
-- [ ] Is the primary header and global navigation consistent across all views, regardless of depth?
-- [ ] Are breadcrumbs left off top-level pages and shown from the second level down?
-- [ ] Does each link name what the reader finds on arrival, with no filler words such as details or view?
-- [ ] Where a view compares both over time and across peers, does each axis have its own words?

@@ -137,17 +137,3 @@ When an operation affects many items (batch assign, mass status update), the fee
 Never silently complete a bulk operation with no feedback — the expert needs to confirm their action took effect.
 
 ---
-
-## Review Checklist
-
-- [ ] Is the information density appropriate for trained daily users (compact rows, inline status)?
-- [ ] Does the layout reflect the workflow sequence (left-to-right or top-to-bottom task flow)?
-- [ ] Can the user tell where they are, what an action will do and what comes next without leaving the view?
-- [ ] Are filters, view modes, and open panels persisted across sessions?
-- [ ] Is hierarchical data shown in place, not on separate pages: accordions when the parent is the unit, group-header rows when the line is?
-- [ ] Are per-row inclusion controls always visible, not hidden on hover?
-- [ ] Are status indicators always visible without interaction?
-- [ ] On a shared axis, does each per-resource reading sit inside its own band, not in the shared header?
-- [ ] Are workflow-state filters separated from transient search filters?
-- [ ] Are common actions accessible via keyboard?
-- [ ] Does bulk operation feedback scale with the number of affected items?

@@ -84,11 +84,3 @@ Like a sticky note attached to an object — appears on hover, provides brief ad
 2. **Don't mix metaphors** — a carousel inside a card inside a drawer creates cognitive noise
 3. **Mobile borrows different metaphors than desktop** — swipe-to-dismiss, bottom sheets, and pull-to-refresh are mobile-native; forcing them onto desktop feels wrong in both directions
 4. **Elevation reinforces the metaphor** — a card without shadow doesn't feel graspable; a drawer without an overlay doesn't feel layered
-
-## Review Checklist
-
-- [ ] Does the chosen pattern match the physical metaphor users will intuit?
-- [ ] Do cards have a clear primary action — not just decoration?
-- [ ] Does the carousel or horizontal scroll have navigation affordance (dots, arrows, or partial next item visible)?
-- [ ] Do drawers dim the background content to signal layering?
-- [ ] Are physical metaphors consistent — the same pattern used for the same type of content throughout the product?
