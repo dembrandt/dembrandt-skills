@@ -64,8 +64,8 @@
     "skills/performance-and-web-vitals",
     "skills/loading-states-and-perceived-performance",
     "skills/generate-ui-from-brand",
-    "skills/extract-design",
-    "skills/clone-website",
+    "skills/extract-design-from-website",
+    "skills/rebuild-website-from-measurement",
     "skills/dembrandt"
   ],
   "devDependencies": {
