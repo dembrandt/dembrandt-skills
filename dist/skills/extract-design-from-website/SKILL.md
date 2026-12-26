@@ -306,7 +306,6 @@ Use hex (`normalized`) as the identity of a colour: it is what dedup, drift comp
 | `--tailwind [path]` | Write a Tailwind v4 `@theme` CSS file — observed values only. Defaults to `output/<domain>/theme.css`. *(0.28+)* |
 | `--shadcn [path]` | Write a shadcn/ui theme — observed slots only, `@theme inline` included. Defaults to `output/<domain>/shadcn.css`. *(0.34+)* |
 | `--browser firefox` | Use Firefox instead of Chromium |
-| `--stealth` | Opt-in anti-detection: navigator spoofing + human mouse simulation. Use only when authorized. |
 | `--user-agent <string>` | Custom user agent string |
 | `--locale <string>` | Browser locale, e.g. `fi-FI`, `en-GB` (default: `en-US`) |
 | `--timezone <string>` | Browser timezone, e.g. `Europe/Helsinki` (default: `America/New_York`) |
@@ -349,16 +348,16 @@ finding and a lower consistency score.
 
 **In CI:** run `--compare <baseline> --html report.html` against a preview/deployed URL, fail the job on exit `1`, upload the HTML artifact. **Programmatic:** import `computeDrift` from `dembrandt/drift` and `generateHtmlReport` from `dembrandt/report` to diff and render server-side without the CLI.
 
-## Anti-Bot and SPA Handling
+## Slow, Script-Heavy and Blocked Sites
 
 Dembrandt handles common extraction challenges automatically:
 
 - **SPA hydration** — waits 8s for React/Vue/Svelte to render before extracting
 - **Lazy content** — scrolls the full page to trigger lazy-loaded components
-- **Cloudflare / bot walls** — auto-retries with a visible browser if headless is blocked
+- **Failed page load** — the CLI retries once in a visible browser; `--no-headed-fallback` turns that off
+- **Blocked by the site** — a bot wall, a CAPTCHA or an access-denied page is the site's answer. Stop, tell the user, and ask for a site they own or may measure. Never use a flag, header or user agent to get past it
 - **Slow sites** — use `--slow` for 3× timeouts on heavy JS bundles
 - **Cookie banners** — dismisses common CMP dialogs (OneTrust, cookielaw, GDPR patterns) automatically
-- **Bot detection bypass** — use `--stealth` to opt in to navigator spoofing and human mouse simulation; off by default so the tool identifies itself honestly
 - **robots.txt** — read once per origin and matched against the User-Agent the browser actually sends. Advisory by default; set `DEMBRANDT_ENFORCE_ROBOTS=1` for scheduled jobs and server-side use, where nobody is deciding what may be fetched, and a disallow or a file we could not read skips the target with exit `4`. A missing robots.txt is not a refusal *(0.32+)*
 - **Private addresses**: logo, favicon, PDF logo and sitemap files a public page names are fetched from public addresses only, so a page cannot point them at your machine or network. A page on a local IP, `localhost` or a `.localhost` name may still use private hosts; an intranet page reached by name needs `DEMBRANDT_ALLOW_PRIVATE_FETCH=1`, or it may lose inlined logo bytes and the sitemap *(0.44+)*. The MCP server also refuses to open a target that is not http or https, or that resolves to a private or cloud metadata address; `localhost` stays open *(0.48+)*
 
