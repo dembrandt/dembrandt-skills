@@ -85,6 +85,8 @@ When each overlay is styled on its own, the user meets several dialects of the s
 
 **Audit before adding.** List every floating surface in the product and the tokens it uses. Extract the shell into one primitive and build each overlay type on it. The usual find is a confirm popover and a dialog that disagree on footer order, or a dialog header still carrying a heavy rule the rest of the UI has dropped.
 
+**The arrow follows the side the layer opened on.** After a flip near the screen edge, a popover arrow or submenu chevron set to the preferred side points away from the content. Take the direction from the final position. When only the layer knows its final side, pass that side to the trigger.
+
 ---
 
 ## Tooltip
@@ -272,6 +274,9 @@ Every overlay must manage focus correctly. Broken focus management is one of the
 1. Move focus to the first interactive element inside the overlay (usually the first field; in a destructive confirmation, Cancel or the field where the name is typed).
 2. In an overlay that blocks the page (modal, bottom sheet, dimmed drawer), trap focus: `Tab` and `Shift+Tab` cycle within it, and focus cannot escape to the content behind the scrim. A popover, menu or side panel does not trap focus.
 
+### Keys while a layer is open
+Escape closes the topmost layer and nothing else. A page-level key handler checks for an open popover, menu or dialog before it acts, so closing a date picker never throws the user out of the record they are editing. Navigation keys do not reach the page under an open layer.
+
 ### On close
 Return focus to the element that triggered the overlay. If the trigger no longer exists (the element was deleted), move focus to a logical nearby element.
 
@@ -339,6 +344,8 @@ A tooltip on one cell of a flush group opens clear of the whole group. When cell
 - [ ] Does Escape cancel every dialog, destructive ones included, and is click-outside disabled for those?
 - [ ] Does focus start on Cancel or the text field in a destructive dialog, so a reflexive Enter deletes nothing?
 - [ ] Does focus move into the overlay on open, and return to the trigger on close?
+- [ ] Does Escape close only the topmost layer, and do page shortcuts wait while a layer is open?
+- [ ] Do arrows and submenu chevrons point to the side the layer actually opened on, after a flip?
 - [ ] Is focus trapped in overlays that block the page, and free to leave the ones that do not?
 - [ ] Is `role="dialog"` with `aria-labelledby` set correctly, and `aria-modal="true"` only where the page is blocked?
 - [ ] Does the destructive confirm dialog name the item and describe the consequence?
