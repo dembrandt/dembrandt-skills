@@ -70,7 +70,7 @@ Extraction needs Node.js 20.10 or newer. The CLI fetches its own Chromium on fir
 
 **If a URL is provided and Dembrandt MCP is available:**
 
-Open the page once. Every other tool reads the same run through its `job_id`. Ask for `darkMode`, `mobile` or `wcag` in the first call, since a run without them cannot answer for them later. Skip `include_result: true`: the whole extraction is large, so read the sections you need.
+Open the page once. Every other tool reads the same run through its `job_id`. Ask for `darkMode`, `mobile` or `wcag` in the first call, since a run without them cannot answer for them later. Skip `include_result: true`: the whole extraction is large, so read the sections you need. A server older than 0.49 asks for a `url` in the `get_` tools: use `generate_design_md({ job_id })` there, which works in both.
 
 ```
 { job_id } = get_design_tokens({ url })
