@@ -41,6 +41,8 @@ Compensate for the fixed header with matching top padding on the page body:
 body { padding-top: var(--header-height); }
 ```
 
+**A link to a heading lands below the bars.** Set `scroll-padding-top` on the scroll container from the same variable that sets the bar height, never from a separate number that goes stale when the bar changes. Add up every bar that sticks at that breakpoint, including a second control bar on a phone. Check by following a link to a heading on a phone and on a desktop.
+
 ## Bottom — Toolbar on Mobile
 
 On mobile, the bottom of the screen is the most reachable area with one thumb. A persistent bottom toolbar is the natural home for:
