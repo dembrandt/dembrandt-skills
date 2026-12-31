@@ -275,7 +275,7 @@ Every overlay must manage focus correctly. Broken focus management is one of the
 2. In an overlay that blocks the page (modal, bottom sheet, dimmed drawer), trap focus: `Tab` and `Shift+Tab` cycle within it, and focus cannot escape to the content behind the scrim. A popover, menu or side panel does not trap focus.
 
 ### Keys while a layer is open
-Escape closes the topmost layer and nothing else. A page-level key handler checks for an open popover, menu or dialog before it acts, so closing a date picker never throws the user out of the record they are editing. Navigation keys do not reach the page under an open layer.
+Escape closes the topmost layer and nothing else. A page-level key handler checks for an open popover, menu or dialog before it acts, so closing a date picker never throws the user out of the record they are editing. Navigation keys do not reach the page under an open layer. A side panel used together with the page is not such a layer: page keys keep working while focus is outside it.
 
 ### On close
 Return focus to the element that triggered the overlay. If the trigger no longer exists (the element was deleted), move focus to a logical nearby element.
