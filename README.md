@@ -134,7 +134,7 @@ Ask in your own words and the matching skill loads. Ask broadly, "review this sc
 |---|---|
 | `extract-design-from-website` | Extract real design tokens from any live website via Dembrandt CLI or MCP (requires dembrandt ≥ 0.40.2) |
 | `rebuild-website-from-measurement` | Rebuild a live page 1:1 from capture and computed styles, into Figma, Penpot or code |
-| `generate-ui-from-brand` | URL or DESIGN.md to tokens to decisions to UI spec (requires dembrandt ≥ 0.40.2) |
+| `generate-ui-from-brand` | URL or DESIGN.md to tokens to decisions to UI spec (requires dembrandt ≥ 0.49.0) |
 | `dembrandt` | Full 6-stage UX orchestrator: brand, tokens, layout, components, polish, a11y gate |
 
 ## The engine
@@ -154,7 +154,7 @@ Two skills, extract-design-from-website and generate-ui-from-brand, read tokens 
 }
 ```
 
-Needs Node.js 20 or newer. Dembrandt drives its own Chromium, which is not bundled: run `npx dembrandt install-browser` once in a terminal before the first extraction.
+Needs Node.js 20.10 or newer. Dembrandt drives its own Chromium, which is not bundled: run `npx dembrandt install-browser` once in a terminal before the first extraction.
 
 ## Contributing
 

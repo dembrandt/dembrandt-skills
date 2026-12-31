@@ -3,7 +3,7 @@ name: generate-ui-from-brand
 description: Pipeline from a URL or DESIGN.md to tokens, decisions and a UI spec. Use when building UI for an existing brand, auditing a design system or fixing visual inconsistency.
 metadata:
   priority: 9
-  requires: "dembrandt>=0.40.2"
+  requires: "dembrandt>=0.49.0"
   docs:
     - "https://dembrandt.com"
     - "https://www.npmjs.com/package/dembrandt"
@@ -66,21 +66,17 @@ retrieval:
 
 ## Step 1 — Extract
 
-Extraction needs Node.js 20 or newer. The CLI fetches its own Chromium on first run; the MCP server does not, so run `npx dembrandt install-browser` once if a job fails on browser launch. Without Node or a DESIGN.md, say so and stop. Never guess the tokens.
+Extraction needs Node.js 20.10 or newer. The CLI fetches its own Chromium on first run; the MCP server does not, so run `npx dembrandt install-browser` once if a job fails on browser launch. Without Node or a DESIGN.md, say so and stop. Never guess the tokens.
 
 **If a URL is provided and Dembrandt MCP is available:**
 
-All MCP extraction tools are async: they return a `job_id` immediately. Wait with `get_job_status` and `wait_seconds`, then read the extraction with `include_result: true`, or hand the `job_id` to `generate_design_md` for a compact brand guide.
+Open the page once. Every other tool reads the same run through its `job_id`. Ask for `darkMode`, `mobile` or `wcag` in the first call, since a run without them cannot answer for them later. Skip `include_result: true`: the whole extraction is large, so read the sections you need.
 
 ```
 { job_id } = get_design_tokens({ url })
-get_job_status({ job_id, wait_seconds: 50 })            // repeat while status is "running"
-{ result } = get_job_status({ job_id, include_result: true })
-```
-
-Run these in sequence (each extraction launches a browser):
-```
-get_design_tokens, get_color_palette, get_typography, get_component_styles, get_spacing
+get_job_status({ job_id, wait_seconds: 50 })            // repeat while "queued" or "running"
+get_color_palette({ job_id })                           // then get_typography, get_spacing, get_surfaces, get_component_styles
+generate_design_md({ job_id })                          // or the whole brand as one compact guide
 ```
 
 **If Dembrandt MCP is not available, run CLI:**
