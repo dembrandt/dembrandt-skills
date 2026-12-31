@@ -59,7 +59,7 @@ Dembrandt runs a headless Chromium browser against any URL, walks up to thousand
 
 ## How to Run
 
-Extraction needs Node.js 20 or newer. The CLI fetches its own Chromium on first run; the MCP server does not, so run `npx dembrandt install-browser` once if a job fails on browser launch. Without Node, say so and stop. Never guess the tokens.
+Extraction needs Node.js 20.10 or newer. The CLI fetches its own Chromium on first run; the MCP server does not, so run `npx dembrandt install-browser` once if a job fails on browser launch. Without Node, say so and stop. Never guess the tokens.
 
 ```bash
 # Zero-install — npx fetches the package on first run (lowest friction)
@@ -117,15 +117,15 @@ When using the Dembrandt MCP server, all extraction tools return a `job_id` imme
    → { job_id: "job_123_abc", status: "queued" }
 
 2. get_job_status({ job_id: "job_123_abc", wait_seconds: 50 })
-   → { status: "completed" }   // still "running" on a long crawl: call again
+   → { status: "completed" }   // still "queued" or "running": call again
 
 3. get_findings({ job_id: "job_123_abc" })      // no need to resend the extraction
    → { findings: [ ... ], contrast: { ... } }
 ```
 
-**Hand the `job_id` to the analysis tools instead of passing the extraction back.** Every pure tool accepts it, and the queue keeps the whole extraction for an hour, so a job started by a narrow tool such as `get_color_palette` still feeds `export_dtcg`. The extraction tools take a `job_id` too, so `get_typography({ job_id })` reads a finished run instead of loading the page again  [dembrandt 0.49+]. Passing the extraction inline works and wins when you give both, but a real extraction is far too large to travel back through the model as a tool argument.  [dembrandt 0.29+]
+**Hand the `job_id` to the analysis tools instead of passing the extraction back.** Every pure tool accepts it, and the queue keeps the whole extraction for an hour, so a job started by a narrow tool such as `get_color_palette` still feeds `export_dtcg`. The extraction tools take a `job_id` too, so `get_typography({ job_id })` reads a finished run instead of loading the page again  [dembrandt 0.49+]. Dark colours, mobile colours, contrast and page structure are there only if the first call asked for them with `darkMode`, `mobile`, `wcag` or `get_page_structure`. Passing the extraction inline works and wins when you give both, but a real extraction is far too large to travel back through the model as a tool argument.  [dembrandt 0.29+]
 
-Pass `sync: true` to any extraction tool to block and return the result directly (useful on fast networks, risks timeout on slow sites, and proportionally slower when `pages` is above 1).
+Pass `sync: true` to any extraction tool to block and return the result directly (useful on fast networks, but the run cannot be reused, risks timeout on slow sites, and proportionally slower when `pages` is above 1).
 
 Extraction tools: `get_design_tokens` (everything), `get_color_palette` (roles and ranked palette; `full: true` adds the CSS variables and the rest  [dembrandt 0.49+]), `get_typography`, `get_component_styles`, `get_surfaces`, `get_spacing`, `get_brand_identity`, `get_motion` (durations, easings, named keyframes, hover patterns, and the gradients that travel with them)  [dembrandt 0.36+]. `get_page_structure` returns what `--dom` writes, the page as YAML in the result's `dom` field, to rebuild a layout from; past 80,000 characters it is cut and says `truncated: true`  [dembrandt 0.47+]. All accept `slow`, `mobile` (mobile viewport), `darkMode` and `cookie` (cookie string for authenticated pages); `get_design_tokens` and `get_color_palette` also accept `wcag` (contrast analysis).  [dembrandt 0.23.1+ for mobile/cookie/wcag]
 
@@ -144,7 +144,7 @@ Every extraction tool also crawls, which is the single biggest lever on token qu
 
 A page that fails to load is dropped and the merge carries the rest, so a crawl does not fail on one bad URL.
 
-Pure tools (no browser, synchronous; the extraction goes in `result`, or name a completed job with `job_id`  [dembrandt 0.29+]): `compute_drift` (0-100 drift score between two extractions; takes `baselineJobId` and `candidateJobId` as the job-based form), `get_findings` (design-system lint: contrast, consistency, duplication), `export_dtcg` (W3C Design Tokens format), `generate_design_md` (DESIGN.md brand guide), `render_report` (self-contained HTML report), `export_tailwind` (Tailwind v4 `@theme` block), `export_shadcn` (shadcn/ui theme, slots left at shadcn's defaults where the page supplied nothing), `check_tokens` (your own DTCG token file in `tokens`: lists the rendered colours, radii and font sizes that match no token, with the nearest token for each; run it after building or changing UI, on a local dev server too  [dembrandt 0.49+]). Job control: `get_job_status`, `list_jobs`, `cancel_job`.  [dembrandt 0.23.1+ for get_findings/export_dtcg/generate_design_md/list_jobs, 0.36+ for the two emitters]
+Pure tools (no browser, synchronous; the extraction goes in `result`, or name a completed job with `job_id`  [dembrandt 0.29+]): `compute_drift` (0-100 drift score between two extractions; takes `baselineJobId` and `candidateJobId` as the job-based form), `get_findings` (design-system lint: contrast, consistency, duplication), `export_dtcg` (W3C Design Tokens format), `generate_design_md` (DESIGN.md brand guide), `render_report` (self-contained HTML report), `export_tailwind` (Tailwind v4 `@theme` block), `export_shadcn` (shadcn/ui theme, slots left at shadcn's defaults where the page supplied nothing), `check_tokens` (your own DTCG token file in `tokens`: lists the rendered colours, radii and font sizes that match no token, with a token to use instead when one is close enough; run it after building or changing UI, on a local dev server too  [dembrandt 0.49+]). Job control: `get_job_status`, `list_jobs`, `cancel_job`.  [dembrandt 0.23.1+ for get_findings/export_dtcg/generate_design_md/list_jobs, 0.36+ for the two emitters]
 
 Three tools take their own input rather than an extraction  [dembrandt 0.36+]: `validate_dtcg` (check a DTCG document against the 2025.10 spec, including one this server produced, so a hand edit cannot quietly break it), `check_contrast` (grade colour pairs you name against WCAG 2.1 at the threshold the text size earns, for colours you are about to ship rather than ones already on a page), and `check_robots` (ask whether robots.txt allows a URL before spending a browser run on it).
 
@@ -388,7 +388,7 @@ dembrandt https://app.example.com --compare baseline.json --html report.html
 ```
 
 - Runs the canonical drift engine over **structured tokens** — deterministic, not a pixel/render diff.
-- **Exit code:** `0` stable, `1` drift. Gates a pipeline directly.
+- **Exit code:** `0` stable, `1` drift, `2` extraction failed, which from 0.50 includes a recognised block page (`PAGE_BLOCKED`), `67` timeout, worth a retry with `--slow`. Gates a pipeline directly.
 - `--html` writes a self-contained report; with `--compare` it includes a drift banner (added/removed/changed tokens). Attach it as a CI artifact.
 
 **Baselines churn once on 0.28.0.** Three fixes move colour and typography values: the palette usage floor, `body` ending at the 24px reading range (non-heading text above it takes `text`, so hero copy stops landing on the body token), and families under 2% of counted text being dropped. Measured on dembrandt.com against a 0.27.1 extraction, drift came out at 15 against a threshold of 10 — enough to fail a gate. On the first run after upgrading, re-approve with `--compare <baseline> --approve` or regenerate the baseline. Drift after that is real drift.
@@ -406,6 +406,8 @@ Also on 0.35.0: off-grid spacing findings were never produced at all, because th
 `spacing.scaleType` spelling the extractor stopped writing in 1.14.0. Sites with off-grid values now carry the
 finding and a lower consistency score.
 
+**0.50.0 needs new baselines.** Many values move on sites that did not change, so a gate can fail once. Re-approve with `--compare <baseline> --approve` or regenerate the baseline. In exports, `text-body` and the other plain names now hold the most used style, so their values can change too.
+
 **Determinism:** capture the baseline in the *same environment* you check it in (both production, or both the same preview). A baseline from one environment compared against another shows false drift.
 
 **In CI:** run `--compare <baseline> --html report.html` against a preview/deployed URL, fail the job on exit `1`, upload the HTML artifact. **Programmatic:** import `computeDrift` from `dembrandt/drift` and `generateHtmlReport` from `dembrandt/report` to diff and render server-side without the CLI.
@@ -417,7 +419,8 @@ Dembrandt handles common extraction challenges automatically:
 - **SPA hydration** — waits 8s for React/Vue/Svelte to render before extracting
 - **Lazy content** — scrolls the full page to trigger lazy-loaded components
 - **Failed page load** — the CLI retries once in a visible browser; `--no-headed-fallback` turns that off
-- **Blocked by the site** — a bot wall, a CAPTCHA or an access-denied page is the site's answer. Stop, tell the user, and ask for a site they own or may measure. Never use a flag, header or user agent to get past it
+- **Blocked by the site** — a bot wall, a CAPTCHA or an access-denied page is the site's answer. Stop, tell the user, and ask for a site they own or may measure. Never use a flag, header or user agent to get past it. Since 0.50.0 a recognised block page fails with `PAGE_BLOCKED` instead of coming back as the site's design
+- **Error pages** — a page that says it is an error page is marked in `meta.errorPage`. The CLI warns about it; the MCP sections read by `job_id` do not, so check the address before using its tokens *(0.50+)*
 - **Slow sites** — use `--slow` for 3× timeouts on heavy JS bundles
 - **Cookie banners** — dismisses common CMP dialogs (OneTrust, cookielaw, GDPR patterns) automatically
 - **robots.txt** — read once per origin and matched against the User-Agent the browser actually sends. Advisory by default; set `DEMBRANDT_ENFORCE_ROBOTS=1` for scheduled jobs and server-side use, where nobody is deciding what may be fetched, and a disallow or a file we could not read skips the target with exit `4`. A missing robots.txt is not a refusal *(0.32+)*
