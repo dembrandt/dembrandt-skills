@@ -388,7 +388,7 @@ dembrandt https://app.example.com --compare baseline.json --html report.html
 ```
 
 - Runs the canonical drift engine over **structured tokens** — deterministic, not a pixel/render diff.
-- **Exit code:** `0` stable, `1` drift, `2` when the site answered with a recognised block page (`PAGE_BLOCKED`) *(0.50+)*. Gates a pipeline directly.
+- **Exit code:** `0` stable, `1` drift, `2` extraction failed, which from 0.50 includes a recognised block page (`PAGE_BLOCKED`), `67` timeout, worth a retry with `--slow`. Gates a pipeline directly.
 - `--html` writes a self-contained report; with `--compare` it includes a drift banner (added/removed/changed tokens). Attach it as a CI artifact.
 
 **Baselines churn once on 0.28.0.** Three fixes move colour and typography values: the palette usage floor, `body` ending at the 24px reading range (non-heading text above it takes `text`, so hero copy stops landing on the body token), and families under 2% of counted text being dropped. Measured on dembrandt.com against a 0.27.1 extraction, drift came out at 15 against a threshold of 10 — enough to fail a gate. On the first run after upgrading, re-approve with `--compare <baseline> --approve` or regenerate the baseline. Drift after that is real drift.
@@ -420,7 +420,7 @@ Dembrandt handles common extraction challenges automatically:
 - **Lazy content** — scrolls the full page to trigger lazy-loaded components
 - **Failed page load** — the CLI retries once in a visible browser; `--no-headed-fallback` turns that off
 - **Blocked by the site** — a bot wall, a CAPTCHA or an access-denied page is the site's answer. Stop, tell the user, and ask for a site they own or may measure. Never use a flag, header or user agent to get past it. Since 0.50.0 a recognised block page fails with `PAGE_BLOCKED` instead of coming back as the site's design
-- **Error pages** — a page that says it is an error page is marked in `meta.errorPage`, with a warning. Check the address before using its tokens *(0.50+)*
+- **Error pages** — a page that says it is an error page is marked in `meta.errorPage`. The CLI warns about it; the MCP sections read by `job_id` do not, so check the address before using its tokens *(0.50+)*
 - **Slow sites** — use `--slow` for 3× timeouts on heavy JS bundles
 - **Cookie banners** — dismisses common CMP dialogs (OneTrust, cookielaw, GDPR patterns) automatically
 - **robots.txt** — read once per origin and matched against the User-Agent the browser actually sends. Advisory by default; set `DEMBRANDT_ENFORCE_ROBOTS=1` for scheduled jobs and server-side use, where nobody is deciding what may be fetched, and a disallow or a file we could not read skips the target with exit `4`. A missing robots.txt is not a refusal *(0.32+)*
